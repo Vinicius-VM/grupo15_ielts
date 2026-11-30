@@ -1,0 +1,39 @@
+anotações de metodologia
+Padrão usado para entender o banco de dados e gerar as visualizações necessárias
+
+
+
+1. Estrutura dos bancos
+- Número de linhas e colunas.
+- Nomes e significados das variáveis.
+- Tipos de dados.
+- Unidades de observação.
+
+
+2. Qualidade dos dados
+- Valores ausentes.
+- Duplicatas.
+- Categorias inconsistentes.
+- Valores inesperados ou impossíveis.
+
+
+3. Distribuição das variáveis
+- Frequência das categorias.
+- Distribuição das pontuações.
+- Distribuição temporal.
+- Concentração e dispersão dos valores.
+
+
+4. Relações entre variáveis
+- Nacionalidade e desempenho.
+- Primeiro idioma e desempenho.
+- Motivo da realização e características dos participantes.
+- Ano, tipo de teste e pontuação, quando disponíveis.
+
+
+5. Possibilidades de investigação
+- Padrões interessantes.
+- Diferenças entre grupos.
+- Tendências temporais.
+- Comparações relevantes.
+- Limitações que precisamos considerar.
