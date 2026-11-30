@@ -1,10 +1,48 @@
 Aqui ficam as analises que estão sendo feitas (para facilitar a organização do trabalho):
 
-Analise 1 - (Titulo)
-  Metodo e execução
+Template de analise:
+  Analise X - Relação entre renda e desemepenho
+    - Foi feita criando uma nova variavel na tabela demos_by_reasons e os filtros disponíveis são X, Y, Z
+    - Gráfico de barras
 
+
+
+Analise 1 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
+  
 Analise 2 - (Titulo)
-  metodo e execução
+  - Metodo e Filtros
+  - Gráfico usado
   
 Analise 3 - (Titulo)
-  metodo e execução
+  - Metodo e Filtros
+  - Gráfico usado
+
+Analise 4 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
+  
+Analise 5 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
+  
+Analise 6 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
+  
+Analise 7 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
+  
+Analise 8 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
+  
+Analise 9 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
+  
+Analise 10 - (Titulo)
+  - Metodo e Filtros
+  - Gráfico usado
