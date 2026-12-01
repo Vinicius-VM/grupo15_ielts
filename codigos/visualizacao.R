@@ -1,6 +1,18 @@
 #construção dos graficos usados no trabalho
 # Fica mais fácil separando do arquivo de analise, pois esse serve para oferecer diretamente as visualizações
 
+#Função para pradonizar o tema dos graficos
+
+tema_graficos <- function() {
+  theme_bw() +
+    theme(
+      axis.title = element_text(size = 14, color = "black"),
+      axis.text = element_text(size = 12, color = "black"),
+      legend.title = element_text(size = 13, color = "black"),
+      legend.text = element_text(size = 12, color = "black"),
+      plot.title = element_text(size = 17, color = "black")
+    )
+}
 
 
 # GRÁFICO 1 - NACIONALIDADE
@@ -18,11 +30,11 @@ grafico_1 <- function(tipo, nacionalidade, ano) {
     ggplot(aes(x = part, y = score)) +
     geom_col(fill = "#287C83", width = 0.7) +
     labs(
-      x = "Componente do IELTS",
+      x = "Parte do teste",
       y = "Nota",
       title = paste("Desempenho por nacionalidade:", nacionalidade)
-    ) +
-    theme_minimal()
+    ) + 
+    tema_graficos()
   
   return(grafico)
 }
@@ -43,11 +55,11 @@ grafico_2 <- function(tipo, linguagem, ano) {
     ggplot(aes(x = part, y = score)) +
     geom_col(fill = "#287C83", width = 0.7) +
     labs(
-      x = "Componente do IELTS",
+      x = "Parte do teste",
       y = "Nota",
       title = paste("Desempenho por primeira língua:", linguagem)
-    ) +
-    theme_minimal()
+    ) + 
+    tema_graficos()
   
   return(grafico)
 }
@@ -74,17 +86,47 @@ grafico_3 <- function(tipo, motivo, ano) {
     ) +
     scale_y_continuous(
       labels = scales::label_percent()
-    )
+    )+
+    tema_graficos()
   
   return(grafico)
 }
   
-
-#GRÁFICO 4
   
-  grafico_4 <- function(){
-    return(grafico)
-  }
+# GRÁFICO 4 - DESEMPENHO POR CONTINENTE
+
+grafico_4 <- function(parte, ano, tipo) {
+  
+  dado <- performance_by_nationality %>%
+    filter(
+      part == parte,
+      year == ano,
+      type == tipo,
+      !is.na(continent),
+      !is.na(score)
+    )
+  
+  grafico <- dado %>%
+    ggplot(aes(
+      x = continent,
+      y = score,
+      fill = continent
+    )) +
+    geom_boxplot() +
+    labs(
+      x = "Continente",
+      y = "Nota",
+      title = "Distribuição das notas por continente"
+    ) +
+    scale_y_continuous(breaks = 0:9) +
+    coord_cartesian(ylim = c(0, 9)) +
+    tema_graficos()
+    # theme(
+    #   legend.position = "none"
+    # )
+  
+  return(grafico)
+}
 
 #Grafico 5 - distribuição media acumulada
   grafico_5 <- function(ano, tabela) {
@@ -99,10 +141,11 @@ grafico_3 <- function(tipo, motivo, ano) {
     dado <- dado %>%
       filter(year == ano) %>%
       mutate(
-        band_ord = ifelse(
-          as.character(band) == "<4",
-          3.5,
-          as.numeric(as.character(band))
+        band_ord = as.numeric(
+          dplyr::recode(
+            as.character(band),
+            "<4" = "3.5"
+          )
         )
       ) %>%
       group_by(type, band_ord) %>%
@@ -140,9 +183,10 @@ grafico_3 <- function(tipo, motivo, ano) {
       ) +
       scale_y_continuous(
         labels = scales::label_percent(),
-        limits = c(0, 1)
       ) +
-      theme_minimal()
+      coord_cartesian(ylim = c(0, 1)
+      ) +
+      tema_graficos()
     
     return(grafico)
   }
@@ -182,53 +226,56 @@ grafico_3 <- function(tipo, motivo, ano) {
       ) +
       labs(
         x = "Nota média",
-        y = "Componente do IELTS",
-        fill = "Tipo de teste",
+        y = "Parte do teste",
+        fill = "Parte do teste",
         title = "Comparação de desempenho entre tipos de teste"
       ) +
       scale_x_continuous(
         limits = c(0, 9),
         breaks = 0:9
       ) +
-      theme_minimal()
+      tema_graficos()
     
     return(grafico)
   }
+   
+  #GRÁFICO 7 Barras empilhadas
   
-# GRÁFICO 7 - DESEMPENHO POR CONTINENTE
-  
-  grafico_7 <- function(parte, ano, tipo) {
+  grafico_7 <- function(ano, tipo) {
     
     dado <- performance_by_nationality %>%
       filter(
-        part == parte,
         year == ano,
         type == tipo,
-        !is.na(continent),
-        !is.na(score)
+        !is.na(continent)
+      ) %>%
+      group_by(continent, part) %>%
+      summarise(
+        score = mean(score, na.rm = TRUE),
+        .groups = "drop"
       )
     
     grafico <- dado %>%
       ggplot(aes(
         x = continent,
         y = score,
-        fill = continent
+        fill = part
       )) +
-      geom_boxplot() +
+      geom_col(position = "stack") +
       labs(
         x = "Continente",
-        y = "Nota",
-        title = "Distribuição das notas por continente"
+        y = "Nota média",
+        fill = "Parte do teste",
+        title = "Desempenho por continente e componente do IELTS"
       ) +
-      scale_y_continuous(breaks = 0:9) +
-      coord_cartesian(ylim = c(0, 9)) +
-      theme_minimal() +
-      theme(
-        legend.position = "none"
-      )
+      scale_y_continuous(
+        breaks = 0:9
+      ) +
+      tema_graficos()
     
     return(grafico)
   }
+  
   #GRÁFICO 8
   
   grafico_8 <-  function(){

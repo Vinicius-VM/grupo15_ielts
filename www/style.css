@@ -113,3 +113,16 @@
   color: #ffffff !important;
   border-color: #455968 !important;
 }
+
+/* Ajusta o texto dos filtros de seleção */
+.selectize-input {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  min-height: 42px;
+  height: auto !important;
+}
+
+.selectize-input > .item {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}

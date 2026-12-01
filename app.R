@@ -62,13 +62,42 @@ paginas <- c(
   "pagina_1"  = "Nacionalidade",
   "pagina_2"  = "Linguagem",
   "pagina_3"  = "Motivações",
-  "pagina_4"  = "Tabelas",
+  "pagina_4"  = "Continente",
   "pagina_5"  = "Distribuições",
   "pagina_6"  = "Comparações",
-  "pagina_7"  = "Continente",
-  "pagina_8"  = "Relações",
-  "pagina_9"  = "Tendências",
-  "pagina_10" = "Exploração"
+  "pagina_7"  = "Relações",
+  "pagina_8"  = "Tendências",
+  "pagina_9"  = "Exploração",
+  "pagina_10" = "Tabelas"
+)
+
+#subtitulos daspaginas(por enquanto esta sem)
+# subtitulos <- c(
+#   "pagina_1"  = "Desempenho por nacionalidade",
+#   "pagina_2"  = "Desempenho por primeira língua",
+#   "pagina_3"  = "Distribuição por motivações",
+#   "pagina_4"  = "Desempenho por continente",
+#   "pagina_5"  = "Distribuição acumulada das pontuações",
+#   "pagina_6"  = "Comparação entre tipos de teste",
+#   "pagina_7"  = "subtitulo Relações",
+#   "pagina_8"  = "subtitulo Tendências",
+#   "pagina_9"  = "subtitulo Exploração",
+#   "pagina_10" = "Consulta dos dados"
+# )
+
+#descricoes das paginas
+
+descricoes <- c(
+  "pagina_1"  = "Análise das notas médias de acordo com a nacionalidade.",
+  "pagina_2"  = "Análise das notas médias de acordo com a primeira língua.",
+  "pagina_3"  = "Distribuição percentual dos candidatos por motivo de realização do teste.",
+  "pagina_4"  = "Distribuição das notas médias entre os continentes.",
+  "pagina_5"  = "Comparação das distribuições acumuladas entre Academic e General Training.",
+  "pagina_6"  = "Comparação das notas médias entre os dois tipos de teste.",
+  "pagina_7"  = "descricao Relações",
+  "pagina_8"  = "descricao Tendências",
+  "pagina_9"  = "descricao Exploração",
+  "pagina_10" = "Explore os dados disponíveis nas tabelas."
 )
 
 
@@ -182,7 +211,6 @@ server <- function(input, output, session) {
       
       # PÁGINA 1 - NACIONALIDADE
       "pagina_1" = tagList(
-        
         selectInput(
           "nationality",
           "Nacionalidade",
@@ -197,7 +225,7 @@ server <- function(input, output, session) {
       
       selectInput(
         "type",
-        "Tipo de candidato",
+        "Tipo do teste",
         choices = vetor_type(performance_by_nationality)
         )
     ),
@@ -219,7 +247,7 @@ server <- function(input, output, session) {
         
         selectInput(
           "type",
-          "Tipo de candidato",
+          "Tipo do teste",
           choices = vetor_type(performance_by_first_language)
         )
         
@@ -242,25 +270,33 @@ server <- function(input, output, session) {
         
         selectInput(
           "type",
-          "Tipo de candidato",
+          "Tipo do teste",
           choices = vetor_type(demo_by_reasons)
         )
       ),
-    #PÁGINA 4 - TABELAS
-            "pagina_4" = tagList(
-        selectInput(
-          "tabela_selecionada",
-          "Escolha a tabela:",
-          choices = c(
-            "Demografia por primeira língua" = "demo_by_first_language",
-            "Demografia por nacionalidade" = "demo_by_nationality",
-            "Demografia por razões" = "demo_by_reasons",
-            "Desempenho por primeira língua" = "performance_by_first_language",
-            "Desempenho por nacionalidade" = "performance_by_nationality"
-          )
-        ),
-        uiOutput("filtros_tabela")
+    
+    #PÁGINA 4 - box plot continente
+    "pagina_4" = tagList(
+      
+      selectInput(
+        "part_continente",
+        "Parte do teste",
+        choices = sort(unique(performance_by_nationality$part))
       ),
+      
+      selectInput(
+        "year_continente",
+        "Ano de realização",
+        choices = sort(unique(performance_by_nationality$year))
+      ),
+      
+      selectInput(
+        "type_continente",
+        "Tipo do teste",
+        choices = sort(unique(performance_by_nationality$type))
+      )
+      
+    ),
     
     #PAGINA 5 - Distribuições medias acumuladas
     
@@ -301,32 +337,42 @@ server <- function(input, output, session) {
       
     ),
     
-    #box plot continente
+    #Pagina 7 barras empilhadas por continente
     "pagina_7" = tagList(
       
       selectInput(
-        "part_continente",
-        "Componente do IELTS",
-        choices = sort(unique(performance_by_nationality$part))
-      ),
-      
-      selectInput(
-        "year_continente",
+        "ano_continente",
         "Ano de realização",
         choices = sort(unique(performance_by_nationality$year))
       ),
       
       selectInput(
-        "type_continente",
-        "Tipo de candidato",
-        choices = sort(unique(performance_by_nationality$type))
+        "tipo_continente",
+        "Tipo de teste",
+        choices = unique(performance_by_nationality$type)
       )
       
     ),
     
       "pagina_8" = NULL,
+    
       "pagina_9" = NULL,
-      "pagina_10" = NULL
+    
+    #PÁGINA 10 - TABELAS
+    "pagina_10" = tagList(
+      selectInput(
+        "tabela_selecionada",
+        "Escolha a tabela:",
+        choices = c(
+          "demo_by_first_language" = "demo_by_first_language",
+          "demo_by_nationality" = "demo_by_nationality",
+          "demo_by_reasons" = "demo_by_reasons",
+          "performance_by_first_language" = "performance_by_first_language",
+          "performance_by_nationality" = "performance_by_nationality"
+        )
+      ),
+      uiOutput("filtros_tabela")
+    )
       
     )
     
@@ -542,15 +588,19 @@ server <- function(input, output, session) {
       )
       
       titulo <- paginas[[input$pagina_atual]]
+      #subtitulo <- subtitulos[[input$pagina_atual]]
+      descricao <- descricoes[[input$pagina_atual]]
       
-      if (input$pagina_atual == "pagina_4") {
+      if (input$pagina_atual == "pagina_10") {
         
         tagList(
-          h3(titulo),
+          h4(titulo),
+          
+          #h5(subtitulo),
           
           p(
-            "IELTS Test Statistics",
-            style = "color: #82909B; font-size: 0.85rem;"
+            descricao,
+            style = "color: #82909B; font-size: 0.95rem;"
           ),
           
           br(),
@@ -564,14 +614,16 @@ server <- function(input, output, session) {
       } else {
         
         tagList(
-          h3(titulo),
+          h4(titulo),
+          
+          
+          #h5(subtitulo),
           
           p(
-            "IELTS Test Statistics",
-            style = "color: #82909B; font-size: 0.85rem;"
+            descricao,
+            style = "color: #82909B; font-size: 0.95rem;"
           ),
           
-          br(),
           
           card(
             card_header("Visualização"),
@@ -674,28 +726,9 @@ server <- function(input, output, session) {
             motivo = input$reason,
             ano = input$year
           )
-          
-          } else if (pagina == 5) {
-           req(input$tabela_distribuicao, input$ano_distribuicao)
            
-           grafico_5(
-             ano = input$ano_distribuicao,
-             tabela = input$tabela_distribuicao
-           )
            
-           } else if (pagina == 6) {
-           
-           req(
-             input$ano_comparacao,
-             input$tabela_comparacao
-           )
-           
-           grafico_6(
-             ano = input$ano_comparacao,
-             tabela = input$tabela_comparacao
-           ) 
-           
-        } else if (pagina == 7) {
+        } else if (pagina == 4) {
           
           req(
             input$part_continente,
@@ -703,12 +736,48 @@ server <- function(input, output, session) {
             input$type_continente
           )
           
-          grafico_7(
+          grafico_4(
             parte = input$part_continente,
             ano = input$year_continente,
             tipo = input$type_continente
           )
-          } else {
+        
+      } else if (pagina == 5) {
+        req(input$tabela_distribuicao, input$ano_distribuicao)
+        
+        grafico_5(
+          ano = input$ano_distribuicao,
+          tabela = input$tabela_distribuicao
+        )
+        
+      }
+          
+        else if (pagina == 6) {
+        
+        req(
+          input$ano_comparacao,
+          input$tabela_comparacao
+        )
+        
+        grafico_6(
+          ano = input$ano_comparacao,
+          tabela = input$tabela_comparacao
+        ) 
+        
+        }else if (pagina == 7){
+        grafico_7(
+          ano = input$ano_continente,
+          tipo = input$tipo_continente
+        )
+          
+        } else if (pagina == 10) {
+          req(input$tabela_distribuicao, input$ano_distribuicao)
+          
+          grafico_5(
+            ano = input$ano_distribuicao,
+            tabela = input$tabela_distribuicao
+          ) 
+          }else {
           
           plot.new()
           
