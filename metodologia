@@ -2,12 +2,11 @@ anotações de metodologia
 Padrão usado para entender o banco de dados e gerar as visualizações necessárias
 
 
-
 1. Estrutura dos bancos
 - Número de linhas e colunas.
 - Nomes e significados das variáveis.
 - Tipos de dados.
-- Unidades de observação.
+- O que cada linha significa.
 
 
 2. Qualidade dos dados

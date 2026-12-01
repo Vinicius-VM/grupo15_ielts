@@ -1,48 +1,68 @@
 Aqui ficam as analises que estão sendo feitas (para facilitar a organização do trabalho):
 
-Template de analise:
-  Analise X - Relação entre renda e desemepenho
-    - Foi feita criando uma nova variavel na tabela demos_by_reasons e os filtros disponíveis são X, Y, Z
-    - Gráfico de barras
 
+Análise 1 — Distribuição das bandas por primeiro idioma
+- Descrição: comparar a distribuição percentual das faixas de pontuação (band) entre os primeiros idiomas.
+- Filtros: idioma, tipo de teste (type) e ano (year).
+- Tabelas usadas: demo_by_first_language.
+- Gráfico não decidido.
 
+Análise 2 — Distribuição das bandas por nacionalidade
+- Descrição: comparar a distribuição percentual das faixas de pontuação entre nacionalidades.
+- Filtros: nacionalidade, tipo de teste e ano.
+- Tabela: demo_by_nationality.
+- Gráfico não decidido.
 
-Analise 1 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 2 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 3 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
+Análise 3 — Distribuição das bandas por motivo da realização
+- Descrição: investigar como a distribuição das faixas de pontuação varia conforme o motivo da realização do IELTS.
+- Filtros: motivo (reason), tipo de teste e ano.
+- Tabelas: demo_by_reasons.
+- Gráfico não decidido.
 
-Analise 4 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 5 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 6 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 7 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 8 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 9 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
-  
-Analise 10 - (Titulo)
-  - Metodo e Filtros
-  - Gráfico usado
+Análise 4 — Distribuição das bandas por tipo de teste
+- Descrição: comparar as distribuições de pontuação entre Academic e General Training.
+- Filtros: ano e tipo de teste.
+- Tabelas: demo_by_first_language, demo_by_nationality ou demo_by_reasons, conforme a dimensão escolhida.
+- Gráfico não decidido.
+
+Análise 5 — Desempenho por primeiro idioma e componente
+- Descrição: comparar os scores dos diferentes primeiros idiomas em cada componente do IELTS.
+- Filtros: idioma, tipo de teste, componente (part) e ano.
+- Tabelas: performance_by_first_language.
+- Gráfico não decidido.
+
+Análise 6 — Desempenho por nacionalidade e componente
+- Descrição: comparar os scores das nacionalidades em cada componente do IELTS.
+- Filtros: nacionalidade, tipo de teste, componente e ano.
+- Tabelas: performance_by_nationality.
+- Gráfico não decidido.
+
+Análise 7 — Desempenho por tipo de teste e componente
+- Descrição: comparar os scores de Academic e General Training em cada componente do IELTS.
+- Filtros: componente e ano.
+- Tabelas: performance_by_first_language ou performance_by_nationality, conforme a dimensão escolhida.
+- Gráfico não decidido.
+
+Análise 8 — Distribuição das bandas e desempenho por nacionalidade
+- Descrição: conectar a proporção de resultados nas bandas altas com os scores de Listening, Reading, Writing e Speaking.
+- Filtros: nacionalidade, tipo de teste, ano e componente.
+- Tabelas: demo_by_nationality + performance_by_nationality.
+- Gráfico não decidido.
+
+Análise 9 — Distribuição das bandas e desempenho por primeiro idioma
+- Descrição: comparar a proporção de bandas altas de cada idioma com seus scores nos componentes do IELTS.
+- Filtros: idioma, tipo de teste, ano e componente.
+- Tabelas: demo_by_first_language + performance_by_first_language.
+- Gráfico não decidido.
+
+Análise 10 — Diferença entre Academic e General Training por nacionalidade
+- Descrição: comparar a distribuição das bandas entre os dois tipos de teste dentro de cada nacionalidade.
+- Filtros: nacionalidade e ano.
+- Tabelas: demo_by_nationality.
+- Gráfico não decidido.
+
+Análise 11 — Diferença entre Academic e General Training por idioma
+- Descrição: comparar a distribuição das bandas entre os dois tipos de teste dentro de cada primeiro idioma.
+- Filtros: idioma e ano.
+- Tabelas: demo_by_first_language.
+- Gráfico não decidido.
