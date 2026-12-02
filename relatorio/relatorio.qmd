@@ -238,9 +238,69 @@ Complementando, foi feito um head() nos bancos de dados para verificar como eles
 
 ```{r}
 #| label: pre processamento 2
-#| echo: true
+#| echo: false
 #| eval: true
-lapply(bancos, head)
+
+head(demo_by_first_language) %>%
+  knitr::kable(
+    caption = "primeiras observações por primeiro idioma",
+    booktabs = FALSE,
+    row.names = FALSE
+  ) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    full_width = FALSE,
+    font_size = 8
+  )
+
+head(demo_by_nationality) %>%
+  knitr::kable(
+    caption = "primeiras observações por nacionalidade",
+    booktabs = FALSE,
+    row.names = FALSE
+  ) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    full_width = FALSE,
+    font_size = 8
+  )
+
+head(demo_by_reasons) %>%
+  knitr::kable(
+    caption = "primeiras observações por motivos de realizar o teste",
+    booktabs = FALSE,
+    row.names = FALSE
+  ) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    full_width = FALSE,
+    font_size = 8
+  )
+
+head(performance_by_first_language) %>%
+  knitr::kable(
+    caption = "primeiras observações por primeiro idioma",
+    booktabs = FALSE,
+    row.names = FALSE
+  ) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    full_width = FALSE,
+    font_size = 8
+  )
+
+head(performance_by_nationality) %>%
+  knitr::kable(
+    caption = "primeiras observações por nacionalidade",
+    booktabs = FALSE,
+    row.names = FALSE
+  ) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    full_width = FALSE,
+    font_size = 8
+  )
+
 ```
 
 Ao verificar as variáveis, pode-se perceber que cada linha não representa um individuo que fez um teste, mas um conjunto de observações organizadas pelo nome específico de cada tabela, em conjunto com o ano, tipo de teste e faixa de notas. 
@@ -297,30 +357,42 @@ Para continuar o processo de verificação, foi feita uma breve seleção de som
 
 demo_by_first_language %>%
   group_by(language, year, type) %>%
-  summarise(
-    soma_percent = sum(percent),
-    .groups = "drop"
-  ) %>%
+  summarise(soma_percent = sum(percent), .groups = "drop") %>%
   arrange(soma_percent) %>%
-  slice_head(n = 5)
+  slice_head(n = 5) %>%
+  knitr::kable(
+    caption = "Cinco menores somas percentuais por primeiro idioma",
+    align = "lllr",
+    booktabs = FALSE
+  )
 
 demo_by_nationality %>%
   group_by(nationality, year, type) %>%
-  summarise(
-    soma_percent = sum(percent),
-    .groups = "drop"
-  ) %>%
+  summarise(soma_percent = sum(percent), .groups = "drop") %>%
   arrange(soma_percent) %>%
-  slice_head(n = 5)
+  slice_head(n = 5) %>%
+  knitr::kable(
+    caption = "Cinco menores somas percentuais por nacionalidade",
+    align = "lllr",
+    booktabs = FALSE
+  )
 
 demo_by_reasons %>%
   group_by(reason, year, type) %>%
-  summarise(
-    soma_percent = sum(percent),
-    .groups = "drop"
-  ) %>%
+  summarise(soma_percent = sum(percent), .groups = "drop") %>%
   arrange(soma_percent) %>%
-  slice_head(n = 5)
+  slice_head(n = 5) %>%
+  knitr::kable(
+    caption = "Cinco menores somas percentuais por motivo de realização",
+    align = "lllr",
+    booktabs = FALSE
+  ) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    full_width = FALSE,
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "5cm")
 
 ```
 
