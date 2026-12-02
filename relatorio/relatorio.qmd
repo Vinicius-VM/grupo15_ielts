@@ -447,23 +447,103 @@ knitr::kable(resumo_motivos, caption = "Distribuição percentual por motivos")
 
 ```
 
-Com esse resultado, foi evidenciado que os percentuais imperfeitos estão concentrados em 2022-2023. 
+Com esse resultado, foi evidenciado que os percentuais imperfeitos estão concentrados apenas no ano de 2022-2023. Isso não significa que deve-se descartá-los, porém é significativo para as análises e merece ser considerado tanto nas seções de análise quanto na conclusão do trabalho (dado que é uma limitação).
 
-### Score
+Apenas por via das dúvidas, foi feito o processo abaixo para confirmar se não havia nenhum valor individual negativo ou acima de 1. Os resultados foram ocultados para não ocupar espaço, mas foram nulos (indicando que não há porcentagens individuais que aparentam ser irregulares).
 
 ```{r}
 #| label: pre processamento 7
 #| echo: true
 #| eval: false
 
-summary(performance_by_first_language$score)
-summary(performance_by_nationality$score)
+demo_by_first_language %>%
+  filter(percent < 0 | percent > 1)
+demo_by_nationality %>%
+  filter(percent < 0 | percent > 1)
+demo_by_reasons %>%
+  filter(percent < 0 | percent > 1)
 ```
+
+### Score
+
+Para analisar o Score, a forma mais adequada é fazer um resumo dos dados, para verificar se não houve valores negativos ou acima do máximo do teste (que é 9). Dado que Já foi confirmado que essa tabela não apresenta valores negativos e contém apenas números, Não é necessário verificar diferentes observações (se ela fosse em character, haveria a necessidade de converter para numérica).
+
+```{r}
+#| label: pre processamento 8
+#| echo: false
+#| eval: true
+
+knitr::kable(
+  data.frame(
+    Estatística = names(summary(performance_by_first_language$score)),
+    Valor = as.vector(summary(performance_by_first_language$score))
+  ),
+  caption = "Resumo estatístico de Score por primeiro idioma",
+  align = "lr",
+  booktabs = FALSE,
+  row.names = FALSE
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 8
+  )
+
+knitr::kable(
+  data.frame(
+    Estatística = names(summary(performance_by_nationality$score)),
+    Valor = as.vector(summary(performance_by_nationality$score))
+  ),
+  caption = "Resumo estatístico de Score por nacionalidade",
+  align = "lr",
+  booktabs = FALSE,
+  row.names = FALSE
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 8
+  )
+```
+
+Com o resultado dessas tabelas, confirma-se que não há valores fora do esperado e os valores de Score das tabelas de performance podem ser usados sem problemas.
 
 
 ## Processo
 
 
+## Relação Entre Variáveis
+
+A (figura) explora a relação entre peso e consumo dos veículos.
+
+(grafico)
+[**Interprete o gráfico**: O que a relação entre as variáveis indica? Há algum padrão interessante?]
+
 # Resultados e Discussão {#sec-resultados}
+
+[**Instrução**: Sintetize os principais achados, retomando os objetivos enunciados na @sec-intro. 
+Não apresente resultados novos aqui — apenas interprete e contextualize o que foi encontrado.]
+
+Este trabalho apresentou uma análise estatística de [**tema**], com base em um conjunto de 
+dados contendo (negocio) observações. Os principais achados foram:
+
+- [Achado 1 — com referência à seção ou figura correspondente, ex.: conforme @fig-boxplot];
+- [Achado 2];
+- [Achado 3].
+
+[Limitações do estudo e sugestões para trabalhos futuros, se pertinente.]
+
+::: {.callout-note}
+# Declaração de Uso de Inteligência Artificial
+
+Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxílio no processo de elaboração. 
+Especificamente, [**descreva aqui**: ex. "o assistente Claude (Anthropic) foi utilizado para revisão 
+gramatical e sugestões de estrutura textual"]. Todas as análises estatísticas, interpretações dos 
+resultados e conclusões são de responsabilidade exclusiva dos autores. O uso de IA foi restrito a 
+[**descreva a limitação**: ex. "apoio na escrita e formatação, não na condução das análises"]. 
+Os autores declaram que revisaram criticamente todo o conteúdo gerado com auxílio de IA.
+:::
+
+---
+
+# Referências {.unnumbered}
 
 
