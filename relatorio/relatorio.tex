@@ -644,7 +644,7 @@ principais resultados, assim como possíveis limitações da análise.
 
 \section{2. Materiais e Métodos}\label{sec-metodos}
 
-\subsection{2.1. Conjunto de Dados}\label{conjunto-de-dados}
+\subsection{Conjunto de Dados}\label{conjunto-de-dados}
 
 Os dados utilizados neste trabalho foram obtidos por meio do projeto
 TidyTuesday, em sua edição publicada em 18/08/2026, contendo informações
@@ -1027,73 +1027,338 @@ year & menor\_soma & maior\_soma & media\_soma \\
 \end{longtable}
 
 Com esse resultado, foi evidenciado que os percentuais imperfeitos estão
-concentrados em apenas no ano de 2022-2023. Isso não significa que
-deve-se descartá-los, porém é significativo para as análises e merece
-ser considerado tanto nas seções de análise quanto na conclusão do
-trabalho (dado que é uma limitação).
+concentrados apenas no ano de 2022-2023. Isso não significa que deve-se
+descartá-los, porém é significativo para as análises e merece ser
+considerado tanto nas seções de análise quanto na conclusão do trabalho
+(dado que é uma limitação).
 
-\subsubsection{Score}\label{score}
+Apenas por via das dúvidas, foi feito o processo abaixo para confirmar
+se não havia nenhum valor individual negativo ou acima de 1. Os
+resultados foram ocultados para não ocupar espaço, mas foram nulos
+(indicando que não há porcentagens individuais que aparentam ser
+irregulares).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{demo\_by\_first\_language }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(percent }\SpecialCharTok{\textless{}} \DecValTok{0} \SpecialCharTok{|}\NormalTok{ percent }\SpecialCharTok{\textgreater{}} \DecValTok{1}\NormalTok{)}
+\NormalTok{demo\_by\_nationality }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(percent }\SpecialCharTok{\textless{}} \DecValTok{0} \SpecialCharTok{|}\NormalTok{ percent }\SpecialCharTok{\textgreater{}} \DecValTok{1}\NormalTok{)}
+\NormalTok{demo\_by\_reasons }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(percent }\SpecialCharTok{\textless{}} \DecValTok{0} \SpecialCharTok{|}\NormalTok{ percent }\SpecialCharTok{\textgreater{}} \DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Score}\label{sec-score-resumo1}
 
 Para analisar o Score, a forma mais adequada é fazer um resumo dos
 dados, para verificar se não houve valores negativos ou acima do máximo
-do teste (que é 9). Dado que Já foi confirmado que essa tabela não
-apresenta valores negativos e contém apenas números, Não é necessário
-verificar diferentes observações (se ela fosse em character, haveria a
-necessidade de converter para numérica).
+do teste (que é 9).
 
 \begingroup\fontsize{8}{10}\selectfont
 
-\begin{longtable}[t]{lr}
-\caption{\label{tab:pre processamento 7}Resumo estatístico de Score por primeiro idioma}\\
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{3.5cm}>{\raggedleft\arraybackslash}p{2.5cm}}
+\caption{\label{tab:pre processamento 8}Valores mínimo e máximo de Score por primeiro idioma}\\
 \toprule
 Estatística & Valor\\
 \midrule
-Min. & 4.273934\\
-1st Qu. & 5.959852\\
-Median & 6.277737\\
-Mean & 6.287684\\
-3rd Qu. & 6.622970\\
-\addlinespace
-Max. & 8.148500\\
+Mínimo & 4.273934\\
+Máximo & 8.148500\\
 \bottomrule
 \end{longtable}
 \endgroup{}
 
 \begingroup\fontsize{8}{10}\selectfont
 
-\begin{longtable}[t]{lr}
-\caption{\label{tab:pre processamento 7}Resumo estatístico de Score por nacionalidade}\\
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{3.5cm}>{\raggedleft\arraybackslash}p{2.5cm}}
+\caption{\label{tab:pre processamento 8}Valores mínimo e máximo de Score por nacionalidade}\\
 \toprule
 Estatística & Valor\\
 \midrule
-Min. & 4.244239\\
-1st Qu. & 5.900000\\
-Median & 6.249425\\
-Mean & 6.259188\\
-3rd Qu. & 6.608176\\
-\addlinespace
-Max. & 8.726638\\
+Mínimo & 4.244239\\
+Máximo & 8.726638\\
 \bottomrule
 \end{longtable}
 \endgroup{}
 
-\subsection{Processo}\label{processo}
+Com o resultado dessa observação, confirma-se que não há valores fora do
+intervalo esperado, portanto todos os valores Score das tabelas de
+performance podem ser utilizados sem problemas.
+
+\subsection{Técnicas Estatísticas}\label{sec-tecnicas}
+
+Antes de começar a fazer as análises, devido às características dos
+dados que foram descobertas durante a etapa de pré-processamento dos
+dados, foi decidido que seria prático dividir as tabelas em dois grupos,
+organizados pela forma como seus dados se comportam.
+
+Grupo A: demo\_by\_first\_language, demo\_by\_nationality,
+demo\_by\_reasons.
+
+Grupo B: performance\_by\_first\_language, performance\_by\_nationality.
+
+Apesar de ambos os grupos terem tabelas por um nome específico
+(nacionalidade, primeira lingua ou motivos), tipo de teste e pelo ano em
+que estão sendo feitas, as tabelas do Grupo A reúnem a distribuição de
+individuos por faixa de valores de performance enquanto as do Grupo B
+reúnem a média de performance de cada grupo a cada etapa do teste (o que
+justifica a diferença de linhas vista na seção 2.1. do trabalho).
+
+Referente às análises em si, elas foram organizadas em 3 etapas
+complementares que tornam-se mais aprofundadas conforme sua ordem. Essa
+divisão foi feita para ir das informações mais simples até às mais
+avançadas, de maneira que fique mais fácil de entender o conjunto
+inteiro (afinal cada uma abre espaço para a seguinte). A divisão foi
+feita da forma descrita abaixo.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Análise descritiva: foram utilizadas medidas de tendência central,
+  cálculos de frequência e proporção, cálculo de variancia e
+  desvio-padrão (amostrais).
+\item
+  Análise exploratória e visualização de dados: criações de gráficos
+  para auxiliar na visualização, como histogramas, gráficos de barras,
+  boxplots e (inserir aqui).
+\end{enumerate}
+
+EDITAR O TRES (3. Análise de relações entre variáveis: investigação de
+possíveis associações entre características dos participantes e seus
+desempenhos, considerando comparações entre grupos, variações temporais
+e relações entre variáveis quantitativas, conforme a disponibilidade dos
+dados.)
+
+Todas as análises foram conduzidas no ambiente R (\citeproc{ref-R2024}{R
+Core Team, 2024}), com auxílio dos pacotes tidyverse
+(\citeproc{ref-Wickham2019}{Wickham; Averick; Bryan; Chang; McGowan;
+François; Grolemund; Hayes; Henry; Hester; Kuhn; Pedersen; Miller;
+Bache; Müller; Ooms; Robinson; Seidel; Spinu; Takahashi; Vaughan; Wilke;
+Woo; Yutani, 2019}) e ggplot2 (\citeproc{ref-Wickham2016}{Wickham,
+2016}).
+
+\subsubsection{Análise descritiva}\label{anuxe1lise-descritiva}
+
+Essa etapa da análise foi feita utilizando cálculos simples como média
+aritmética, cálculo de quartis, mediana, cálculos de frequencia e
+proporção, desvio-padrão e variância amostral (ambos são amostrais
+devido ao conjunto de dados não ser um censo). Suas fórmulas não foram
+individualmente listados nessa seção, devido à sua simplicidade e ao
+fato de que não foram escolhidas formas diferentes das fornecidas no
+ambiente R (\citeproc{ref-R2024}{R Core Team, 2024}). Além disso, é
+importante dizer que, como a maioria das variáveis são qualitativas,
+alguns cálculos serão diferentes.
+
+\subsubsection{Análise exploratória}\label{anuxe1lise-exploratuxf3ria}
+
+\subsubsection{(metodo 3 e adiante) - explicitar o cálculo que será
+feito e por
+que.}\label{metodo-3-e-adiante---explicitar-o-cuxe1lculo-que-seruxe1-feito-e-por-que.}
+
+\section{Resultados e Discussão}\label{sec-resultados}
+
+\subsection{Análise Descritiva}\label{anuxe1lise-descritiva-1}
+
+Para fazer a análise descritiva e seguindo o que foi estabelecido em
+Seção~\ref{sec-score-resumo1}, foi resolvido que a organização adequada
+seria a de separar cada etapa e ir constuindo as conclusões conforme se
+avança. Dessa maneira, conforme vai se passando pelos processos
+descritivos, quem estiver lendo o arquivo começa a ter uma interpretação
+quase guiada acerca da análise, ajudando a entender o que os
+pesquisadores pensaram durante sua execução.
+
+\subsubsection{Medidas Centrais}\label{medidas-centrais}
+
+Para analisar as medidas centrais de percent e score, foram feitas
+tabelas semelhantes à Seção~\ref{sec-score-resumo1}, porém dessa vez com
+a inserção de outras observações importantes (como quartis, média e
+mediana).
+
+Grupo A.
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{3.5cm}rrr}
+\caption{\label{tab:medidas centrais 1}Medidas descritivas dos percentuais por primeiro idioma e ano}\\
+\toprule
+Estatística & 2022-2023 & 2023-2024 & 2024-2025\\
+\midrule
+Mínimo & 0.0000 & 0.0000 & 0.0000\\
+1º quartil & 0.0100 & 0.0128 & 0.0134\\
+Mediana & 0.0600 & 0.0662 & 0.0675\\
+Média & 0.0833 & 0.0833 & 0.0833\\
+3º quartil & 0.1500 & 0.1447 & 0.1444\\
+\addlinespace
+Máximo & 0.3500 & 0.3637 & 0.3561\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{3.5cm}rrr}
+\caption{\label{tab:medidas centrais 1}Medidas descritivas dos percentuais por nacionalidade e ano}\\
+\toprule
+Estatística & 2022-2023 & 2023-2024 & 2024-2025\\
+\midrule
+Mínimo & 0.0000 & 0.0000 & 0.0000\\
+1º quartil & 0.0100 & 0.0141 & 0.0144\\
+Mediana & 0.0600 & 0.0675 & 0.0701\\
+Média & 0.0833 & 0.0833 & 0.0833\\
+3º quartil & 0.1500 & 0.1463 & 0.1450\\
+\addlinespace
+Máximo & 0.4400 & 0.2774 & 0.4702\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{3.5cm}rrr}
+\caption{\label{tab:medidas centrais 1}Medidas descritivas dos percentuais por motivações e ano}\\
+\toprule
+Estatística & 2022-2023 & 2023-2024 & 2024-2025\\
+\midrule
+Mínimo & 0.0000 & 0.0000 & 0.0000\\
+1º quartil & 0.0100 & 0.0159 & 0.0149\\
+Mediana & 0.0600 & 0.0663 & 0.0621\\
+Média & 0.0832 & 0.0833 & 0.0833\\
+3º quartil & 0.1500 & 0.1400 & 0.1410\\
+\addlinespace
+Máximo & 0.2900 & 0.2823 & 0.2686\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+Grupo B.
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{3.5cm}rrr}
+\caption{\label{tab:medidas centrais 2}Medidas descritivas dos Scores por primeiro idioma e ano}\\
+\toprule
+Estatística & 2022-2023 & 2023-2024 & 2024-2025\\
+\midrule
+Mínimo & 4.9 & 4.46 & 4.27\\
+1º quartil & 6.0 & 5.90 & 6.00\\
+Mediana & 6.3 & 6.23 & 6.30\\
+Média & 6.3 & 6.24 & 6.33\\
+3º quartil & 6.6 & 6.61 & 6.66\\
+\addlinespace
+Máximo & 8.1 & 8.14 & 8.15\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{3.5cm}rrr}
+\caption{\label{tab:medidas centrais 2}Medidas descritivas dos Scores por nacionalidade e ano}\\
+\toprule
+Estatística & 2022-2023 & 2023-2024 & 2024-2025\\
+\midrule
+Mínimo & 4.30 & 4.45 & 4.24\\
+1º quartil & 5.90 & 5.83 & 5.96\\
+Mediana & 6.25 & 6.22 & 6.28\\
+Média & 6.26 & 6.20 & 6.31\\
+3º quartil & 6.60 & 6.60 & 6.65\\
+\addlinespace
+Máximo & 8.60 & 7.81 & 8.73\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+Com isso, pode-se observar as mudanças dos variáveis conforme os anos e
+perceber como valores como a média ou valor máximo, mudam. Por exemplo,
+ao observar o Grupo A, pode-se perceber que na tabela de
+demo\_by\_first\_language, conforme os anos, o primeiro quartil foi
+aumentando, enquanto o terceiro se reduziu, assim como a mediana teve um
+leve aumento, apesar da média de distribuições continuar a mesma. Isso
+significa que houve uma mudança na distribuição dos dados (inclusive
+reduzindo o intervalo entre os quartils), apesar de não ter afetado a
+média em si. Porém, extrair informações do Grupo A continua muito
+dificil nessa etapa, e ao mesmo tempo, os valores do Grupo B continuam
+relativamente estáveis (abaixam um pouco no ano de 2023, mas sobem
+novamente). Portanto até o momento, a análise descritiva serviu apenas
+para mostrar a consistencia dos valores e suas distribuições (vale
+destacar que posteriormente será contabilizado a quantia de observações
+por país e ano, para acrescentar à conclusão feita até o momento).
+
+\subsubsection{Frequências e
+proporções}\label{frequuxeancias-e-proporuxe7uxf5es}
+
+Para essa etapa, foi resolvido que cada divisão de notas (Band e Score)
+fosse analisada de acordo com sua frequencia e proporção durante os
+anos, para que pudesse ser visto se os valores tendem a se concentrar em
+extremos ou na média. Para o primeiro grupo, foram feitos gráficos a
+partir de band no eixo X e percent no eixo Y, com as cores indicando
+cada faixa de ano (para facilitar a comparação e lidar com o problema de
+porcentagens inconsistentes em 2022).
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 1-1.pdf}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 2-1.pdf}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 3-1.pdf}}
+
+Avaliando esses resultados, pode-se perceber que suas distribuições são
+parecidas (a maioria dos valores concentrados no centro). Para verificar
+se o mesmo padrão se repete no Grupo B, resolveu-se fazer a mesma coisa
+relacionando scores com números brutos de observações, porém dessa vez
+reunindo os anos juntamente (ao invés de separar).
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 4-1.pdf}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 5-1.pdf}}
+
+Esse grupo tem um padrão parecido, apesar de ter sido adotada uma
+visualização mais geral. Isso demonstra que os dados em todas as tabelas
+tendem a se concentrar na média e são relativamente estáveis durante os
+anos, com apenas algumas flutuações (essa conclusão foi feita com as
+tabelas anteriores em mente).
+
+\subsubsection{Variancia e Desvio
+padrão}\label{variancia-e-desvio-padruxe3o}
+
+Após a última etapa, que foi feita apenas como uma analise inicial para
+ver distribuições e entender os dados, foi feito um cálculo rápido para
+compreender o desvio padrão e variancia das variáveis quantitativas cada
+tabela.
+
+\begin{longtable}[]{@{}llrr@{}}
+\caption{Variância e desvio padrão amostrais das variáveis
+quantitativas}\tabularnewline
+\toprule\noalign{}
+Conjunto & Variavel & Variancia & Desvio\_Padrao \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Conjunto & Variavel & Variancia & Desvio\_Padrao \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+demo\_by\_first\_language & percent & 0.0057 & 0.0754 \\
+demo\_by\_nationality & percent & 0.0054 & 0.0733 \\
+demo\_by\_reasons & percent & 0.0053 & 0.0730 \\
+performance\_by\_first\_language & score & 0.2561 & 0.5060 \\
+performance\_by\_nationality & score & 0.3169 & 0.5629 \\
+\end{longtable}
+
+A partir desses dados de variância, pode-se concluir referente ao Grupo
+A de que as três tabelas tem valores de variância muito próximos (0,0053
+a 0,0057) e desvios padrão também (0,0730 a 0,0754), indicando uma
+dispersão bastante parecida entre os percentuais registrados. Em
+contrapartida, o Grupo B tem uma variancia (0,2561 e 0,3169) e desvio
+padrão (0,5060 e 0,5629) um pouco maiores, indicando uma dispersão maior
+entre si, ao comparados um com o outro.
+
+\subsubsection{}\label{section}
 
 \subsection{Relação Entre
 Variáveis}\label{relauxe7uxe3o-entre-variuxe1veis}
 
 A (figura) explora a relação entre peso e consumo dos veículos.
-
-(grafico) {[}\textbf{Interprete o gráfico}: O que a relação entre as
-variáveis indica? Há algum padrão interessante?{]}
-
-\section{Resultados e Discussão}\label{sec-resultados}
-
-\textbf{?@sec-intro}
-
-Este trabalho apresentou uma análise estatística de {[}\textbf{tema}{]},
-com base em um conjunto de dados contendo (negocio) observações. Os
-principais achados foram:
 
 \begin{itemize}
 \tightlist
@@ -1135,10 +1400,25 @@ avance em suas metas}. Disponível em:
 \textless{}\url{https://www.britishcouncil.org.br/exame/ielts}\textgreater.
 Acesso em: 1 dez. 2026.
 
+\bibitem[\citeproctext]{ref-R2024}
+R CORE TEAM. \textbf{\href{https://www.R-project.org/}{R: A Language and
+Environment for Statistical Computing}}. Vienna, Austria: R Foundation
+for Statistical Computing, 2024.
+
 \bibitem[\citeproctext]{ref-IELTS_exam_results}
 TIDYTUESDAY. \textbf{IELTS Data}. Disponível em:
 \textless{}\url{https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-18/readme.md}\textgreater.
 Acesso em: 1 dez. 2026.
+
+\bibitem[\citeproctext]{ref-Wickham2016}
+WICKHAM, H. \textbf{\href{https://ggplot2.tidyverse.org}{ggplot2:
+Elegant Graphics for Data Analysis}}. {[}s.l.{]} Springer-Verlag New
+York, 2016.
+
+\bibitem[\citeproctext]{ref-Wickham2019}
+WICKHAM, H. et al. \href{https://doi.org/10.21105/joss.01686}{Welcome to
+the {tidyverse}}. \textbf{Journal of Open Source Software}, v. 4, n. 43,
+p. 1686, 2019.
 
 \end{CSLReferences}
 
