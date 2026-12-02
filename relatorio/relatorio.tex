@@ -298,6 +298,21 @@
  
 
 
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{xcolor}
 \usepackage{etoolbox}
@@ -332,6 +347,22 @@
   fontsize=\small,
   baselinestretch=1.15
 }
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -718,58 +749,95 @@ variáveis}\label{distribuiuxe7uxe3o-das-variuxe1veis}
 Complementando, foi feito um head() nos bancos de dados para verificar
 como eles distribuem suas variáveis.
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{lapply}\NormalTok{(bancos, head)}
-\end{Highlighting}
-\end{Shaded}
+\begingroup\fontsize{8}{10}\selectfont
 
-\begin{verbatim}
-$demo_by_first_language
-      type language band    percent      year
-1 Academic   Arabic   <4 0.02129345 2024-2025
-2 Academic   Arabic    4 0.03710248 2024-2025
-3 Academic   Arabic  4.5 0.08149190 2024-2025
-4 Academic   Arabic    5 0.13799075 2024-2025
-5 Academic   Arabic  5.5 0.17022936 2024-2025
-6 Academic   Arabic    6 0.15888823 2024-2025
+\begin{longtable}[t]{lllrl}
+\caption{\label{tab:pre processamento 2}primeiras observações por primeiro idioma}\\
+\toprule
+type & language & band & percent & year\\
+\midrule
+Academic & Arabic & <4 & 0.0212934 & 2024-2025\\
+Academic & Arabic & 4 & 0.0371025 & 2024-2025\\
+Academic & Arabic & 4.5 & 0.0814919 & 2024-2025\\
+Academic & Arabic & 5 & 0.1379907 & 2024-2025\\
+Academic & Arabic & 5.5 & 0.1702294 & 2024-2025\\
+\addlinespace
+Academic & Arabic & 6 & 0.1588882 & 2024-2025\\
+\bottomrule
+\end{longtable}
+\endgroup{}
 
-$demo_by_nationality
-      type nationality band      percent      year
-1 Academic  Azerbaijan   <4 0.0005647803 2024-2025
-2 Academic  Azerbaijan    4 0.0031627697 2024-2025
-3 Academic  Azerbaijan  4.5 0.0115215181 2024-2025
-4 Academic  Azerbaijan    5 0.0379532362 2024-2025
-5 Academic  Azerbaijan  5.5 0.1074212131 2024-2025
-6 Academic  Azerbaijan    6 0.1834406416 2024-2025
+\begingroup\fontsize{8}{10}\selectfont
 
-$demo_by_reasons
-      type         reason band     percent      year
-1 Academic For employment   <4 0.004236575 2024-2025
-2 Academic For employment    4 0.009076371 2024-2025
-3 Academic For employment  4.5 0.024998597 2024-2025
-4 Academic For employment    5 0.063099714 2024-2025
-5 Academic For employment  5.5 0.125610235 2024-2025
-6 Academic For employment    6 0.183337074 2024-2025
+\begin{longtable}[t]{lllrl}
+\caption{\label{tab:pre processamento 2}primeiras observações por nacionalidade}\\
+\toprule
+type & nationality & band & percent & year\\
+\midrule
+Academic & Azerbaijan & <4 & 0.0005648 & 2024-2025\\
+Academic & Azerbaijan & 4 & 0.0031628 & 2024-2025\\
+Academic & Azerbaijan & 4.5 & 0.0115215 & 2024-2025\\
+Academic & Azerbaijan & 5 & 0.0379532 & 2024-2025\\
+Academic & Azerbaijan & 5.5 & 0.1074212 & 2024-2025\\
+\addlinespace
+Academic & Azerbaijan & 6 & 0.1834406 & 2024-2025\\
+\bottomrule
+\end{longtable}
+\endgroup{}
 
-$performance_by_first_language
-      type language      part    score      year
-1 Academic   Arabic listening 5.703570 2024-2025
-2 Academic   Arabic   reading 6.099949 2024-2025
-3 Academic   Arabic   writing 5.539552 2024-2025
-4 Academic   Arabic  speaking 6.215372 2024-2025
-5 Academic   Arabic   overall 5.953004 2024-2025
-6 Academic    Azeri listening 6.581207 2024-2025
+\begingroup\fontsize{8}{10}\selectfont
 
-$performance_by_nationality
-      type nationality      part    score      year
-1 Academic  Azerbaijan listening 6.584999 2024-2025
-2 Academic  Azerbaijan   reading 6.895007 2024-2025
-3 Academic  Azerbaijan   writing 6.072179 2024-2025
-4 Academic  Azerbaijan  speaking 6.578166 2024-2025
-5 Academic  Azerbaijan   overall 6.595053 2024-2025
-6 Academic  Bangladesh listening 5.815978 2024-2025
-\end{verbatim}
+\begin{longtable}[t]{lllrl}
+\caption{\label{tab:pre processamento 2}primeiras observações por motivos de realizar o teste}\\
+\toprule
+type & reason & band & percent & year\\
+\midrule
+Academic & For employment & <4 & 0.0042366 & 2024-2025\\
+Academic & For employment & 4 & 0.0090764 & 2024-2025\\
+Academic & For employment & 4.5 & 0.0249986 & 2024-2025\\
+Academic & For employment & 5 & 0.0630997 & 2024-2025\\
+Academic & For employment & 5.5 & 0.1256102 & 2024-2025\\
+\addlinespace
+Academic & For employment & 6 & 0.1833371 & 2024-2025\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{lllrl}
+\caption{\label{tab:pre processamento 2}primeiras observações por primeiro idioma}\\
+\toprule
+type & language & part & score & year\\
+\midrule
+Academic & Arabic & listening & 5.703570 & 2024-2025\\
+Academic & Arabic & reading & 6.099949 & 2024-2025\\
+Academic & Arabic & writing & 5.539552 & 2024-2025\\
+Academic & Arabic & speaking & 6.215372 & 2024-2025\\
+Academic & Arabic & overall & 5.953004 & 2024-2025\\
+\addlinespace
+Academic & Azeri & listening & 6.581207 & 2024-2025\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{lllrl}
+\caption{\label{tab:pre processamento 2}primeiras observações por nacionalidade}\\
+\toprule
+type & nationality & part & score & year\\
+\midrule
+Academic & Azerbaijan & listening & 6.584999 & 2024-2025\\
+Academic & Azerbaijan & reading & 6.895007 & 2024-2025\\
+Academic & Azerbaijan & writing & 6.072179 & 2024-2025\\
+Academic & Azerbaijan & speaking & 6.578166 & 2024-2025\\
+Academic & Azerbaijan & overall & 6.595053 & 2024-2025\\
+\addlinespace
+Academic & Bangladesh & listening & 5.815978 & 2024-2025\\
+\bottomrule
+\end{longtable}
+\endgroup{}
 
 Ao verificar as variáveis, pode-se perceber que cada linha não
 representa um individuo que fez um teste, mas um conjunto de observações
@@ -841,38 +909,61 @@ Com isso, pode-se verificar se os valores foram implementados
 corretamente (fechando 100\%) ou se houve algum erro durante a inserção
 das porcentagens.
 
-\begin{verbatim}
-# A tibble: 5 x 4
-  language  year      type             soma_percent
-  <chr>     <chr>     <chr>                   <dbl>
-1 Filipino  2022-2023 Academic                 0.98
-2 German    2022-2023 General_Training         0.98
-3 Other     2022-2023 Academic                 0.98
-4 Ukrainian 2022-2023 General_Training         0.98
-5 Malayalam 2022-2023 General_Training         0.98
-\end{verbatim}
+\begin{longtable}[]{@{}lllr@{}}
+\caption{Cinco menores somas percentuais por primeiro
+idioma}\tabularnewline
+\toprule\noalign{}
+language & year & type & soma\_percent \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+language & year & type & soma\_percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Filipino & 2022-2023 & Academic & 0.98 \\
+German & 2022-2023 & General\_Training & 0.98 \\
+Other & 2022-2023 & Academic & 0.98 \\
+Ukrainian & 2022-2023 & General\_Training & 0.98 \\
+Malayalam & 2022-2023 & General\_Training & 0.98 \\
+\end{longtable}
 
-\begin{verbatim}
-# A tibble: 5 x 4
-  nationality year      type             soma_percent
-  <chr>       <chr>     <chr>                   <dbl>
-1 India       2022-2023 Academic                 0.97
-2 Zimbabwe    2022-2023 Academic                 0.98
-3 Sri Lanka   2022-2023 General_Training         0.98
-4 Bangladesh  2022-2023 General_Training         0.99
-5 Bhutan      2022-2023 Academic                 0.99
-\end{verbatim}
+\begin{longtable}[]{@{}lllr@{}}
+\caption{Cinco menores somas percentuais por
+nacionalidade}\tabularnewline
+\toprule\noalign{}
+nationality & year & type & soma\_percent \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+nationality & year & type & soma\_percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+India & 2022-2023 & Academic & 0.97 \\
+Zimbabwe & 2022-2023 & Academic & 0.98 \\
+Sri Lanka & 2022-2023 & General\_Training & 0.98 \\
+Bangladesh & 2022-2023 & General\_Training & 0.99 \\
+Bhutan & 2022-2023 & Academic & 0.99 \\
+\end{longtable}
 
-\begin{verbatim}
-# A tibble: 5 x 4
-  reason                                                year  type  soma_percent
-  <chr>                                                 <chr> <chr>        <dbl>
-1 For higher education short course (three months or l~ 2022~ Acad~         0.97
-2 For registration as a doctor                          2022~ Gene~         0.98
-3 For higher education extended course (three months o~ 2022~ Acad~         0.99
-4 For other education purposes                          2022~ Acad~         0.99
-5 For professional registration (NOT medical)           2022~ Acad~         0.99
-\end{verbatim}
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{5cm}llr}
+\caption{\label{tab:pre processamento 5}Cinco menores somas percentuais por motivo de realização}\\
+\toprule
+reason & year & type & soma\_percent\\
+\midrule
+For higher education short course (three months or less) & 2022-2023 & Academic & 0.97\\
+For registration as a doctor & 2022-2023 & General\_Training & 0.98\\
+For higher education extended course (three months or more) & 2022-2023 & Academic & 0.99\\
+For other education purposes & 2022-2023 & Academic & 0.99\\
+For professional registration (NOT medical) & 2022-2023 & Academic & 0.99\\
+\bottomrule
+\end{longtable}
+\endgroup{}
 
 Com esse resultado, pode-se notar que alguns valores estavam diferentes
 de 100\%, o que significa que possivelmente houve algum erro na inserção
@@ -936,51 +1027,105 @@ year & menor\_soma & maior\_soma & media\_soma \\
 \end{longtable}
 
 Com esse resultado, foi evidenciado que os percentuais imperfeitos estão
-concentrados em 2022-2023.
+concentrados em apenas no ano de 2022-2023. Isso não significa que
+deve-se descartá-los, porém é significativo para as análises e merece
+ser considerado tanto nas seções de análise quanto na conclusão do
+trabalho (dado que é uma limitação).
 
 \subsubsection{Score}\label{score}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{summary}\NormalTok{(performance\_by\_first\_language}\SpecialCharTok{$}\NormalTok{score)}
-\FunctionTok{summary}\NormalTok{(performance\_by\_nationality}\SpecialCharTok{$}\NormalTok{score)}
-\end{Highlighting}
-\end{Shaded}
+Para analisar o Score, a forma mais adequada é fazer um resumo dos
+dados, para verificar se não houve valores negativos ou acima do máximo
+do teste (que é 9). Dado que Já foi confirmado que essa tabela não
+apresenta valores negativos e contém apenas números, Não é necessário
+verificar diferentes observações (se ela fosse em character, haveria a
+necessidade de converter para numérica).
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{lr}
+\caption{\label{tab:pre processamento 7}Resumo estatístico de Score por primeiro idioma}\\
+\toprule
+Estatística & Valor\\
+\midrule
+Min. & 4.273934\\
+1st Qu. & 5.959852\\
+Median & 6.277737\\
+Mean & 6.287684\\
+3rd Qu. & 6.622970\\
+\addlinespace
+Max. & 8.148500\\
+\bottomrule
+\end{longtable}
+\endgroup{}
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{lr}
+\caption{\label{tab:pre processamento 7}Resumo estatístico de Score por nacionalidade}\\
+\toprule
+Estatística & Valor\\
+\midrule
+Min. & 4.244239\\
+1st Qu. & 5.900000\\
+Median & 6.249425\\
+Mean & 6.259188\\
+3rd Qu. & 6.608176\\
+\addlinespace
+Max. & 8.726638\\
+\bottomrule
+\end{longtable}
+\endgroup{}
 
 \subsection{Processo}\label{processo}
 
+\subsection{Relação Entre
+Variáveis}\label{relauxe7uxe3o-entre-variuxe1veis}
+
+A (figura) explora a relação entre peso e consumo dos veículos.
+
+(grafico) {[}\textbf{Interprete o gráfico}: O que a relação entre as
+variáveis indica? Há algum padrão interessante?{]}
+
 \section{Resultados e Discussão}\label{sec-resultados}
 
-\subsection{Quarto}\label{quarto}
+\textbf{?@sec-intro}
 
-Quarto enables you to weave together content and executable code into a
-finished document. To learn more about Quarto see
-\url{https://quarto.org}.
+Este trabalho apresentou uma análise estatística de {[}\textbf{tema}{]},
+com base em um conjunto de dados contendo (negocio) observações. Os
+principais achados foram:
 
-\subsection{Running Code}\label{running-code}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{?@fig-boxplot};
+\item
+  {[}Achado 2{]};
+\item
+  {[}Achado 3{]}.
+\end{itemize}
 
-When you click the \textbf{Render} button a document will be generated
-that includes both content and the output of embedded code. You can
-embed code like this:
+{[}Limitações do estudo e sugestões para trabalhos futuros, se
+pertinente.{]}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\DecValTok{1} \SpecialCharTok{+} \DecValTok{1}
-\end{Highlighting}
-\end{Shaded}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Declaração de Uso de Inteligência Artificial}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
 
-\begin{verbatim}
-[1] 2
-\end{verbatim}
+Este trabalho utilizou ferramentas de inteligência artificial (IA) como
+auxílio no processo de elaboração. Especificamente, {[}\textbf{descreva
+aqui}: ex. ``o assistente Claude (Anthropic) foi utilizado para revisão
+gramatical e sugestões de estrutura textual''{]}. Todas as análises
+estatísticas, interpretações dos resultados e conclusões são de
+responsabilidade exclusiva dos autores. O uso de IA foi restrito a
+{[}\textbf{descreva a limitação}: ex. ``apoio na escrita e formatação,
+não na condução das análises''{]}. Os autores declaram que revisaram
+criticamente todo o conteúdo gerado com auxílio de IA.
 
-You can add options to executable code like this
+\end{tcolorbox}
 
-\begin{verbatim}
-[1] 4
-\end{verbatim}
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-The \texttt{echo:\ false} option disables the printing of code (only
-output is displayed).
+\section*{Referências}\label{referuxeancias}
+\addcontentsline{toc}{section}{Referências}
 
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{0}{1}
