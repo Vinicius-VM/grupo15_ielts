@@ -1,84 +1,192 @@
 
-/* Aqui fica o css a ser usado pelo app */
+/* ========================================
+   ESTILO GERAL
+======================================== */
 
-/* Esconde a barra de rolagem da sidebar */
-.sidebar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* Internet Explorer */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background-color: #FFFFFF;
+  color: #263238;
 }
 
-.sidebar::-webkit-scrollbar {
-  display: none; /* Chrome, Edge e Safari */
-}
+/* ========================================
+   BARRA SUPERIOR (NAVBAR)
+======================================== */
 
-
-/* Espaçamento interno da barra lateral */
-.sidebar {
-  padding: 20px 16px;
-}
-
-/* Espaçamento entre os filtros */
-.sidebar .form-group {
-  margin-bottom: 20px;
-}
-
-/* Títulos dos filtros */
-.sidebar label {
-  color: #cbd5df;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-/* Campos de seleção */
-.sidebar .form-select {
-  min-height: 42px;
-  border-radius: 8px;
-  padding: 8px 12px;
-}
-
-/* Botões da barra lateral */
-.sidebar .btn {
-  border-radius: 8px;
-  padding: 9px 14px;
-  font-weight: 600;
-}
-
-
-/* Cabeçalho principal */
 .navbar {
-  background-color: #10151b !important;
-  border-bottom: 1px solid #293640;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  background-color: #2B7BBB !important;
+  border-bottom: 1px solid #24699E;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  min-height: 42px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
 
-/* Nome do projeto no cabeçalho */
+/* Nome do projeto */
 .navbar-brand {
-  color: #e8edf2 !important;
-  font-size: 1.25rem;
+  color: #FFFFFF !important;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.5px;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 
 /* Links do cabeçalho */
 .navbar .nav-link {
-  color: #aab7c4 !important;
+  color: #FFFFFF !important;
+  padding-top: 8px;
+  padding-bottom: 8px;
   transition: color 0.2s ease;
 }
 
 .navbar .nav-link:hover {
-  color: #55b8b0 !important;
+  color: #DCEEFF !important;
 }
 
+/* ========================================
+   ESTRUTURA PRINCIPAL DO APLICATIVO
+======================================== */
 
+.container-fluid {
+  max-width: 100%;
+}
 
+/* Layout com sidebar */
+.bslib-sidebar-layout {
+  min-height: calc(100vh - 42px);
+  --bslib-sidebar-width: 210px;
+}
 
-/* Personalização global da paginação DT */
+/* ========================================
+   BARRA LATERAL (SIDEBAR)
+======================================== */
 
-/* Variáveis de cores do Bootstrap */
+.sidebar {
+  background-color: #F5F7FA;
+  padding: 12px 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Espaçamento entre filtros */
+.sidebar .form-group {
+  margin-bottom: 14px;
+}
+
+/* Títulos dos filtros */
+.sidebar label {
+  color: #37474F;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+/* Campos de seleção */
+.sidebar .form-select,
+.sidebar .form-control {
+  min-height: 38px;
+  border-radius: 8px;
+  padding: 7px 10px;
+  border: 1px solid #CED8E0;
+  background-color: #FFFFFF;
+  color: #263238;
+  font-size: 0.9rem;
+}
+
+/* Botões da sidebar */
+.sidebar .btn {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   ÁREA PRINCIPAL
+======================================== */
+
+.bslib-sidebar-layout > .main {
+  min-width: 0;
+  padding: 10px 15px;
+}
+
+/* Títulos */
+.main h1,
+.main h2,
+.main h3 {
+  color: #263238;
+}
+
+/* ========================================
+   CAMPOS DE SELEÇÃO
+======================================== */
+
+.selectize-input {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  min-height: 38px;
+  height: auto !important;
+  background-color: #FFFFFF !important;
+  border-color: #CED8E0 !important;
+  color: #263238 !important;
+  border-radius: 8px;
+}
+
+.selectize-input > .item {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  color: #263238 !important;
+}
+
+/* Foco nos campos */
+.form-control:focus,
+.form-select:focus,
+.selectize-input.focus {
+  border-color: #2B7BBB !important;
+  box-shadow: 0 0 0 0.2rem rgba(43, 123, 187, 0.15) !important;
+}
+
+/* ========================================
+   GRÁFICOS
+======================================== */
+
+.shiny-plot-output {
+  max-width: 100%;
+}
+
+/* ========================================
+   TABELAS DT
+======================================== */
+
+.dataTables_wrapper,
+.dt-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Cabeçalho */
+table.dataTable thead th {
+  background-color: #F1F5F9;
+  color: #263238;
+}
+
+/* Texto */
+table.dataTable {
+  color: #263238;
+}
+
+/* Variáveis da paginação */
 :root {
-  --bs-primary: #287c83;
-  --bs-pagination-active-bg: #287c83;
-  --bs-pagination-active-border-color: #287c83;
+  --bs-primary: #2B7BBB;
+  --bs-pagination-active-bg: #2B7BBB;
+  --bs-pagination-active-border-color: #2B7BBB;
 }
 
 /* Botões da paginação */
@@ -86,10 +194,10 @@
 .dt-container .pagination .page-link,
 .dataTables_wrapper .paginate_button,
 .dt-container .dt-paging-button {
-  background-color: #202832 !important;
+  background-color: #FFFFFF !important;
   background-image: none !important;
-  color: #cbd5df !important;
-  border-color: #3b4855 !important;
+  color: #2B7BBB !important;
+  border-color: #DCE3E9 !important;
   box-shadow: none !important;
 }
 
@@ -98,10 +206,10 @@
 .dt-container .pagination .active .page-link,
 .dataTables_wrapper .paginate_button.current,
 .dt-container .dt-paging-button.current {
-  background-color: #287c83 !important;
+  background-color: #2B7BBB !important;
   background-image: none !important;
-  color: #ffffff !important;
-  border-color: #287c83 !important;
+  color: #FFFFFF !important;
+  border-color: #2B7BBB !important;
 }
 
 /* Efeito ao passar o mouse */
@@ -109,20 +217,27 @@
 .dt-container .pagination .page-link:hover,
 .dataTables_wrapper .paginate_button:hover,
 .dt-container .dt-paging-button:hover {
-  background-color: #344653 !important;
-  color: #ffffff !important;
-  border-color: #455968 !important;
+  background-color: #E8F2FA !important;
+  color: #1E5D8D !important;
+  border-color: #2B7BBB !important;
 }
 
-/* Ajusta o texto dos filtros de seleção */
-.selectize-input {
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-  min-height: 42px;
-  height: auto !important;
+/* ========================================
+   AJUSTES PARA TELAS MENORES
+======================================== */
+
+@media (max-width: 768px) {
+
+  .bslib-sidebar-layout {
+    --bslib-sidebar-width: 180px;
+  }
+
+  .bslib-sidebar-layout > .main {
+    padding: 8px;
+  }
+
+  .navbar-brand {
+    font-size: 0.9rem;
+  }
 }
 
-.selectize-input > .item {
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
