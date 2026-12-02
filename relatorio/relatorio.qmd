@@ -143,7 +143,7 @@ Além disso, a organização do relatório foi feita com o seguinte padrão: a @
 
 # 2. Materiais e Métodos {#sec-metodos}
 
-## 2.1. Conjunto de Dados
+## Conjunto de Dados
 
 Os dados utilizados neste trabalho foram obtidos por meio do projeto TidyTuesday, em sua edição publicada em 18/08/2026, contendo informações referentes aos resultados no exame IELTS durante o período de 2022-2025. A documentação e conjunto de dados original estão disponíveis para consulta nas referências do relatório [@IELTS_exam_results]. 
 Em linhas gerais, o conteúdo disponibilizado estava organizado em cinco tabelas distintas e foi importado utilizando a maneira expressa no documentação disponível na página. Após a importação, foram criados arquivos que foram movidos em uma pasta específica para facilitar sua consulta, o motivo dessa escolha ficará mais claro na próxima seção do documento.
@@ -464,9 +464,9 @@ demo_by_reasons %>%
   filter(percent < 0 | percent > 1)
 ```
 
-### Score
+### Score {#sec-score-resumo1}
 
-Para analisar o Score, a forma mais adequada é fazer um resumo dos dados, para verificar se não houve valores negativos ou acima do máximo do teste (que é 9). Dado que Já foi confirmado que essa tabela não apresenta valores negativos e contém apenas números, Não é necessário verificar diferentes observações (se ela fosse em character, haveria a necessidade de converter para numérica).
+Para analisar o Score, a forma mais adequada é fazer um resumo dos dados, para verificar se não houve valores negativos ou acima do máximo do teste (que é 9).
 
 ```{r}
 #| label: pre processamento 8
@@ -475,10 +475,13 @@ Para analisar o Score, a forma mais adequada é fazer um resumo dos dados, para 
 
 knitr::kable(
   data.frame(
-    Estatística = names(summary(performance_by_first_language$score)),
-    Valor = as.vector(summary(performance_by_first_language$score))
+    Estatística = c("Mínimo", "Máximo"),
+    Valor = c(
+      min(performance_by_first_language$score, na.rm = TRUE),
+      max(performance_by_first_language$score, na.rm = TRUE)
+    )
   ),
-  caption = "Resumo estatístico de Score por primeiro idioma",
+  caption = "Valores mínimo e máximo de Score por primeiro idioma",
   align = "lr",
   booktabs = FALSE,
   row.names = FALSE
@@ -486,14 +489,19 @@ knitr::kable(
   kableExtra::kable_styling(
     position = "center",
     font_size = 8
-  )
+  ) %>%
+  kableExtra::column_spec(1, width = "3.5cm") %>%
+  kableExtra::column_spec(2, width = "2.5cm")
 
 knitr::kable(
   data.frame(
-    Estatística = names(summary(performance_by_nationality$score)),
-    Valor = as.vector(summary(performance_by_nationality$score))
+    Estatística = c("Mínimo", "Máximo"),
+    Valor = c(
+      min(performance_by_nationality$score, na.rm = TRUE),
+      max(performance_by_nationality$score, na.rm = TRUE)
+    )
   ),
-  caption = "Resumo estatístico de Score por nacionalidade",
+  caption = "Valores mínimo e máximo de Score por nacionalidade",
   align = "lr",
   booktabs = FALSE,
   row.names = FALSE
@@ -501,29 +509,429 @@ knitr::kable(
   kableExtra::kable_styling(
     position = "center",
     font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "3.5cm") %>%
+  kableExtra::column_spec(2, width = "2.5cm")
+```
+
+Com o resultado dessa observação, confirma-se que não há valores fora do intervalo esperado, portanto todos os valores Score das tabelas de performance podem ser utilizados sem problemas. 
+
+
+## Técnicas Estatísticas {#sec-tecnicas}
+
+Antes de começar a fazer as análises, devido às características dos dados que foram descobertas durante a etapa de pré-processamento dos dados, foi decidido que seria prático dividir as tabelas em dois grupos, organizados pela forma como seus dados se comportam.
+
+Grupo A: demo_by_first_language, demo_by_nationality, demo_by_reasons.
+
+Grupo B: performance_by_first_language, performance_by_nationality.
+
+Apesar de ambos os grupos terem tabelas por um nome específico (nacionalidade, primeira lingua ou motivos), tipo de teste e pelo ano em que estão sendo feitas, as tabelas do Grupo A reúnem a distribuição de individuos por faixa de valores de performance enquanto as do Grupo B reúnem a média de performance de cada grupo a cada etapa do teste (o que justifica a diferença de linhas vista na seção 2.1. do trabalho). 
+
+Referente às análises em si, elas foram organizadas em 3 etapas complementares que tornam-se mais aprofundadas conforme sua ordem. Essa divisão foi feita para ir das informações mais simples até às mais avançadas, de maneira que fique mais fácil de entender o conjunto inteiro (afinal cada uma abre espaço para a seguinte). A divisão foi feita da forma descrita abaixo.
+
+1. Análise descritiva: foram utilizadas medidas de tendência central, cálculos de frequência e proporção, cálculo de variancia e desvio-padrão (amostrais).
+
+2. Análise exploratória e visualização de dados: criações de gráficos para auxiliar na visualização, como histogramas, gráficos de barras, boxplots e (inserir aqui).
+
+EDITAR O TRES
+(3. Análise de relações entre variáveis: investigação de possíveis associações entre características dos participantes e seus desempenhos, considerando comparações entre grupos, variações temporais e relações entre variáveis quantitativas, conforme a disponibilidade dos dados.)
+
+Todas as análises foram conduzidas no ambiente R [@R2024], com auxílio dos pacotes tidyverse [@Wickham2019] e ggplot2 [@Wickham2016].
+
+### Análise descritiva 
+Essa etapa da análise foi feita utilizando cálculos simples como média aritmética, cálculo de quartis, mediana, cálculos de frequencia e proporção, desvio-padrão e variância amostral (ambos são amostrais devido ao conjunto de dados não ser um censo). Suas fórmulas não foram individualmente listados nessa seção, devido à sua simplicidade e ao fato de que não foram escolhidas formas diferentes das fornecidas no ambiente R [@R2024]. Além disso, é importante dizer que, como a maioria das variáveis são qualitativas, alguns cálculos serão diferentes.
+
+### Análise exploratória
+
+### (metodo 3 e adiante) - explicitar o cálculo que será feito e por que.
+
+
+
+
+
+# Resultados e Discussão {#sec-resultados}
+
+## Análise Descritiva
+
+Para fazer a análise descritiva e seguindo o que foi estabelecido em @sec-score-resumo1, foi resolvido que a organização adequada seria a de separar cada etapa e ir constuindo as conclusões conforme se avança. Dessa maneira, conforme vai se passando pelos processos descritivos, quem estiver lendo o arquivo começa a ter uma interpretação quase guiada acerca da análise, ajudando a entender o que os pesquisadores pensaram durante sua execução.
+
+### Medidas Centrais
+
+Para analisar as medidas centrais de percent e score, foram feitas tabelas semelhantes à @sec-score-resumo1, porém dessa vez com a inserção de outras observações importantes (como quartis, média e mediana).
+
+Grupo A.
+
+```{r}
+#| label: medidas centrais 1
+#| echo: false
+#| eval: true
+
+#GRUPO A
+resumo_percentual_por_ano <- function(df) {
+
+  df %>%
+    group_by(year) %>%
+    summarise(
+      Mínimo = round(min(percent, na.rm = TRUE), 4),
+      `1º quartil` = round(quantile(percent, 0.25, na.rm = TRUE), 4),
+      Mediana = round(median(percent, na.rm = TRUE), 4),
+      Média = round(mean(percent, na.rm = TRUE), 4),
+      `3º quartil` = round(quantile(percent, 0.75, na.rm = TRUE), 4),
+      Máximo = round(max(percent, na.rm = TRUE), 4),
+      .groups = "drop"
+    ) %>%
+    tidyr::pivot_longer(
+      cols = -year,
+      names_to = "Estatística",
+      values_to = "Valor"
+    ) %>%
+    tidyr::pivot_wider(
+      names_from = year,
+      values_from = Valor
+    )
+}
+
+knitr::kable(
+  resumo_percentual_por_ano(demo_by_first_language),
+  caption = "Medidas descritivas dos percentuais por primeiro idioma e ano",
+  booktabs = FALSE,
+  row.names = FALSE
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "3.5cm")
+
+knitr::kable(
+  resumo_percentual_por_ano(demo_by_nationality),
+  caption = "Medidas descritivas dos percentuais por nacionalidade e ano",
+  booktabs = FALSE,
+  row.names = FALSE
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "3.5cm")
+
+knitr::kable(
+  resumo_percentual_por_ano(demo_by_reasons),
+  caption = "Medidas descritivas dos percentuais por motivações e ano",
+  booktabs = FALSE,
+  row.names = FALSE
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "3.5cm")
+
+```
+
+Grupo B.
+
+```{r}
+#| label: medidas centrais 2
+#| echo: false
+#| eval: true
+
+#GRUPO B
+resumo_score_por_ano <- function(df) {
+  df %>%
+    group_by(year) %>%
+    summarise(
+      Mínimo = min(score, na.rm = TRUE),
+      `1º quartil` = quantile(score, 0.25, na.rm = TRUE),
+      Mediana = median(score, na.rm = TRUE),
+      Média = mean(score, na.rm = TRUE),
+      `3º quartil` = quantile(score, 0.75, na.rm = TRUE),
+      Máximo = max(score, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    tidyr::pivot_longer(
+      cols = -year,
+      names_to = "Estatística",
+      values_to = "Valor"
+    ) %>%
+    tidyr::pivot_wider(
+      names_from = year,
+      values_from = Valor
+    )
+}
+
+knitr::kable(
+  resumo_score_por_ano(performance_by_first_language),
+  caption = "Medidas descritivas dos Scores por primeiro idioma e ano",
+  booktabs = FALSE,
+  row.names = FALSE
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "3.5cm")
+
+knitr::kable(
+  resumo_score_por_ano(performance_by_nationality),
+  caption = "Medidas descritivas dos Scores por nacionalidade e ano",
+  booktabs = FALSE,
+  row.names = FALSE
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "3.5cm")
+
+```
+
+Com isso, pode-se observar as mudanças dos variáveis conforme os anos e perceber como valores como a média ou valor máximo, mudam. Por exemplo, ao observar o Grupo A, pode-se perceber que na tabela de demo_by_first_language, conforme os anos, o primeiro quartil foi aumentando, enquanto o terceiro se reduziu, assim como a mediana teve um leve aumento, apesar da média de distribuições continuar a mesma. Isso significa que houve uma mudança na distribuição dos dados (inclusive reduzindo o intervalo entre os quartils), apesar de não ter afetado a média em si. 
+Porém, extrair informações do Grupo A continua muito dificil nessa etapa, e ao mesmo tempo, os valores do Grupo B continuam relativamente estáveis (abaixam um pouco no ano de 2023, mas sobem novamente). Portanto até o momento, a análise descritiva serviu apenas para mostrar a consistencia dos valores e suas distribuições (vale destacar que posteriormente será contabilizado a quantia de observações por país e ano, para acrescentar à conclusão feita até o momento).
+
+### Frequências e proporções
+
+Para essa etapa, foi resolvido que cada divisão de notas (Band e Score) fosse analisada de acordo com sua frequencia e proporção durante os anos, para que pudesse ser visto se os valores tendem a se concentrar em extremos ou na média.
+Para o primeiro grupo, foram feitos gráficos a partir de band no eixo X e percent no eixo Y, com as cores indicando cada faixa de ano (para facilitar a comparação e lidar com o problema de porcentagens inconsistentes em 2022). 
+
+```{r}
+#| label: frequencias 1
+#| echo: false
+#| eval: true
+#| fig-width: 10
+#| fig-height: 5
+
+demo_by_nationality %>%
+  group_by(year, band) %>%
+  summarise(
+    percentual_medio = mean(percent),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(
+    x = band,
+    y = percentual_medio,
+    fill = year
+  )) +
+  geom_col(
+    position = "dodge",
+    width = 0.8
+  ) +
+  labs(
+    title = "Representatividade das bandas por país",
+    x = "Banda do IELTS",
+    y = "Percentual médio",
+    fill = "Ano"
+  ) +
+  scale_y_continuous(
+    labels = scales::percent
+  ) +
+  theme_minimal()
+
+```
+
+
+```{r}
+#| label: frequencias 2
+#| echo: false
+#| eval: true
+#| fig-width: 10
+#| fig-height: 5
+
+demo_by_first_language %>%
+  group_by(year, band) %>%
+  summarise(
+    percentual_medio = mean(percent),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(
+    x = band,
+    y = percentual_medio,
+    fill = year
+  )) +
+  geom_col(
+    position = "dodge",
+    width = 0.8
+  ) +
+  labs(
+    title = "Representatividade das bandas por primeiro idioma",
+    x = "Banda do IELTS",
+    y = "Percentual médio",
+    fill = "Ano"
+  ) +
+  scale_y_continuous(
+    labels = scales::percent
+  ) +
+  theme_minimal()
+
+```
+
+
+```{r}
+#| label: frequencias 3
+#| echo: false
+#| eval: true
+#| fig-width: 10
+#| fig-height: 5
+
+demo_by_reasons %>%
+  group_by(year, band) %>%
+  summarise(
+    percentual_medio = mean(percent),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(
+    x = band,
+    y = percentual_medio,
+    fill = year
+  )) +
+  geom_col(
+    position = "dodge",
+    width = 0.8
+  ) +
+  labs(
+    title = "Representatividade das bandas por motivação",
+    x = "Banda do IELTS",
+    y = "Percentual médio",
+    fill = "Ano"
+  ) +
+  scale_y_continuous(
+    labels = scales::percent
+  ) +
+  theme_minimal()
+
+```
+
+Avaliando esses resultados, pode-se perceber que suas distribuições são parecidas (a maioria dos valores concentrados no centro). Para verificar se o mesmo padrão se repete no Grupo B, resolveu-se fazer a mesma coisa relacionando scores com números brutos de observações, porém dessa vez reunindo os anos juntamente (ao invés de separar).
+
+```{r}
+#| label: frequencias 4
+#| echo: false
+#| eval: true
+#| fig-width: 10
+#| fig-height: 5
+
+
+performance_by_first_language %>%
+  ggplot(aes(x = score)) +
+  geom_histogram(
+    fill = "#286C59",
+    color = "white",
+    bins = 15
+  ) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5)
+  ) +
+  scale_y_continuous(
+  breaks = scales::breaks_pretty(n = 9)
+  ) +
+  labs(
+    title = "Distribuição das pontuações por primeiro idioma",
+    x = "Pontuação",
+    y = "Frequência de registros"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(
+      margin = margin(b = 18)
+    )
+  )
+
+```
+
+
+```{r}
+#| label: frequencias 5
+#| echo: false
+#| eval: true
+#| fig-width: 10
+#| fig-height: 5
+
+
+performance_by_nationality %>%
+  ggplot(aes(x = score)) +
+  geom_histogram(
+    fill = "#286C59",
+    color = "white",
+    bins = 15
+  ) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5)
+  ) +
+  scale_y_continuous(
+  breaks = scales::breaks_pretty(n = 9)
+  ) +
+  labs(
+    title = "Distribuição das pontuações por nacionalidade",
+    x = "Pontuação",
+    y = "Frequência de registros"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(
+      margin = margin(b = 18)
+    )
   )
 ```
 
-Com o resultado dessas tabelas, confirma-se que não há valores fora do esperado e os valores de Score das tabelas de performance podem ser usados sem problemas.
+Esse grupo tem um padrão parecido, apesar de ter sido adotada uma visualização mais geral. Isso demonstra que os dados em todas as tabelas tendem a se concentrar na média e são relativamente estáveis durante os anos, com apenas algumas flutuações (essa conclusão foi feita com as tabelas anteriores em mente).
 
+### Variancia e Desvio padrão
 
-## Processo
+Após a última etapa, que foi feita apenas como uma analise inicial para ver distribuições e entender os dados, foi feito um cálculo rápido para compreender o desvio padrão e variancia das variáveis quantitativas cada tabela.
+
+```{r}
+#| label: variancia
+#| echo: false
+#| eval: true
+
+resultados <- data.frame(
+  Conjunto = c(
+    "demo_by_first_language",
+    "demo_by_nationality",
+    "demo_by_reasons",
+    "performance_by_first_language",
+    "performance_by_nationality"
+  ),
+  Variavel = c(
+    "percent", "percent", "percent",
+    "score", "score"
+  ),
+  Variancia = c(
+    var(demo_by_first_language$percent),
+    var(demo_by_nationality$percent),
+    var(demo_by_reasons$percent),
+    var(performance_by_first_language$score),
+    var(performance_by_nationality$score)
+  ),
+  Desvio_Padrao = c(
+    sd(demo_by_first_language$percent),
+    sd(demo_by_nationality$percent),
+    sd(demo_by_reasons$percent),
+    sd(performance_by_first_language$score),
+    sd(performance_by_nationality$score)
+  )
+)
+
+knitr::kable(
+  resultados,
+  caption = "Variância e desvio padrão amostrais das variáveis quantitativas",
+  digits = 4,
+  row.names = FALSE
+)
+```
+
+A partir desses dados de variância, pode-se concluir referente ao Grupo A de que as três tabelas tem valores de variância muito próximos (0,0053 a 0,0057) e desvios padrão também (0,0730 a 0,0754), indicando uma dispersão bastante parecida entre os percentuais registrados. Em contrapartida, o Grupo B tem uma variancia (0,2561 e 0,3169) e desvio padrão (0,5060 e 0,5629) um pouco maiores, indicando uma dispersão maior entre si, ao comparados um com o outro. 
+
+### 
+
 
 
 ## Relação Entre Variáveis
 
 A (figura) explora a relação entre peso e consumo dos veículos.
 
-(grafico)
-[**Interprete o gráfico**: O que a relação entre as variáveis indica? Há algum padrão interessante?]
 
-# Resultados e Discussão {#sec-resultados}
-
-[**Instrução**: Sintetize os principais achados, retomando os objetivos enunciados na @sec-intro. 
-Não apresente resultados novos aqui — apenas interprete e contextualize o que foi encontrado.]
-
-Este trabalho apresentou uma análise estatística de [**tema**], com base em um conjunto de 
-dados contendo (negocio) observações. Os principais achados foram:
 
 - [Achado 1 — com referência à seção ou figura correspondente, ex.: conforme @fig-boxplot];
 - [Achado 2];
