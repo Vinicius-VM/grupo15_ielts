@@ -61,9 +61,10 @@ grupo15_ielts-/
 │
 └── relatorio/
     ├── relatorio.qmd 
-    ├── relatorio.html
     ├── relatorio.pdf
-    └── referencias.bib
+    └── config/
+        └── (referencias e outros arquivos importantes)
+    
     
 ```
 
@@ -96,7 +97,11 @@ Após isso, é necessário abrir o app.R e rodar. Caso não funcione, utilize ge
 ------------------------------------------------------------------------
 
 ## Relatório
- (anotar como foi organizado)
+ O relatório foi feito dentro de sua própria pasta e foi organizado a partir de um template de abnt encontrado na internet (está específicado em suas referências).
+ Além disso, ele conta com as seguintes seções:
+  - anotar aqui posteriormente
+E se propoe a registrar as seguintes análises:
+  - anotar aqui posteriormente.
 
 ------------------------------------------------------------------------
 
