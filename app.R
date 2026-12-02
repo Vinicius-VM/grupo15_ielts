@@ -46,8 +46,10 @@ performance_by_nationality <- dados$performance_by_nationality
 
 tema <- bs_theme(       #Aqui, basta consultar o site do bootswatch e pegar o que preferir
   version = 5,
-  bootswatch = "darkly"
-  
+  bootswatch = "flatly",
+  bg = "#FFFFFF",
+  fg = "#263238",
+  primary = "#2B7BBB"
 )
 
 ##############
@@ -61,28 +63,27 @@ paginas <- c(
   "pagina_2"  = "Linguagem",
   "pagina_3"  = "Motivações",
   "pagina_4"  = "Continente",
-  "pagina_5"  = "",
-  "pagina_6"  = "",
-  "pagina_7"  = "",
-  "pagina_8"  = "",
-  "pagina_9"  = "",
+  "pagina_5"  = "Tipo de teste",
+  "pagina_6"  = "Notas",
+  "pagina_7"  = "Comparação",
+  "pagina_8"  = "Tendência",
+  "pagina_9"  = "Ranking",
   "pagina_10" = "Tabelas"
 )
-
 
 #descricoes das paginas
 
 descricoes <- c(
-  "pagina_1"  = "Média e distribuição das notas de acordo com a nacionalidade.",
+  "pagina_1"  = "Média das partes e distribuição das notas de acordo com a nacionalidade.",
   "pagina_2"  = "Média e distribuição das notas de acordo com a primeira língua.",
   "pagina_3"  = "Distribuição das notas por motivo de realização do teste.",
-  "pagina_4"  = "Distribuição das notas médias entre os continentes.",
-  "pagina_5"  = "Comparação das distribuições acumuladas entre Academic e General Training.",
-  "pagina_6"  = "Comparação das notas médias entre os dois tipos de teste.",
-  "pagina_7"  = "descricao Relações",
-  "pagina_8"  = "descricao Tendências",
-  "pagina_9"  = "descricao Exploração",
-  "pagina_10" = "Explore os dados disponíveis nas tabelas."
+  "pagina_4"  = "Distribuição das notas médias das partes do teste entre os continentes.",
+  "pagina_5"  = "Comparação das distribuições acumuladas por percentual entre Academic e General Training.",
+  "pagina_6"  = "Comparação das notas médias entre as partes e os tipos de teste.",
+  "pagina_7"  = "Comparação das notas médias entre as partes por continente.",
+  "pagina_8"  = "Comparação da distribuição percentual das bandas entre os anos",
+  "pagina_9"  = "Ranking dos melhores overall",
+  "pagina_10" = "Tabelas dos resultados dos exames(as linhas não equivalem a observações por indivíduo)"
 )
 
 
@@ -158,7 +159,7 @@ ui <- page_sidebar(
   ),
   
   
-
+  
   ##############
   
   # Area principal
@@ -200,13 +201,13 @@ server <- function(input, output, session) {
           "Ano de realização",
           choices = vetor_year(performance_by_nationality)
         ),
-      
-      selectInput(
-        "type",
-        "Tipo do teste",
-        choices = vetor_type(performance_by_nationality)
+        
+        selectInput(
+          "type",
+          "Tipo do teste",
+          choices = vetor_type(performance_by_nationality)
         )
-    ),
+      ),
       
       # PÁGINA 2 - LINGUAGEM
       "pagina_2" = tagList(
@@ -252,126 +253,172 @@ server <- function(input, output, session) {
           choices = vetor_type(demo_by_reasons)
         )
       ),
-    
-    #PÁGINA 4 - box plot continente
-    "pagina_4" = tagList(
       
-      selectInput(
-        "part_continente",
-        "Parte do teste",
-        choices = sort(unique(performance_by_nationality$part))
+      #PÁGINA 4 - box plot continente
+      "pagina_4" = tagList(
+        
+        selectInput(
+          "part_continente",
+          "Parte do teste",
+          choices = sort(unique(performance_by_nationality$part))
+        ),
+        
+        selectInput(
+          "year_continente",
+          "Ano de realização",
+          choices = sort(unique(performance_by_nationality$year))
+        ),
+        
+        selectInput(
+          "type_continente",
+          "Tipo do teste",
+          choices = sort(unique(performance_by_nationality$type))
+        )
+        
       ),
       
-      selectInput(
-        "year_continente",
-        "Ano de realização",
-        choices = sort(unique(performance_by_nationality$year))
-      ),
+      #PAGINA 5 - Distribuições medias acumuladas
       
-      selectInput(
-        "type_continente",
-        "Tipo do teste",
-        choices = sort(unique(performance_by_nationality$type))
-      )
-      
-    ),
-    
-    #PAGINA 5 - Distribuições medias acumuladas
-    
-    "pagina_5" = tagList(
-      selectInput(
-        "tabela_distribuicao",
-        "Tabela de dados",
-        choices = c(
-          "Nacionalidade" = "nationality",
-          "Primeira língua" = "language",
-          "Motivações" = "reasons"
+      "pagina_5" = tagList(
+        selectInput(
+          "tabela_distribuicao",
+          "Tabela de dados",
+          choices = c(
+            "Nacionalidade" = "nationality",
+            "Primeira língua" = "language",
+            "Motivações" = "reasons"
+          )
+        ),
+        selectInput(
+          "ano_distribuicao",
+          "Ano de realização",
+          choices = sort(unique(demo_by_nationality$year))
         )
       ),
-      selectInput(
-        "ano_distribuicao",
-        "Ano de realização",
-        choices = sort(unique(demo_by_nationality$year))
-      )
-    ),
-    
-    # PÁGINA 6 - COMPARAÇÕES
-    "pagina_6" = tagList(
       
-      selectInput(
-        "ano_comparacao",
-        "Ano de realização",
-        choices = sort(unique(performance_by_nationality$year))
-      ),
-      
-      selectInput(
-        "tabela_comparacao",
-        "Tabela de comparação",
-        choices = c(
-          "Nacionalidade" = "Nacionalidade",
-          "Primeira língua" = "Primeira língua"
+      # PÁGINA 6 - COMPARAÇÕES
+      "pagina_6" = tagList(
+        
+        selectInput(
+          "ano_comparacao",
+          "Ano de realização",
+          choices = sort(unique(performance_by_nationality$year))
+        ),
+        
+        selectInput(
+          "tabela_comparacao",
+          "Tabela de comparação",
+          choices = c(
+            "Nacionalidade" = "Nacionalidade",
+            "Primeira língua" = "Primeira língua"
+          )
         )
-      )
-      
-    ),
-    
-    #Pagina 7 barras empilhadas por continente
-    "pagina_7" = tagList(
-      
-      selectInput(
-        "ano_continente",
-        "Ano de realização",
-        choices = sort(unique(performance_by_nationality$year))
+        
       ),
       
-      selectInput(
-        "tipo_continente",
-        "Tipo de teste",
-        choices = unique(performance_by_nationality$type)
-      )
-      
-    ),
-    
-    "pagina_8" = tagList(
-      
-      selectInput(
-        "language_slope",
-        "Primeiro idioma:",
-        choices = sort(unique(demo_by_first_language$language))
+      #Pagina 7 barras empilhadas por continente
+      "pagina_7" = tagList(
+        
+        selectInput(
+          "ano_continente",
+          "Ano de realização",
+          choices = sort(unique(performance_by_nationality$year))
+        ),
+        
+        selectInput(
+          "tipo_continente",
+          "Tipo de teste",
+          choices = unique(performance_by_nationality$type)
+        )
+        
       ),
-      
-      selectInput(
-        "type_slope",
-        "Tipo de teste:",
-        choices = sort(unique(demo_by_first_language$type))
-      )
-    ),
-    
-      "pagina_9" = NULL,
-    
-    #PÁGINA 10 - TABELAS
-    "pagina_10" = tagList(
-      selectInput(
-        "tabela_selecionada",
-        "Escolha a tabela:",
-        choices = c(
-          "demo_by_first_language" = "demo_by_first_language",
-          "demo_by_nationality" = "demo_by_nationality",
-          "demo_by_reasons" = "demo_by_reasons",
-          "performance_by_first_language" = "performance_by_first_language",
-          "performance_by_nationality" = "performance_by_nationality"
+      # Grafico slope
+      "pagina_8" = tagList(
+        
+        selectInput(
+          "language_slope",
+          "Primeiro idioma:",
+          choices = sort(unique(demo_by_first_language$language))
+        ),
+        
+        selectInput(
+          "type_slope",
+          "Tipo de teste:",
+          choices = sort(unique(demo_by_first_language$type))
         )
       ),
-      uiOutput("filtros_tabela")
-    )
+      
+      #Pagina 9 ranking
+      
+      "pagina_9" = tagList(
+        
+        selectInput(
+          "tabela_ranking",
+          "Escolha o ranking:",
+          choices = c(
+            "Nacionalidades" = "nationality",
+            "Primeiras línguas" = "language"
+          )
+        )
+      ),
+      
+      #PÁGINA 10 - TABELAS
+      "pagina_10" = tagList(
+        selectInput(
+          "tabela_selecionada",
+          "Escolha a tabela:",
+          choices = c(
+            "demo_by_first_language" = "demo_by_first_language",
+            "demo_by_nationality" = "demo_by_nationality",
+            "demo_by_reasons" = "demo_by_reasons",
+            "performance_by_first_language" = "performance_by_first_language",
+            "performance_by_nationality" = "performance_by_nationality"
+          )
+        ),
+        uiOutput("filtros_tabela")
+      )
       
     )
     
   })
+  ##############
+  # ATUALIZAÇÃO DOS FILTROS DE SLOPE
+  ##############
   
-  #atualiza filtros slope
+  observeEvent(input$pagina_atual, {
+    
+    if (identical(input$pagina_atual, "pagina_8")) {
+      
+      idiomas <- sort(unique(demo_by_first_language$language))
+      
+      idioma_inicial <- idiomas[1]
+      
+      dado <- demo_by_first_language %>%
+        filter(language == idioma_inicial)
+      
+      tipos <- sort(unique(dado$type))
+      
+      updateSelectInput(
+        session,
+        "language_slope",
+        choices = idiomas,
+        selected = idioma_inicial
+      )
+      
+      updateSelectInput(
+        session,
+        "type_slope",
+        choices = tipos,
+        selected = tipos[1]
+      )
+      
+    }
+    
+  }, ignoreInit = TRUE)
   
   observeEvent(input$language_slope, {
+    
+    req(input$language_slope)
     
     dado <- demo_by_first_language %>%
       filter(language == input$language_slope)
@@ -391,7 +438,7 @@ server <- function(input, output, session) {
       selected = tipo_atual
     )
     
-  }, ignoreInit = FALSE)
+  }, ignoreInit = TRUE)
   
   ##############
   # ATUALIZAÇÃO DOS FILTROS DE DESEMPENHO
@@ -521,49 +568,49 @@ server <- function(input, output, session) {
   })
   
   #funçãp para filtrar dados da tabela
+  
+  dados_tabela_filtrados <- reactive({
     
-    dados_tabela_filtrados <- reactive({
+    req(input$tabela_selecionada)
+    
+    dado <- switch(
+      input$tabela_selecionada,
+      "demo_by_first_language" = demo_by_first_language,
+      "demo_by_nationality" = demo_by_nationality,
+      "demo_by_reasons" = demo_by_reasons,
+      "performance_by_first_language" = performance_by_first_language,
+      "performance_by_nationality" = performance_by_nationality
+    )
+    
+    # Aplica somente filtros cujas colunas existem na tabela
+    filtros <- list(
+      type = input$filtro_type,
+      language = input$filtro_language,
+      nationality = input$filtro_nationality,
+      reason = input$filtro_reason,
+      continent = input$filtro_continent,
+      year = input$filtro_year
+    )
+    
+    for (coluna in names(filtros)) {
       
-      req(input$tabela_selecionada)
+      valor <- filtros[[coluna]]
       
-      dado <- switch(
-        input$tabela_selecionada,
-        "demo_by_first_language" = demo_by_first_language,
-        "demo_by_nationality" = demo_by_nationality,
-        "demo_by_reasons" = demo_by_reasons,
-        "performance_by_first_language" = performance_by_first_language,
-        "performance_by_nationality" = performance_by_nationality
-      )
-      
-      # Aplica somente filtros cujas colunas existem na tabela
-      filtros <- list(
-        type = input$filtro_type,
-        language = input$filtro_language,
-        nationality = input$filtro_nationality,
-        reason = input$filtro_reason,
-        continent = input$filtro_continent,
-        year = input$filtro_year
-      )
-      
-      for (coluna in names(filtros)) {
+      if (
+        coluna %in% names(dado) &&
+        !is.null(valor) &&
+        valor != ""
+      ) {
         
-        valor <- filtros[[coluna]]
+        dado <- dado %>%
+          filter(.data[[coluna]] == valor)
         
-        if (
-          coluna %in% names(dado) &&
-          !is.null(valor) &&
-          valor != ""
-        ) {
-          
-          dado <- dado %>%
-            filter(.data[[coluna]] == valor)
-          
-        }
       }
-      
-      dado
-    })
+    }
     
+    dado
+  })
+  
   
   #
   output$tabela_dados <- DT::renderDT({
@@ -594,87 +641,87 @@ server <- function(input, output, session) {
   
   ##############
   
-    output$conteudo_pagina <- renderUI({
+  output$conteudo_pagina <- renderUI({
+    
+    req(input$pagina_atual)
+    
+    numero <- as.integer(
+      sub("pagina_", "", input$pagina_atual)
+    )
+    
+    titulo <- paginas[[input$pagina_atual]]
+    #subtitulo <- subtitulos[[input$pagina_atual]]
+    descricao <- descricoes[[input$pagina_atual]]
+    
+    if (input$pagina_atual == "pagina_10") {
       
-      req(input$pagina_atual)
-      
-      numero <- as.integer(
-        sub("pagina_", "", input$pagina_atual)
+      tagList(
+        h4(titulo),
+        
+        #h5(subtitulo),
+        
+        p(
+          descricao,
+          style = "color: #82909B; font-size: 0.95rem;"
+        ),
+        
+        br(),
+        
+        card(
+          card_header("Visualização da tabela"),
+          DT::DTOutput("tabela_dados")
+        )
       )
       
-      titulo <- paginas[[input$pagina_atual]]
-      #subtitulo <- subtitulos[[input$pagina_atual]]
-      descricao <- descricoes[[input$pagina_atual]]
+    } else {
       
-      if (input$pagina_atual == "pagina_10") {
+      tagList(
+        h4(titulo),
         
-        tagList(
-          h4(titulo),
-          
-          #h5(subtitulo),
-          
-          p(
-            descricao,
-            style = "color: #82909B; font-size: 0.95rem;"
-          ),
-          
-          br(),
-          
-          card(
-            card_header("Visualização da tabela"),
-            DT::DTOutput("tabela_dados")
-          )
-        )
         
-      } else {
+        #h5(subtitulo),
         
-        tagList(
-          h4(titulo),
+        p(
+          descricao,
+          style = "color: #82909B; font-size: 0.95rem;"
+        ),
+        
+        
+        if (numero %in% c(1, 2)) {
           
-          
-          #h5(subtitulo),
-          
-          p(
-            descricao,
-            style = "color: #82909B; font-size: 0.95rem;"
-          ),
-          
-          
-          if (numero %in% c(1, 2)) {
+          fluidRow(
+            column(
+              width = 6,
+              style = "padding-right: 5px;",
+              plotOutput(
+                paste0("grafico_", numero),
+                height = "450px"
+              )
+            ),
             
-            fluidRow(
-              column(
-                width = 6,
-                style = "padding-right: 5px;",
-                plotOutput(
-                  paste0("grafico_", numero),
-                  height = "450px"
-                )
-              ),
-              
-              column(
-                width = 6,
-                style = "padding-right: px;",
-                plotOutput(
-                  paste0("grafico_", numero, "_distribuicao"),
-                  height = "450px"
-                )
+            column(
+              width = 6,
+              style = "padding-right: px;",
+              plotOutput(
+                paste0("grafico_", numero, "_distribuicao"),
+                height = "450px"
               )
             )
-            
-          } else {
-            
-            plotOutput(
-              paste0("grafico_", numero),
-              height = "550px"
-            )
-            
-          }
-        )
-        
-      }
+          )
+          
+        } else {
+          
+          plotOutput(
+            paste0("grafico_", numero),
+            height = "550px"
+          )
+          
+        }
+      )
       
-    })
+    }
+    
+  })
   
   
   ##############
@@ -722,8 +769,8 @@ server <- function(input, output, session) {
             motivo = input$reason,
             ano = input$year
           )
-           
-           
+          
+          
         } else if (pagina == 4) {
           
           req(
@@ -737,34 +784,34 @@ server <- function(input, output, session) {
             ano = input$year_continente,
             tipo = input$type_continente
           )
-        
-      } else if (pagina == 5) {
-        req(input$tabela_distribuicao, input$ano_distribuicao)
-        
-        grafico_5(
-          ano = input$ano_distribuicao,
-          tabela = input$tabela_distribuicao
-        )
-        
-      }
           
+        } else if (pagina == 5) {
+          req(input$tabela_distribuicao, input$ano_distribuicao)
+          
+          grafico_5(
+            ano = input$ano_distribuicao,
+            tabela = input$tabela_distribuicao
+          )
+          
+        }
+        
         else if (pagina == 6) {
-        
-        req(
-          input$ano_comparacao,
-          input$tabela_comparacao
-        )
-        
-        grafico_6(
-          ano = input$ano_comparacao,
-          tabela = input$tabela_comparacao
-        ) 
-        
+          
+          req(
+            input$ano_comparacao,
+            input$tabela_comparacao
+          )
+          
+          grafico_6(
+            ano = input$ano_comparacao,
+            tabela = input$tabela_comparacao
+          ) 
+          
         }else if (pagina == 7){
-        grafico_7(
-          ano = input$ano_continente,
-          tipo = input$tipo_continente
-        )
+          grafico_7(
+            ano = input$ano_continente,
+            tipo = input$tipo_continente
+          )
         } else if (pagina == 8) {
           
           req(
@@ -776,6 +823,15 @@ server <- function(input, output, session) {
             linguagem = input$language_slope,
             tipo = input$type_slope
           )
+          
+        } else if (pagina == 9) {
+          
+          req(input$tabela_ranking)
+          
+          grafico_9(
+            tabela = input$tabela_ranking
+          )
+          
         } else if (pagina == 10) {
           req(input$tabela_distribuicao, input$ano_distribuicao)
           
@@ -783,21 +839,7 @@ server <- function(input, output, session) {
             ano = input$ano_distribuicao,
             tabela = input$tabela_distribuicao
           ) 
-          }else {
-          
-          plot.new()
-          
-          title(main = paste("Página", pagina))
-          
-          text(
-            0.5, 0.5,
-            "Espaço reservado para visualização",
-            col = "gray50",
-            cex = 1.1
-          )
-          
         }
-        
       })
       
       if (pagina == 1) {
