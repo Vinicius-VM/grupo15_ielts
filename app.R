@@ -1,5 +1,3 @@
-## seçao do App
-
 library(shiny)
 library(bslib)
 library(ggplot2)
@@ -63,34 +61,21 @@ paginas <- c(
   "pagina_2"  = "Linguagem",
   "pagina_3"  = "Motivações",
   "pagina_4"  = "Continente",
-  "pagina_5"  = "Distribuições",
-  "pagina_6"  = "Comparações",
-  "pagina_7"  = "Relações",
-  "pagina_8"  = "Tendências",
-  "pagina_9"  = "Exploração",
+  "pagina_5"  = "",
+  "pagina_6"  = "",
+  "pagina_7"  = "",
+  "pagina_8"  = "",
+  "pagina_9"  = "",
   "pagina_10" = "Tabelas"
 )
 
-#subtitulos daspaginas(por enquanto esta sem)
-# subtitulos <- c(
-#   "pagina_1"  = "Desempenho por nacionalidade",
-#   "pagina_2"  = "Desempenho por primeira língua",
-#   "pagina_3"  = "Distribuição por motivações",
-#   "pagina_4"  = "Desempenho por continente",
-#   "pagina_5"  = "Distribuição acumulada das pontuações",
-#   "pagina_6"  = "Comparação entre tipos de teste",
-#   "pagina_7"  = "subtitulo Relações",
-#   "pagina_8"  = "subtitulo Tendências",
-#   "pagina_9"  = "subtitulo Exploração",
-#   "pagina_10" = "Consulta dos dados"
-# )
 
 #descricoes das paginas
 
 descricoes <- c(
-  "pagina_1"  = "Análise das notas médias de acordo com a nacionalidade.",
-  "pagina_2"  = "Análise das notas médias de acordo com a primeira língua.",
-  "pagina_3"  = "Distribuição percentual dos candidatos por motivo de realização do teste.",
+  "pagina_1"  = "Média e distribuição das notas de acordo com a nacionalidade.",
+  "pagina_2"  = "Média e distribuição das notas de acordo com a primeira língua.",
+  "pagina_3"  = "Distribuição das notas por motivo de realização do teste.",
   "pagina_4"  = "Distribuição das notas médias entre os continentes.",
   "pagina_5"  = "Comparação das distribuições acumuladas entre Academic e General Training.",
   "pagina_6"  = "Comparação das notas médias entre os dois tipos de teste.",
@@ -169,13 +154,6 @@ ui <- page_sidebar(
     uiOutput("filtros_pagina"),
     hr(),
     
-    # Botão de limpeza
-    actionButton(
-      "limpar_filtros",
-      "Limpar filtros",
-      icon = icon("rotate-left"),
-      class = "btn-outline-secondary btn-sm w-100"
-    )
     
   ),
   
@@ -354,7 +332,20 @@ server <- function(input, output, session) {
       
     ),
     
-      "pagina_8" = NULL,
+    "pagina_8" = tagList(
+      
+      selectInput(
+        "language_slope",
+        "Primeiro idioma:",
+        choices = sort(unique(demo_by_first_language$language))
+      ),
+      
+      selectInput(
+        "type_slope",
+        "Tipo de teste:",
+        choices = sort(unique(demo_by_first_language$type))
+      )
+    ),
     
       "pagina_9" = NULL,
     
@@ -377,6 +368,30 @@ server <- function(input, output, session) {
     )
     
   })
+  
+  #atualiza filtros slope
+  
+  observeEvent(input$language_slope, {
+    
+    dado <- demo_by_first_language %>%
+      filter(language == input$language_slope)
+    
+    tipos <- sort(unique(dado$type))
+    
+    tipo_atual <- isolate(input$type_slope)
+    
+    if (is.null(tipo_atual) || !(tipo_atual %in% tipos)) {
+      tipo_atual <- tipos[1]
+    }
+    
+    updateSelectInput(
+      session,
+      "type_slope",
+      choices = tipos,
+      selected = tipo_atual
+    )
+    
+  }, ignoreInit = FALSE)
   
   ##############
   # ATUALIZAÇÃO DOS FILTROS DE DESEMPENHO
@@ -625,60 +640,41 @@ server <- function(input, output, session) {
           ),
           
           
-          card(
-            card_header("Visualização"),
+          if (numero %in% c(1, 2)) {
+            
+            fluidRow(
+              column(
+                width = 6,
+                style = "padding-right: 5px;",
+                plotOutput(
+                  paste0("grafico_", numero),
+                  height = "450px"
+                )
+              ),
+              
+              column(
+                width = 6,
+                style = "padding-right: px;",
+                plotOutput(
+                  paste0("grafico_", numero, "_distribuicao"),
+                  height = "450px"
+                )
+              )
+            )
+            
+          } else {
             
             plotOutput(
               paste0("grafico_", numero),
               height = "550px"
             )
-          )
+            
+          }
         )
         
       }
       
     })
-  
-  
-  ##############
-  
-  # limpar alteraçoes nos filtros
-  
-  ##############
-  
-  observeEvent(input$limpar_filtros, {
-    
-    updateSelectInput(
-      session, "pais",
-      selected = ""
-    )
-    
-    updateSelectInput(
-      session, "motivacao",
-      selected = ""
-    )
-    
-    updateSelectInput(
-      session, "componente",
-      selected = ""
-    )
-    
-    updateSelectInput(
-      session, "tipo",
-      selected = ""
-    )
-    
-    updateSliderInput(
-      session, "pontuacao",
-      value = c(0, 9)
-    )
-    
-    updateSelectInput(
-      session, "ano",
-      selected = ""
-    )
-    
-  })
   
   
   ##############
@@ -769,7 +765,17 @@ server <- function(input, output, session) {
           ano = input$ano_continente,
           tipo = input$tipo_continente
         )
+        } else if (pagina == 8) {
           
+          req(
+            input$language_slope,
+            input$type_slope
+          )
+          
+          grafico_slope(
+            linguagem = input$language_slope,
+            tipo = input$type_slope
+          )
         } else if (pagina == 10) {
           req(input$tabela_distribuicao, input$ano_distribuicao)
           
@@ -793,6 +799,36 @@ server <- function(input, output, session) {
         }
         
       })
+      
+      if (pagina == 1) {
+        
+        output$grafico_1_distribuicao <- renderPlot({
+          
+          req(input$nationality, input$type, input$year)
+          
+          grafico_1_distribuicao(
+            tipo = input$type,
+            nacionalidade = input$nationality,
+            ano = input$year
+          )
+          
+        })
+        
+      } else if (pagina == 2) {
+        
+        output$grafico_2_distribuicao <- renderPlot({
+          
+          req(input$language, input$type, input$year)
+          
+          grafico_2_distribuicao(
+            tipo = input$type,
+            linguagem = input$language,
+            ano = input$year
+          )
+          
+        })
+        
+      }
       
     })
     

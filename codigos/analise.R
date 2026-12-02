@@ -25,7 +25,7 @@ library(skimr)
 
 ## Analise exploratória inicial:
 
-glimpse(demo_by_first_language)       #Só é necessário verificar cada banco para então saber quais os nomes das variáveis
+#glimpse(demo_by_first_language)       #Só é necessário verificar cada banco para então saber quais os nomes das variáveis
 
 
 #funcao de carregar dados (dá para colocar ajustes dentro dela e chamar dentro do app) 
@@ -167,13 +167,3 @@ vetor_reason <- function(db) {
 }
 
 
-names(demo_by_first_language)
-names(demo_by_nationality)
-names(demo_by_reasons)
-names(performance_by_first_language)
-
-demo_by_nationality %>%
-  filter(year == "2024-2025", type == "Academic") %>%
-  select(nationality, band, percent) %>%
-  arrange(nationality, band) %>%
-  head(15)

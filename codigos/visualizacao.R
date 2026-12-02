@@ -28,7 +28,7 @@ grafico_1 <- function(tipo, nacionalidade, ano) {
   
   grafico <- dado %>%
     ggplot(aes(x = part, y = score)) +
-    geom_col(fill = "#287C83", width = 0.7) +
+    geom_col(fill = "#3498DB", width = 0.7) +
     labs(
       x = "Parte do teste",
       y = "Nota",
@@ -39,6 +39,32 @@ grafico_1 <- function(tipo, nacionalidade, ano) {
   return(grafico)
 }
 
+# GRÁFICO 1.1 - DISTRIBUIÇÃO POR NACIONALIDADE
+
+grafico_1_distribuicao <- function(tipo, nacionalidade, ano) {
+  
+  dado <- demo_by_nationality %>%
+    filter(
+      type == tipo,
+      nationality == nacionalidade,
+      year == ano
+    )
+  
+  grafico <- dado %>%
+    ggplot(aes(x = band, y = percent)) +
+    geom_col(fill = "#3498DB") +
+    labs(
+      x = "Faixa de pontuação",
+      y = "Percentual",
+      title = paste("Distribuição das pontuações:", nacionalidade)
+    ) +
+    scale_y_continuous(
+      labels = scales::label_percent()
+    ) +
+    tema_graficos()
+  
+  return(grafico)
+}
 
 # GRÁFICO 2 - LINGUAGEM
 
@@ -53,7 +79,7 @@ grafico_2 <- function(tipo, linguagem, ano) {
   
   grafico <- dado %>%
     ggplot(aes(x = part, y = score)) +
-    geom_col(fill = "#287C83", width = 0.7) +
+    geom_col(fill = "#3498DB", width = 0.7) +
     labs(
       x = "Parte do teste",
       y = "Nota",
@@ -64,6 +90,29 @@ grafico_2 <- function(tipo, linguagem, ano) {
   return(grafico)
 }
 
+# GRÁFICO 2.1 - DISTRIBUIÇÃO POR LINGUAGEM
+grafico_2_distribuicao <- function(tipo, linguagem, ano) {
+  
+  dado <- demo_by_first_language %>%
+    filter(
+      type == tipo,
+      language == linguagem,
+      year == ano
+    )
+  
+  grafico <- dado %>%
+    ggplot(aes(x = band, y = percent)) +
+    geom_col(fill = "#3498DB") +
+    labs(
+      x = "Faixa de pontuação",
+      y = "Percentual",
+      title = paste("Distribuição das pontuações:", linguagem)
+    ) +
+    scale_y_continuous(labels = scales::label_percent()) +
+    tema_graficos()
+  
+  return(grafico)
+}
 
 # GRÁFICO 3 - MOTIVAÇÕES
 
@@ -78,7 +127,7 @@ grafico_3 <- function(tipo, motivo, ano) {
   
   grafico <- dado %>%
     ggplot(aes(x = band, y = percent)) +
-    geom_col(fill = "#287C83") +
+    geom_col(fill = "#3498DB") +
     labs(
       x = "Nota (Band)",
       y = "Porcentagem",
@@ -170,6 +219,12 @@ grafico_4 <- function(parte, ano, tipo) {
         )
       ) +
       geom_step(linewidth = 1.2) +
+      scale_color_manual(
+        values = c(
+          "Academic" = "#3498db",
+          "General_Training" = "#db7734"
+        )
+      ) +
       labs(
         x = "Faixa de pontuação",
         y = "Percentual acumulado",
@@ -219,15 +274,21 @@ grafico_4 <- function(parte, ano, tipo) {
         x = score,
         y = part,
         fill = type
-      )) +
+      ))+
       geom_col(
         position = "dodge",
         width = 0.7
       ) +
+      scale_fill_manual(
+        values = c(
+          "Academic" = "#3498db",
+          "General_Training" = "#db7734"
+        ) 
+        )+
       labs(
         x = "Nota média",
         y = "Parte do teste",
-        fill = "Parte do teste",
+        fill = "Tipo do teste",
         title = "Comparação de desempenho entre tipos de teste"
       ) +
       scale_x_continuous(
@@ -261,7 +322,7 @@ grafico_4 <- function(parte, ano, tipo) {
         y = score,
         fill = part
       )) +
-      geom_col(position = "stack") +
+      geom_col(position = "dodge", width = 0.7) +
       labs(
         x = "Continente",
         y = "Nota média",
@@ -276,12 +337,35 @@ grafico_4 <- function(parte, ano, tipo) {
     return(grafico)
   }
   
-  #GRÁFICO 8
+  #GRÁFICO 8 slope
   
-  grafico_8 <-  function(){
-    return(grafico)
+  grafico_slope <- function(linguagem, tipo) {
+    
+    dado <- demo_by_first_language %>%
+      filter(
+        language == linguagem,
+        type == tipo
+      )
+    
+    ggplot(
+      dado,
+      aes(
+        x = year,
+        y = percent,
+        group = band,
+        color = band
+      )
+    ) +
+      geom_line(linewidth = 1.2) +
+      geom_point(size = 3) +
+      labs(
+        title = "Evolução da distribuição das bandas",
+        x = "Ano",
+        y = "Percentual (%)",
+        color = "Banda"
+      ) +
+      tema_graficos()
   }
-  
 #GRÁFICO 9
   
   grafico_9 <- function(){
