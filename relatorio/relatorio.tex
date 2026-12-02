@@ -1,0 +1,1003 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+% =================================================================
+% doc-class.tex — Document class & ABNT formatting (NBR 14724/6024)
+% Citations are handled by pandoc + CSL (csl/abnt.csl), not biblatex.
+% =================================================================
+\documentclass[a4paper,12pt]{article}
+
+% Encoding & language
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Page geometry: ABNT NBR 14724 (3cm top/left, 2cm bottom/right)
+\usepackage[lmargin=3cm,tmargin=3cm,rmargin=2cm,bmargin=2cm]{geometry}
+
+% Page numbering top-right (ABNT)
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Line spacing: 1.5 between lines (ABNT)
+\usepackage[onehalfspacing]{setspace}
+
+% Justified text (ABNT) + first-line indent on every paragraph
+\usepackage[document]{ragged2e}
+\usepackage{indentfirst}
+\usepackage[skip=5pt, indent=15pt]{parskip}
+
+% Layout helpers
+\usepackage{graphicx, xcolor}
+\usepackage{enumerate, multirow, multicol}
+\usepackage{adjustbox, changepage}
+\usepackage{float}
+\usepackage{pdflscape, pdfpages}
+
+% Math
+\usepackage{amsfonts, amsthm, amsmath, amssymb, mathtools}
+
+% TikZ (optional; comment out if not used)
+\usepackage{tikz}
+
+% SVG include support (requires Inkscape on the system)
+\usepackage[notransparent]{svg}
+
+% Section title formatting (ABNT NBR 6024)
+\usepackage{titlesec}
+\titleformat{\section}      {\normalsize\bfseries}{\thesection.}      {1em}{}
+\titleformat{\subsection}   {\normalsize}         {\thesubsection.}   {1em}{}
+\titleformat{\subsubsection}{\normalsize}         {\thesubsubsection.}{1em}{}
+
+% Conditional helper
+\usepackage{ifthen}
+
+% ----------------------------------------------------------------
+% ABNT NBR 10520 — long quote (citação direta com mais de 3 linhas)
+% ----------------------------------------------------------------
+\newlength{\ABNTEXcitacaorecuo}
+\setlength{\ABNTEXcitacaorecuo}{4cm}
+\newcommand{\ABNTEXfontereduzida}{\footnotesize}
+\newenvironment*{citacao}[1][default]{%
+   \list{}%
+   \ABNTEXfontereduzida%
+   \addtolength{\leftskip}{\ABNTEXcitacaorecuo}%
+   \item[]%
+   \singlespacing
+   \ifthenelse{\not\equal{#1}{default}}{\itshape\selectlanguage{#1}}{}%
+}{%
+   \endlist%
+}
+
+% ----------------------------------------------------------------
+% Convenience macros for figures and quadros (ABNT)
+%   \fig{caption}{label}{path}{source}
+% ----------------------------------------------------------------
+\newcommand{\fig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \includegraphics{#3}
+    \vspace{0.5cm}
+    \begin{footnotesize}Fonte: #4\end{footnotesize}
+  \end{figure}
+}
+
+\newcommand{\quadro}[4]{%
+  \renewcommand{\figurename}{Quadro}
+  \setcounter{figure}{0}
+  \begin{figure}[H]
+    \captionsetup{list=no}
+    \centering
+    \caption{#1}
+    \label{#2}
+    \includegraphics{#3}
+    \vspace{0.5cm}
+    \begin{footnotesize}Fonte: #4\end{footnotesize}
+  \end{figure}
+}
+
+% Footnotesize helper for tables
+\newcommand{\FontTable}[1]{\vspace{-\baselineskip}\begin{footnotesize}#1\end{footnotesize}}
+
+% Hidden text (used in pre-textual blocks for vertical alignment)
+\newenvironment{invisible}{\color{white}}{}
+
+% Common math macros
+\newcommand{\PR}[1]{\ensuremath{\left[#1\right]}}
+\newcommand{\PC}[1]{\ensuremath{\left(#1\right)}}
+\newcommand{\chav}[1]{\ensuremath{\left\{#1\right\}}}
+\newcommand{\floor}[1]{\ensuremath{\left\lfloor #1\right\rfloor}}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{48,48,48}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.81,0.69}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.50,0.62,0.50}{\textbf{#1}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.80,0.80,0.80}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.86,0.64,0.64}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.80,0.80,0.80}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.86,0.64,0.64}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.50,0.62,0.50}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.50,0.62,0.50}{\textbf{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.86,0.64,0.64}{\textbf{#1}}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.94,0.87,0.69}{#1}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.87,0.87,0.75}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.86,0.86,0.80}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.50,0.62,0.50}{#1}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.76,0.75,0.62}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.80,0.80,0.80}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.75,0.75,0.82}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.94,0.94,0.56}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.80,0.80,0.80}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.50,0.62,0.50}{\textbf{#1}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.94,0.87,0.69}{#1}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.80,0.80,0.80}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.94,0.94,0.82}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.94,0.94,0.56}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{1.00,0.81,0.69}{\textbf{#1}}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.80,0.80,0.80}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.86,0.64,0.64}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.80,0.58,0.58}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.80,0.58,0.58}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.80,0.80,0.80}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.80,0.58,0.58}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.50,0.62,0.50}{\textbf{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+
+\definecolor{codebackground}{HTML}{282A36}
+\definecolor{codeborder}{HTML}{44475A}
+\renewenvironment{Shaded}{
+\begin{tcolorbox}[
+  colback=codebackground,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2mm,
+  left=4mm,
+  right=4mm,
+  top=3mm,
+  bottom=3mm,
+  boxsep=1mm,
+  enhanced,
+  breakable,
+  width=\linewidth,
+  before skip=8pt,
+  after skip=8pt
+]
+}{
+  \end{tcolorbox}
+}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{
+  commandchars=\\\{\},
+  breaklines=true,
+  breakanywhere=true,
+  fontsize=\small,
+  baselinestretch=1.15
+}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Índice}
+\else
+  \newcommand\contentsname{Índice}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Lista de Figuras}
+\else
+  \newcommand\listfigurename{Lista de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Lista de Tabelas}
+\else
+  \newcommand\listtablename{Lista de Tabelas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabela}
+\else
+  \newcommand\tablename{Tabela}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listagem}
+\newcommand*\listoflistings{\listof{codelisting}{Lista de Listagens}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Resultados Mundiais nos Exames de IELTS},
+  pdfauthor={Vinicius Vazquez Moreira; , Robson Pavoni},
+  pdflang={pt-BR},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Resultados Mundiais nos Exames de IELTS}
+\author{Vinicius Vazquez Moreira \and , Robson Pavoni}
+\date{}
+\begin{document}
+% =================================================================
+% before-body.tex — Pre-textual elements (ABNT NBR 14724)
+% All content is driven by YAML metadata. Optional fields are
+% wrapped in  and silently skipped when absent.
+% =================================================================
+
+% ---------------------------------------------------------------- Capa
+\thispagestyle{empty}
+\pagenumbering{roman}
+
+\begin{center}
+Universidade Federal Do Paraná
+\end{center}
+
+\vspace{5.0cm}
+
+\begin{center}
+    \textbf{Resultados Mundiais nos Exames de IELTS}
+\end{center}
+
+\vspace{5.0cm}
+
+\begin{center}
+Vinicius Vazquez Moreira, Robson Pavoni
+\end{center}
+
+\vspace{6cm}
+
+\begin{center}
+Curso: CE302 --- Elementos de Programação para Estatística.
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+Curitiba -- PR
+
+Dezembro -- 2026
+\end{center}
+
+\newpage
+
+% ------------------------------------------------------ Folha de aprovação
+\thispagestyle{empty}
+
+\begin{center}
+
+\end{center}
+
+\vspace{4.0cm}
+
+\begin{center}
+    \textbf{Resultados Mundiais nos Exames de IELTS}
+\end{center}
+
+\vspace{4.0cm}
+
+\begin{adjustwidth}{7.5cm}{0cm}
+    \justifying
+    Trabalho apresentado para os professores Deisy Morselli Gysi e
+    Wagner Hugo Bonat como avaliação final para a conclusão de curso.
+
+    \setlength{\parindent}{0pt}
+
+    Curso: CE302 — Elementos de Programação para Estatística.
+\end{adjustwidth}
+
+
+
+
+\vspace{2.0cm}
+
+\begin{center}
+Curitiba -- PR
+
+Dezembro -- 2026
+\end{center}
+
+\newpage
+
+% --------------------------------------------------------- Dedicatória
+
+% Cabeçalho centralizado para seções pré-textuais
+\newcommand{\presec}{%
+\titleformat{\section}[block]{\bfseries\filcenter}{}{1em}{}
+}
+\presec
+
+% --------------------------------------------------------- Agradecimento
+
+% --------------------------------------------------------- Epígrafe
+
+% --------------------------------------------------------- Resumo
+\section*{RESUMO}
+
+\begin{spacing}{1.0}
+\justify
+
+\setlength{\parindent}{0pt}
+
+Depois escrever o abstract (confundi com introdução)
+
+
+\setlength{\parindent}{15pt}
+\end{spacing}
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Abstract (opcional)
+
+% --------------------------------------------------------- Lista de figuras
+\renewcommand{\listfigurename}{LISTA DE FIGURAS}
+\listoffigures
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Lista de tabelas
+\renewcommand{\listtablename}{LISTA DE TABELAS}
+\listoftables
+
+\newpage
+\pagestyle{fancy}
+
+% --------------------------------------------------------- Lista de siglas
+\begin{spacing}{1.5}
+\begin{center}\textbf{LISTA DE SIGLAS}\end{center}
+\vspace{1em}
+
+\begin{list}{}{%
+  \setlength{\labelwidth}{2.5cm}%
+  \setlength{\labelsep}{0.5cm}%
+  \setlength{\leftmargin}{3cm}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \renewcommand{\makelabel}[1]{#1\hfill}%
+}
+\item[ABNT] Associação Brasileira de Normas Técnicas
+\item[IBGE] Instituto Brasileiro de Geografia e Estatística
+\item[PIB] Produto Interno Bruto
+
+\end{list}
+\end{spacing}
+
+\newpage
+
+
+% --------------------------------------------------------- Sumário
+\renewcommand{\contentsname}{SUMÁRIO}
+\tableofcontents
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.}{1em}{}
+\titleformat{\subsubsection}{\normalfont}{\thesubsubsection.}{1em}{}
+
+\newpage
+\pagenumbering{arabic}
+
+\renewcommand*\contentsname{Sumário}
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\section{1. Introdução}\label{sec-introducao}
+
+O International English Language Testing System (IELTS) está entre os
+principais exames internacionais de proficiência em inglês, sendo
+reconhecido por mais de 13.500 organizações em cerca de 140 países para
+fins acadêmicos, profissionais ou de imigração
+(\citeproc{ref-britishcouncil_ielts}{British Council, 2026}).
+Adicionalmente, ele tem uma duração máxima de 2h45min, é dividido em
+duas modalidades, sua pontuação varia de 0 até 9 e é composto pelas
+seguintes etapas:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Listening (40 minutos): compreensão auditiva;
+\item
+  Reading (60 minutos): compreensão de escrita;
+\item
+  Writing (60 minutos): produção de dois textos, variando conforme o
+  modelo;
+\item
+  Speaking (máximo de 15 minutos): conversa com um examinador.
+\end{enumerate}
+
+Considerando a divisão do teste e a possível diversidade de pessoas que
+realizam o IELTS, esse trabalho se propõe a fazer uma análise
+estatística dos dados referentes a esse exame durante um período de três
+anos, buscando compreender como características linguísticas, de
+nacionalidade e motivos para a realização do teste se relacionam com o
+desempenho. Mais especificamente, pretende-se investigar:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Principais características dos participantes;
+\item
+  Distribuição de desempenho entre diferentes grupos;
+\item
+  Possíveis padrões e associações entre diferentes variáveis;
+\item
+  Variações conforme os anos e tipo de teste.
+\end{enumerate}
+
+Além disso, a organização do relatório foi feita com o seguinte padrão:
+a Seção~\ref{sec-metodos} apresenta a metodologia empregada e o banco de
+dados; a Seção~\ref{sec-resultados} apresenta quais foram as análises
+adotadas e discute os principais padrões identificados; e a
+\textbf{?@sec-conclusao} reúne as considerações finais e destaca os
+principais resultados, assim como possíveis limitações da análise.
+
+\section{2. Materiais e Métodos}\label{sec-metodos}
+
+\subsection{2.1. Conjunto de Dados}\label{conjunto-de-dados}
+
+Os dados utilizados neste trabalho foram obtidos por meio do projeto
+TidyTuesday, em sua edição publicada em 18/08/2026, contendo informações
+referentes aos resultados no exame IELTS durante o período de 2022-2025.
+A documentação e conjunto de dados original estão disponíveis para
+consulta nas referências do relatório
+(\citeproc{ref-IELTS_exam_results}{TidyTuesday, 2026}). Em linhas
+gerais, o conteúdo disponibilizado estava organizado em cinco tabelas
+distintas e foi importado utilizando a maneira expressa no documentação
+disponível na página. Após a importação, foram criados arquivos que
+foram movidos em uma pasta específica para facilitar sua consulta, o
+motivo dessa escolha ficará mais claro na próxima seção do documento.
+Abaixo consta o carregamento dos dados para o relatório.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{demo\_by\_first\_language }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"../dados/demo\_by\_first\_language.csv"}\NormalTok{)}
+\NormalTok{demo\_by\_nationality }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"../dados/demo\_by\_nationality.csv"}\NormalTok{)}
+\NormalTok{demo\_by\_reasons }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"../dados/demo\_by\_reasons.csv"}\NormalTok{)}
+\NormalTok{performance\_by\_first\_language }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"../dados/performance\_by\_first\_language.csv"}\NormalTok{)}
+\NormalTok{performance\_by\_nationality }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"../dados/performance\_by\_nationality.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Após a importação, foi feita uma verificação inicial das dimensões das
+tabelas. A partir dessa etapa, foi possível notar que as tabelas tem um
+número de linhas muito diferentes umas das outras, apesar de ter a mesma
+quantia de colunas.
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Dimensões dos conjuntos de dados}\tabularnewline
+\toprule\noalign{}
+Banco & Linhas & Colunas \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Banco & Linhas & Colunas \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+demo\_by\_first\_language & 2880 & 5 \\
+demo\_by\_nationality & 2832 & 5 \\
+demo\_by\_reasons & 792 & 5 \\
+performance\_by\_first\_language & 1200 & 5 \\
+performance\_by\_nationality & 1180 & 5 \\
+\end{longtable}
+
+\subsection{Pré-processamento}\label{pruxe9-processamento}
+
+\subsubsection{tipos de variaveis}\label{tipos-de-variaveis}
+
+Antes de começar as análises, foi necessário realizar uma avaliação
+inicial dos conjuntos de dados para verificar sua integridade e
+identificar possíveis irregularidades, como registros inseridos
+incorretamente ou valores ausentes, por exemplo. Como primeira etapa,
+foi feita uma tabela examinando o tipo de cada variável no conjunto de
+dados.
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{Variáveis e seus tipos nos conjuntos de dados}\tabularnewline
+\toprule\noalign{}
+Conjunto & Variável & Tipo \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Conjunto & Variável & Tipo \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+demo\_by\_first\_language & type & character \\
+demo\_by\_first\_language & language & character \\
+demo\_by\_first\_language & band & character \\
+demo\_by\_first\_language & percent & numeric \\
+demo\_by\_first\_language & year & character \\
+demo\_by\_nationality & type & character \\
+demo\_by\_nationality & nationality & character \\
+demo\_by\_nationality & band & character \\
+demo\_by\_nationality & percent & numeric \\
+demo\_by\_nationality & year & character \\
+demo\_by\_reasons & type & character \\
+demo\_by\_reasons & reason & character \\
+demo\_by\_reasons & band & character \\
+demo\_by\_reasons & percent & numeric \\
+demo\_by\_reasons & year & character \\
+performance\_by\_first\_language & type & character \\
+performance\_by\_first\_language & language & character \\
+performance\_by\_first\_language & part & character \\
+performance\_by\_first\_language & score & numeric \\
+performance\_by\_first\_language & year & character \\
+performance\_by\_nationality & type & character \\
+performance\_by\_nationality & nationality & character \\
+performance\_by\_nationality & part & character \\
+performance\_by\_nationality & score & numeric \\
+performance\_by\_nationality & year & character \\
+\end{longtable}
+
+\subsubsection{Distribuição das
+variáveis}\label{distribuiuxe7uxe3o-das-variuxe1veis}
+
+Complementando, foi feito um head() nos bancos de dados para verificar
+como eles distribuem suas variáveis.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lapply}\NormalTok{(bancos, head)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+$demo_by_first_language
+      type language band    percent      year
+1 Academic   Arabic   <4 0.02129345 2024-2025
+2 Academic   Arabic    4 0.03710248 2024-2025
+3 Academic   Arabic  4.5 0.08149190 2024-2025
+4 Academic   Arabic    5 0.13799075 2024-2025
+5 Academic   Arabic  5.5 0.17022936 2024-2025
+6 Academic   Arabic    6 0.15888823 2024-2025
+
+$demo_by_nationality
+      type nationality band      percent      year
+1 Academic  Azerbaijan   <4 0.0005647803 2024-2025
+2 Academic  Azerbaijan    4 0.0031627697 2024-2025
+3 Academic  Azerbaijan  4.5 0.0115215181 2024-2025
+4 Academic  Azerbaijan    5 0.0379532362 2024-2025
+5 Academic  Azerbaijan  5.5 0.1074212131 2024-2025
+6 Academic  Azerbaijan    6 0.1834406416 2024-2025
+
+$demo_by_reasons
+      type         reason band     percent      year
+1 Academic For employment   <4 0.004236575 2024-2025
+2 Academic For employment    4 0.009076371 2024-2025
+3 Academic For employment  4.5 0.024998597 2024-2025
+4 Academic For employment    5 0.063099714 2024-2025
+5 Academic For employment  5.5 0.125610235 2024-2025
+6 Academic For employment    6 0.183337074 2024-2025
+
+$performance_by_first_language
+      type language      part    score      year
+1 Academic   Arabic listening 5.703570 2024-2025
+2 Academic   Arabic   reading 6.099949 2024-2025
+3 Academic   Arabic   writing 5.539552 2024-2025
+4 Academic   Arabic  speaking 6.215372 2024-2025
+5 Academic   Arabic   overall 5.953004 2024-2025
+6 Academic    Azeri listening 6.581207 2024-2025
+
+$performance_by_nationality
+      type nationality      part    score      year
+1 Academic  Azerbaijan listening 6.584999 2024-2025
+2 Academic  Azerbaijan   reading 6.895007 2024-2025
+3 Academic  Azerbaijan   writing 6.072179 2024-2025
+4 Academic  Azerbaijan  speaking 6.578166 2024-2025
+5 Academic  Azerbaijan   overall 6.595053 2024-2025
+6 Academic  Bangladesh listening 5.815978 2024-2025
+\end{verbatim}
+
+Ao verificar as variáveis, pode-se perceber que cada linha não
+representa um individuo que fez um teste, mas um conjunto de observações
+organizadas pelo nome específico de cada tabela, em conjunto com o ano,
+tipo de teste e faixa de notas. Por exemplo, no conjunto
+demo\_by\_nationality posso ter a nacionalidade japonesa (Japan), tipo
+de teste academico (Academic) e o ano como sendo 2022-2023. Ao
+visualizar a partir dessas características, haverá a distribuição
+(percent) de cada faixa de desempenho (band). Da mesma forma, o padrão
+se repete com demo\_by\_language e demo\_by\_reasons, apenas com a
+diferença de qual a demografia selecionada. Adicionalmente, é possível
+ver que performance adota uma forma diferente de organizar os dados,
+pois ao invés de dividir com a porcentagem de cada faixa de valor, os
+dados tem uma divisão por etapa do teste e média geral nele. Por
+exemplo, em performance\_by\_language é possível ver qual a performance
+de falantes de alemão em cada etapa do teste, no ano de 2023-2024 e na
+categoria Academic.
+
+\subsubsection{Valores duplicados e
+vazios}\label{valores-duplicados-e-vazios}
+
+Após essa etapa, foi feita uma verificação para ver se haviam valores
+vazios ou duplicados na tabela. O procedimento abaixo retornou valor 0
+para cada uma de suas consultas, indicando que não houve essa
+inconsistencia na tabela.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2.1 {-} Verificar valores vazios}
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(demo\_by\_first\_language))}
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(demo\_by\_nationality))}
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(demo\_by\_reasons))}
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(performance\_by\_first\_language))}
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(performance\_by\_nationality))}
+
+\DocumentationTok{\#\# 2.2 {-} Verificar valores inseridos duas vezes}
+\FunctionTok{sum}\NormalTok{(}\FunctionTok{duplicated}\NormalTok{(demo\_by\_first\_language))}
+\FunctionTok{sum}\NormalTok{(}\FunctionTok{duplicated}\NormalTok{(demo\_by\_nationality))}
+\FunctionTok{sum}\NormalTok{(}\FunctionTok{duplicated}\NormalTok{(demo\_by\_reasons))}
+\FunctionTok{sum}\NormalTok{(}\FunctionTok{duplicated}\NormalTok{(performance\_by\_first\_language))}
+\FunctionTok{sum}\NormalTok{(}\FunctionTok{duplicated}\NormalTok{(performance\_by\_nationality))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Valores distintos}\label{valores-distintos}
+
+Em seguida, foi realizada uma inspeção dos valores diferentes em cada
+tabela, com o intuito de verificar as opções existentes a fim de
+identificar possíveis erros de digitação e inconsistências. Para isso,
+foi utilizado o procedimento a seguir, excluindo as variáveis percent e
+score por serem quantitativas contínuas. Os resultados foram ocultados
+devido a quantia de espaço ocupado pelo resultado.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lapply}\NormalTok{(demo\_by\_first\_language }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{percent), unique)}
+\FunctionTok{lapply}\NormalTok{(demo\_by\_nationality }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{percent), unique)}
+\FunctionTok{lapply}\NormalTok{(demo\_by\_reasons }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{percent), unique)}
+\FunctionTok{lapply}\NormalTok{(performance\_by\_first\_language }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{score), unique)}
+\FunctionTok{lapply}\NormalTok{(performance\_by\_nationality }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{score), unique)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Percent}\label{percent}
+
+Para continuar o processo de verificação, foi feita uma breve seleção de
+somas de percent selecionada pelo nome específico da tabela, ano e tipo.
+Com isso, pode-se verificar se os valores foram implementados
+corretamente (fechando 100\%) ou se houve algum erro durante a inserção
+das porcentagens.
+
+\begin{verbatim}
+# A tibble: 5 x 4
+  language  year      type             soma_percent
+  <chr>     <chr>     <chr>                   <dbl>
+1 Filipino  2022-2023 Academic                 0.98
+2 German    2022-2023 General_Training         0.98
+3 Other     2022-2023 Academic                 0.98
+4 Ukrainian 2022-2023 General_Training         0.98
+5 Malayalam 2022-2023 General_Training         0.98
+\end{verbatim}
+
+\begin{verbatim}
+# A tibble: 5 x 4
+  nationality year      type             soma_percent
+  <chr>       <chr>     <chr>                   <dbl>
+1 India       2022-2023 Academic                 0.97
+2 Zimbabwe    2022-2023 Academic                 0.98
+3 Sri Lanka   2022-2023 General_Training         0.98
+4 Bangladesh  2022-2023 General_Training         0.99
+5 Bhutan      2022-2023 Academic                 0.99
+\end{verbatim}
+
+\begin{verbatim}
+# A tibble: 5 x 4
+  reason                                                year  type  soma_percent
+  <chr>                                                 <chr> <chr>        <dbl>
+1 For higher education short course (three months or l~ 2022~ Acad~         0.97
+2 For registration as a doctor                          2022~ Gene~         0.98
+3 For higher education extended course (three months o~ 2022~ Acad~         0.99
+4 For other education purposes                          2022~ Acad~         0.99
+5 For professional registration (NOT medical)           2022~ Acad~         0.99
+\end{verbatim}
+
+Com esse resultado, pode-se notar que alguns valores estavam diferentes
+de 100\%, o que significa que possivelmente houve algum erro na inserção
+dos dados. Para verificar melhor, foi feita a hipótese de que talvez
+houve algum ano com os valores irregulares, então foi feita uma nova
+análise, dessa vez separando os anos e verificando o menor e maior
+valor. Fazendo isso, caso o menor e maior fossem ambos 1, o percentual
+estaria correto, enquanto se houvessem valores diferentes, significaria
+que há países, línguas ou razões em determinados anos com percentuais
+calculados incorretamente.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Distribuição percentual por primeiro idioma}\tabularnewline
+\toprule\noalign{}
+year & menor\_soma & maior\_soma & media\_soma \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+year & menor\_soma & maior\_soma & media\_soma \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022-2023 & 0.98 & 1.02 & 0.999375 \\
+2023-2024 & 1.00 & 1.00 & 1.000000 \\
+2024-2025 & 1.00 & 1.00 & 1.000000 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Distribuição percentual por nacionalidade}\tabularnewline
+\toprule\noalign{}
+year & menor\_soma & maior\_soma & media\_soma \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+year & menor\_soma & maior\_soma & media\_soma \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022-2023 & 0.97 & 1.03 & 0.9994872 \\
+2023-2024 & 1.00 & 1.00 & 1.0000000 \\
+2024-2025 & 1.00 & 1.00 & 1.0000000 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Distribuição percentual por motivos}\tabularnewline
+\toprule\noalign{}
+year & menor\_soma & maior\_soma & media\_soma \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+year & menor\_soma & maior\_soma & media\_soma \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022-2023 & 0.97 & 1.02 & 0.9981818 \\
+2023-2024 & 1.00 & 1.00 & 1.0000000 \\
+2024-2025 & 1.00 & 1.00 & 1.0000000 \\
+\end{longtable}
+
+Com esse resultado, foi evidenciado que os percentuais imperfeitos estão
+concentrados em 2022-2023.
+
+\subsubsection{Score}\label{score}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(performance\_by\_first\_language}\SpecialCharTok{$}\NormalTok{score)}
+\FunctionTok{summary}\NormalTok{(performance\_by\_nationality}\SpecialCharTok{$}\NormalTok{score)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Processo}\label{processo}
+
+\section{Resultados e Discussão}\label{sec-resultados}
+
+\subsection{Quarto}\label{quarto}
+
+Quarto enables you to weave together content and executable code into a
+finished document. To learn more about Quarto see
+\url{https://quarto.org}.
+
+\subsection{Running Code}\label{running-code}
+
+When you click the \textbf{Render} button a document will be generated
+that includes both content and the output of embedded code. You can
+embed code like this:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DecValTok{1} \SpecialCharTok{+} \DecValTok{1}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 2
+\end{verbatim}
+
+You can add options to executable code like this
+
+\begin{verbatim}
+[1] 4
+\end{verbatim}
+
+The \texttt{echo:\ false} option disables the printing of code (only
+output is displayed).
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{0}{1}
+\bibitem[\citeproctext]{ref-britishcouncil_ielts}
+BRITISH COUNCIL. \textbf{Faça o teste IELTS com o British Council e
+avance em suas metas}. Disponível em:
+\textless{}\url{https://www.britishcouncil.org.br/exame/ielts}\textgreater.
+Acesso em: 1 dez. 2026.
+
+\bibitem[\citeproctext]{ref-IELTS_exam_results}
+TIDYTUESDAY. \textbf{IELTS Data}. Disponível em:
+\textless{}\url{https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-18/readme.md}\textgreater.
+Acesso em: 1 dez. 2026.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

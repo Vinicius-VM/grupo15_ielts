@@ -1,0 +1,397 @@
+---
+# ─── Identificação ───────────────────────────────────────────────────
+title: "Resultados Mundiais nos Exames de IELTS"
+author:
+  - name: "Vinicius Vazquez Moreira"
+    affiliation: "Discente de Estatística, UFPR"
+  - name: ",  Robson Pavoni"
+    affiliation: "Discente de Estatística, UFPR"
+# ─── Instituição ─────────────────────────────────────────────────────
+institution: "Universidade Federal Do Paraná"
+city: "Curitiba"
+state: "PR"
+month: "Dezembro"
+year: "2026"
+
+curso: "CE302 — Elementos de Programação para Estatística"
+
+confirm_text: >
+  Trabalho apresentado para os professores Deisy Morselli Gysi e Wagner Hugo Bonat 
+  como avaliação final para a conclusão de curso.
+
+# ─── Resumo / Abstract ───────────────────────────────────────────────
+
+abstract: >
+  Depois escrever o abstract (confundi com introdução)
+
+  
+# ─── Lista de siglas (opcional) ──────────────────────────────────────
+siglas:
+  - short: "ABNT"
+    long:  "Associação Brasileira de Normas Técnicas"
+  - short: "IBGE"
+    long:  "Instituto Brasileiro de Geografia e Estatística"
+  - short: "PIB"
+    long:  "Produto Interno Bruto"
+
+# ─── Bibliografia & estilo ───────────────────────────────────────────
+bibliography: config/referencias.bib
+csl: config/abnt.csl
+link-citations: true
+
+# ─── Configurações Quarto ────────────────────────────────────────────
+number-sections: true
+lang: pt-BR
+linkcolor: "black"
+highlight-style: zenburn
+fig-cap-location: top
+tbl-cap-location: top
+
+format:
+  pdf:
+    pdf-engine: xelatex
+    toc: true
+    toc-title: "Sumário"
+    number-sections: true
+    fig-cap-location: top
+    tbl-cap-location: top
+    mainfont: "Times New Roman"
+    keep-tex: true
+
+    template-partials:
+      - config/before-body.tex
+      - config/doc-class.tex
+    include-in-header:
+      text: |
+        \usepackage[most]{tcolorbox}
+        \usepackage{xcolor}
+        \usepackage{etoolbox}
+    
+        \definecolor{codebackground}{HTML}{282A36}
+        \definecolor{codeborder}{HTML}{44475A}
+        \renewenvironment{Shaded}{
+        \begin{tcolorbox}[
+          colback=codebackground,
+          colframe=codeborder,
+          boxrule=0.5pt,
+          arc=2mm,
+          left=4mm,
+          right=4mm,
+          top=3mm,
+          bottom=3mm,
+          boxsep=1mm,
+          enhanced,
+          breakable,
+          width=\linewidth,
+          before skip=8pt,
+          after skip=8pt
+        ]
+        }{
+          \end{tcolorbox}
+        }
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{
+          commandchars=\\\{\},
+          breaklines=true,
+          breakanywhere=true,
+          fontsize=\small,
+          baselinestretch=1.15
+        }
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Pacotes importados
+library(tidyverse)
+library(skimr)
+library(DT)
+library(knitr)
+
+# Configurações globais de gráficos
+theme_set(theme_minimal(base_size = 12))
+
+# Semente para reprodutibilidade
+set.seed(42)
+
+```
+
+# 1. Introdução {#sec-introducao}
+
+O International English Language Testing System (IELTS) está entre os principais exames internacionais de proficiência em inglês, sendo reconhecido por mais de 13.500 organizações em cerca de 140 países para fins acadêmicos, profissionais ou de imigração [@britishcouncil_ielts]. Adicionalmente, ele tem uma duração máxima de 2h45min, é dividido em duas modalidades, sua pontuação varia de 0 até 9 e é composto pelas seguintes etapas:
+
+1.  Listening (40 minutos): compreensão auditiva;
+
+2.  Reading (60 minutos): compreensão de escrita;
+
+3.  Writing (60 minutos): produção de dois textos, variando conforme o modelo;
+
+4.  Speaking (máximo de 15 minutos): conversa com um examinador.
+
+Considerando a divisão do teste e a possível diversidade de pessoas que realizam o IELTS, esse trabalho se propõe a fazer uma análise estatística dos dados referentes a esse exame durante um período de três anos, buscando compreender como características linguísticas, de nacionalidade e motivos para a realização do teste se relacionam com o desempenho. Mais especificamente, pretende-se investigar:
+
+1.  Principais características dos participantes;
+
+2.  Distribuição de desempenho entre diferentes grupos;
+
+3.  Possíveis padrões e associações entre diferentes variáveis;
+
+4.  Variações conforme os anos e tipo de teste.
+
+Além disso, a organização do relatório foi feita com o seguinte padrão: a @sec-metodos apresenta a metodologia empregada e o banco de dados; a @sec-resultados apresenta quais foram as análises adotadas e discute os principais padrões identificados; e a @sec-conclusao reúne as considerações finais e destaca os principais resultados, assim como possíveis limitações da análise.
+
+# 2. Materiais e Métodos {#sec-metodos}
+
+## 2.1. Conjunto de Dados
+
+Os dados utilizados neste trabalho foram obtidos por meio do projeto TidyTuesday, em sua edição publicada em 18/08/2026, contendo informações referentes aos resultados no exame IELTS durante o período de 2022-2025. A documentação e conjunto de dados original estão disponíveis para consulta nas referências do relatório [@IELTS_exam_results]. 
+Em linhas gerais, o conteúdo disponibilizado estava organizado em cinco tabelas distintas e foi importado utilizando a maneira expressa no documentação disponível na página. Após a importação, foram criados arquivos que foram movidos em uma pasta específica para facilitar sua consulta, o motivo dessa escolha ficará mais claro na próxima seção do documento.
+Abaixo consta o carregamento dos dados para o relatório.
+
+```{r}
+#| label: configuração dos dados
+#| echo: true
+#| eval: true
+demo_by_first_language <- read.csv("../dados/demo_by_first_language.csv")
+demo_by_nationality <- read.csv("../dados/demo_by_nationality.csv")
+demo_by_reasons <- read.csv("../dados/demo_by_reasons.csv")
+performance_by_first_language <- read.csv("../dados/performance_by_first_language.csv")
+performance_by_nationality <- read.csv("../dados/performance_by_nationality.csv")
+```
+
+Após a importação, foi feita uma verificação inicial das dimensões das tabelas. A partir dessa etapa, foi possível notar que as tabelas tem um número de linhas muito diferentes umas das outras, apesar de ter a mesma quantia de colunas.
+
+```{r}
+#| label: configuração dos dados 2
+#| echo: false
+#| eval: true
+knitr::kable(
+  data.frame(
+    Banco = c(
+      "demo_by_first_language",
+      "demo_by_nationality",
+      "demo_by_reasons",
+      "performance_by_first_language",
+      "performance_by_nationality"
+    ),
+    Linhas = c(
+      nrow(demo_by_first_language),
+      nrow(demo_by_nationality),
+      nrow(demo_by_reasons),
+      nrow(performance_by_first_language),
+      nrow(performance_by_nationality)
+    ),
+    Colunas = c(
+      ncol(demo_by_first_language),
+      ncol(demo_by_nationality),
+      ncol(demo_by_reasons),
+      ncol(performance_by_first_language),
+      ncol(performance_by_nationality)
+    )
+  ),
+  caption = "Dimensões dos conjuntos de dados",
+  align = "lrr",
+  booktabs = FALSE,
+  row.names = FALSE
+)
+```
+
+## Pré-processamento
+
+### tipos de variaveis
+Antes de começar as análises, foi necessário realizar uma avaliação inicial dos conjuntos de dados para verificar sua integridade e identificar possíveis irregularidades, como registros inseridos incorretamente ou valores ausentes, por exemplo. 
+Como primeira etapa, foi feita uma tabela examinando o tipo de cada variável no conjunto de dados.
+
+```{r}
+#| label: pre processamento 1
+#| echo: false
+#| eval: true
+
+bancos <- list(demo_by_first_language, demo_by_nationality, demo_by_reasons, 
+               performance_by_first_language, performance_by_nationality
+               )
+names(bancos) <- c(
+  "demo_by_first_language", "demo_by_nationality",
+  "demo_by_reasons", "performance_by_first_language",
+  "performance_by_nationality"
+)
+tipos_variaveis <- do.call(rbind, Map(function(df, nome) {
+  data.frame(
+    Conjunto = nome,
+    Variável = names(df),
+    Tipo = sapply(df, class)
+  )
+}, bancos, names(bancos)))
+
+knitr::kable(
+  tipos_variaveis,
+  caption = "Variáveis e seus tipos nos conjuntos de dados",
+  align = "lll",
+  booktabs = FALSE,
+  row.names = FALSE
+)
+```
+
+### Distribuição das variáveis
+Complementando, foi feito um head() nos bancos de dados para verificar como eles distribuem suas variáveis. 
+
+```{r}
+#| label: pre processamento 2
+#| echo: true
+#| eval: true
+lapply(bancos, head)
+```
+
+Ao verificar as variáveis, pode-se perceber que cada linha não representa um individuo que fez um teste, mas um conjunto de observações organizadas pelo nome específico de cada tabela, em conjunto com o ano, tipo de teste e faixa de notas. 
+Por exemplo, no conjunto demo_by_nationality posso ter a nacionalidade japonesa (Japan), tipo de teste academico (Academic) e o ano como sendo 2022-2023. Ao visualizar a partir dessas características, haverá a distribuição (percent) de cada faixa de desempenho (band). Da mesma forma, o padrão se repete com demo_by_language e demo_by_reasons, apenas com a diferença de qual a demografia selecionada.
+Adicionalmente, é possível ver que performance adota uma forma diferente de organizar os dados, pois ao invés de dividir com a porcentagem de cada faixa de valor, os dados tem uma divisão por etapa do teste e média geral nele. Por exemplo, em performance_by_language é possível ver qual a performance de falantes de alemão em cada etapa do teste, no ano de 2023-2024 e na categoria Academic.
+
+### Valores duplicados e vazios
+Após essa etapa, foi feita uma verificação para ver se haviam valores vazios ou duplicados na tabela. O procedimento abaixo retornou valor 0 para cada uma de suas consultas, indicando que não houve essa inconsistencia na tabela.  
+```{r}
+#| label: pre processamento 3
+#| echo: true
+#| eval: false
+# 2.1 - Verificar valores vazios
+colSums(is.na(demo_by_first_language))
+colSums(is.na(demo_by_nationality))
+colSums(is.na(demo_by_reasons))
+colSums(is.na(performance_by_first_language))
+colSums(is.na(performance_by_nationality))
+
+## 2.2 - Verificar valores inseridos duas vezes
+sum(duplicated(demo_by_first_language))
+sum(duplicated(demo_by_nationality))
+sum(duplicated(demo_by_reasons))
+sum(duplicated(performance_by_first_language))
+sum(duplicated(performance_by_nationality))
+
+```
+
+### Valores distintos
+
+Em seguida, foi realizada uma inspeção dos valores diferentes em cada tabela, com o intuito de verificar as opções existentes a fim de identificar possíveis erros de digitação e inconsistências. Para isso, foi utilizado o procedimento a seguir, excluindo as variáveis percent e score por serem quantitativas contínuas. Os resultados foram ocultados devido a quantia de espaço ocupado pelo resultado.
+
+```{r}
+#| label: pre processamento 4
+#| echo: true
+#| eval: false
+
+lapply(demo_by_first_language %>% select(-percent), unique)
+lapply(demo_by_nationality %>% select(-percent), unique)
+lapply(demo_by_reasons %>% select(-percent), unique)
+lapply(performance_by_first_language %>% select(-score), unique)
+lapply(performance_by_nationality %>% select(-score), unique)
+```
+
+
+### Percent
+
+Para continuar o processo de verificação, foi feita uma breve seleção de somas de percent selecionada pelo nome específico da tabela, ano e tipo. Com isso, pode-se verificar se os valores foram implementados corretamente (fechando 100%) ou se houve algum erro durante a inserção das porcentagens.
+
+```{r}
+#| label: pre processamento 5
+#| echo: false
+#| eval: true
+
+demo_by_first_language %>%
+  group_by(language, year, type) %>%
+  summarise(
+    soma_percent = sum(percent),
+    .groups = "drop"
+  ) %>%
+  arrange(soma_percent) %>%
+  slice_head(n = 5)
+
+demo_by_nationality %>%
+  group_by(nationality, year, type) %>%
+  summarise(
+    soma_percent = sum(percent),
+    .groups = "drop"
+  ) %>%
+  arrange(soma_percent) %>%
+  slice_head(n = 5)
+
+demo_by_reasons %>%
+  group_by(reason, year, type) %>%
+  summarise(
+    soma_percent = sum(percent),
+    .groups = "drop"
+  ) %>%
+  arrange(soma_percent) %>%
+  slice_head(n = 5)
+
+```
+
+Com esse resultado, pode-se notar que alguns valores estavam diferentes de 100%, o que significa que possivelmente houve algum erro na inserção dos dados. Para verificar melhor, foi feita a hipótese de que talvez houve algum ano com os valores irregulares, então foi feita uma nova análise, dessa vez separando os anos e verificando o menor e maior valor. Fazendo isso, caso o menor e maior fossem ambos 1, o percentual estaria correto, enquanto se houvessem valores diferentes, significaria que há países, línguas ou razões em determinados anos com percentuais calculados incorretamente.
+
+```{r}
+#| label: pre processamento 6
+#| echo: false
+#| eval: true
+
+#foi resolvido fazer em tabelas para melhorar a visualização
+resumo_idioma <- demo_by_first_language %>%
+  group_by(year, language, type) %>%
+  summarise(soma_percent = sum(percent), .groups = "drop") %>%
+  group_by(year) %>%
+  summarise(
+    menor_soma = min(soma_percent),
+    maior_soma = max(soma_percent),
+    media_soma = mean(soma_percent),
+    .groups = "drop"
+  )
+resumo_nacionalidade <- demo_by_nationality %>%
+  group_by(year, nationality, type) %>%
+  summarise(soma_percent = sum(percent), .groups = "drop") %>%
+  group_by(year) %>%
+  summarise(
+    menor_soma = min(soma_percent),
+    maior_soma = max(soma_percent),
+    media_soma = mean(soma_percent),
+    .groups = "drop"
+  )
+
+resumo_motivos <- demo_by_reasons %>%
+  group_by(year, reason, type) %>%
+  summarise(
+    soma_percent = sum(percent),
+    .groups = "drop"
+  ) %>%
+  group_by(year) %>%
+  summarise(
+    menor_soma = min(soma_percent),
+    maior_soma = max(soma_percent),
+    media_soma = mean(soma_percent),
+    .groups = "drop"
+  )
+
+knitr::kable(resumo_idioma, caption = "Distribuição percentual por primeiro idioma")
+
+knitr::kable(resumo_nacionalidade, caption = "Distribuição percentual por nacionalidade")
+
+knitr::kable(resumo_motivos, caption = "Distribuição percentual por motivos")
+
+```
+
+Com esse resultado, foi evidenciado que os percentuais imperfeitos estão concentrados em 2022-2023. 
+
+### Score
+
+```{r}
+#| label: pre processamento 7
+#| echo: true
+#| eval: false
+
+summary(performance_by_first_language$score)
+summary(performance_by_nationality$score)
+```
+
+
+## Processo
+
+
+# Resultados e Discussão {#sec-resultados}
+
+

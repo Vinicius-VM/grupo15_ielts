@@ -1,0 +1,29 @@
+anotações de metodologia
+Padrão usado para entender o banco de dados e gerar as visualizações necessárias
+
+
+1. Estrutura dos bancos
+- Número de linhas e colunas.
+- Nomes e significados das variáveis.
+- Tipos de dados.
+- O que cada linha significa.
+
+
+2. Qualidade dos dados
+- Valores ausentes.
+- Duplicatas.
+- Categorias inconsistentes.
+- Valores inesperados ou impossíveis.
+
+
+3. Distribuição das variáveis
+- Frequência das categorias.
+- Distribuição das pontuações.
+- Distribuição temporal.
+- Concentração e dispersão dos valores.
+
+
+4. Relações entre variáveis
+- Pensar em diferentes formas de analisar o banco de dados e extrair informações
+- Desenvolver propostas de visualizações de dados
+- Avaliar correlações e tendências
