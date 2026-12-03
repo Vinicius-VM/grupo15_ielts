@@ -84,7 +84,9 @@ A pasta de anotacoes/ foi feita para organizar como fazer o processo_analise.R, 
   - Resultados e Discussão
   - Conclusão
   - Referências
+
 E se propoe a registrar as seguintes análises:
+
   -  Análise dos tipos de variáveis.
   -  Análise da distribuição das variáveis.
   -  Verificação de valores duplicados e ausentes.
