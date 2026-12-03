@@ -106,4 +106,4 @@ E se propoe a registrar as seguintes análises:
 
 **Vinicius Vazquez Moreira** - utilizei IA para auxiliar na execução de códigos de análise, css e gráficos. Algumas questões técnicas como revisão de ortografia e organização das etapas contidas no arquivo "metodologia" também foram auxiliadas por IA. Referente a autoria totalmente própria, houve a arquitetura dos arquivos (baseada no trabalho de outra disciplina), as ideias para análise (comparações entre variáveis), o design, escolha dos gráficos utilizados e revisão do projeto. As IAs utilizadas foram o Gemini e o Chatgpt.
 
-**Robson Pavoni** -
+**Robson Pavoni** -utilizei IA (ChatGPT) como apoio durante o desenvolvimento do trabalho, principalmente na escrita e correção de códigos em R, na construção de visualizações gráficas, na resolução de dúvidas relacionadas à programação e na realização de consultas às bases de dados. A ferramenta também foi utilizada como auxílio na revisão textual do relatório.
