@@ -29,7 +29,7 @@ Vídeo de apresentação
 | Vídeo de apresentação | (inserir link) |
 | aplicativo Shiny      | [(Shiny)](https://robsonpavoni.shinyapps.io/grupo15_ielts/) |
 | Relatório em HTML     | (inserir link) |
-| Relatório em PDF      | (inserir link) |
+| Relatório em PDF      | [(Relatório)](https://github.com/Vinicius-VM/grupo15_ielts/blob/main/relatorio/relatorio.pdf) |
 
 ------------------------------------------------------------------------
 
