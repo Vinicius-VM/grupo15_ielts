@@ -108,12 +108,20 @@ library(tidyverse)
 library(skimr)
 library(DT)
 library(knitr)
+library(patchwork)
+
 
 # Configurações globais de gráficos
 theme_set(theme_minimal(base_size = 12))
 
 # Semente para reprodutibilidade
 set.seed(42)
+#
+ordem_band <- c(
+  "<4", "4", "4.5", "5", "5.5",
+  "6", "6.5", "7", "7.5", "8",
+  "8.5", "9"
+)
 
 ```
 
@@ -925,12 +933,407 @@ A partir desses dados de variância, pode-se concluir referente ao Grupo A de qu
 
 ### 
 
+# Resultados e Discussão {#sec-resultados}
 
+Para explorar a distribuição das notas médias obtidas nos exames, foram construídos gráficos de boxplot considerando as diferentes etapas da avaliação (*Listening, Reading, Writing, Speaking* e *Overall*). A análise foi realizada separadamente para os dados agrupados por nacionalidade e primeira língua, distinguindo os dois tipos de exame: Academic e General Training. Essa representação permite observar a mediana, a dispersão e a presença de possíveis valores atípicos nas notas médias.
 
-## Relação Entre Variáveis
+## Visualização exploratória
 
-A (figura) explora a relação entre peso e consumo dos veículos.
+### Grupo A — Demo
 
+A análise da distribuição das notas segundo a nacionalidade busca identificar como os resultados dos candidatos estão distribuídos entre as diferentes faixas de pontuação do IELTS.
+
+Para isso, foram calculadas as médias dos percentuais de candidatos em cada faixa de nota, considerando as nacionalidades disponíveis em cada ano. A análise foi realizada separadamente para os exames Academic e General Training, permitindo comparar os padrões de distribuição entre as duas modalidades e observar possíveis mudanças ao longo dos períodos analisados.
+
+#### demo_by_first_language
+
+A análise por língua materna busca identificar como os percentuais de candidatos se distribuem entre as faixas de nota, considerando seus respectivos idiomas de origem. Foram calculadas as médias dos percentuais de cada língua em cada faixa de pontuação e ano, permitindo comparar as distribuições entre Academic e General Training.
+
+```{r}
+#| echo: false
+#| label: fig-demo-lingua
+#| fig-cap: "Distribuição média das notas por língua materna e tipo de exame."
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: "100%"
+
+tabela_academic_lingua <- demo_by_first_language %>%
+  filter(type == "Academic") %>%
+  group_by(year, band) %>%
+  summarise(
+    quantidade_linguas = n_distinct(language),
+    media_percent = mean(percent, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(band = factor(band, levels = ordem_band))
+
+tabela_general_lingua <- demo_by_first_language %>%
+  filter(type == "General_Training") %>%
+  group_by(year, band) %>%
+  summarise(
+    quantidade_linguas = n_distinct(language),
+    media_percent = mean(percent, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(band = factor(band, levels = ordem_band))
+
+limite_y <- max(
+  tabela_academic_lingua$media_percent,
+  tabela_general_lingua$media_percent,
+  na.rm = TRUE
+) * 1.05
+
+grafico_academic <- ggplot(
+  tabela_academic_lingua,
+  aes(x = band, y = media_percent,
+      color = year, group = year)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, limite_y)
+  ) +
+  labs(
+    title = "Academic",
+    x = "Faixa de nota",
+    y = "Percentual médio",
+    color = "Ano"
+  ) +
+  theme_minimal()
+
+grafico_general <- ggplot(
+  tabela_general_lingua,
+  aes(x = band, y = media_percent,
+      color = year, group = year)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, limite_y)
+  ) +
+  labs(
+    title = "General Training",
+    x = "Faixa de nota",
+    y = "Percentual médio",
+    color = "Ano"
+  ) +
+  theme_minimal()
+
+grafico_academic + grafico_general +
+  plot_layout(ncol = 2, guides = "collect") +
+  plot_annotation(
+    title = "Distribuição média das notas por língua materna"
+  )
+```
+
+#### demo_by_nationality
+
+A análise por nacionalidade busca observar como os percentuais de candidatos se distribuem entre as diferentes faixas de nota do IELTS. Para isso, foram calculadas as médias dos percentuais das nacionalidades em cada faixa de pontuação, considerando os diferentes anos. A análise foi realizada separadamente para as modalidades Academic e General Training, permitindo comparar suas distribuições.
+
+```{r}
+#| echo: false
+#| label: fig-demo-nacionalidade
+#| fig-cap: "Distribuição média das notas por nacionalidade e tipo de exame."
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: "100%"
+
+# Tabelas resumidas
+tabela_academic <- demo_by_nationality %>%
+  filter(type == "Academic") %>%
+  group_by(year, band) %>%
+  summarise(
+    quantidade_paises = n_distinct(nationality),
+    media_percent = mean(percent, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(band = factor(band, levels = ordem_band))
+
+tabela_general <- demo_by_nationality %>%
+  filter(type == "General_Training") %>%
+  group_by(year, band) %>%
+  summarise(
+    quantidade_paises = n_distinct(nationality),
+    media_percent = mean(percent, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(band = factor(band, levels = ordem_band))
+
+# Escala vertical comum
+limite_y <- max(
+  tabela_academic$media_percent,
+  tabela_general$media_percent,
+  na.rm = TRUE
+) * 1.05
+
+# Gráfico Academic
+grafico_academic <- ggplot(
+  tabela_academic,
+  aes(x = band, y = media_percent,
+      color = year, group = year)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, limite_y)
+  ) +
+  labs(
+    title = "Academic",
+    x = "Faixa de nota",
+    y = "Percentual médio",
+    color = "Ano"
+  ) +
+  theme_minimal()
+
+# Gráfico General Training
+grafico_general <- ggplot(
+  tabela_general,
+  aes(x = band, y = media_percent,
+      color = year, group = year)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, limite_y)
+  ) +
+  labs(
+    title = "General Training",
+    x = "Faixa de nota",
+    y = "Percentual médio",
+    color = "Ano"
+  ) +
+  theme_minimal()
+
+# Combinação
+grafico_academic + grafico_general +
+  plot_layout(ncol = 2, guides = "collect") +
+  plot_annotation(
+    title = "Distribuição média das notas por nacionalidade"
+  )
+```
+
+#### demo_by_reasons
+
+A análise por motivo de realização do exame busca observar como os percentuais de candidatos se distribuem entre as faixas de nota, considerando as diferentes motivações para realizar o IELTS. Foram calculadas as médias dos percentuais de cada motivo em cada faixa de pontuação e ano, possibilitando comparar os padrões entre as modalidades Academic e General Training.
+
+```{r}
+#| echo: false
+#| label: fig-demo-motivos
+#| fig-cap: "Distribuição média das notas por motivo de realização e tipo de exame."
+#| fig-width: 12
+#| fig-height: 5
+#| out-width: "100%"
+
+tabela_academic_motivo <- demo_by_reasons %>%
+  filter(type == "Academic") %>%
+  group_by(year, band) %>%
+  summarise(
+    quantidade_motivos = n_distinct(reason),
+    media_percent = mean(percent, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(band = factor(band, levels = ordem_band))
+
+tabela_general_motivo <- demo_by_reasons %>%
+  filter(type == "General_Training") %>%
+  group_by(year, band) %>%
+  summarise(
+    quantidade_motivos = n_distinct(reason),
+    media_percent = mean(percent, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(band = factor(band, levels = ordem_band))
+
+limite_y <- max(
+  tabela_academic_motivo$media_percent,
+  tabela_general_motivo$media_percent,
+  na.rm = TRUE
+) * 1.05
+
+grafico_academic <- ggplot(
+  tabela_academic_motivo,
+  aes(x = band, y = media_percent,
+      color = year, group = year)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, limite_y)
+  ) +
+  labs(
+    title = "Academic",
+    x = "Faixa de nota",
+    y = "Percentual médio",
+    color = "Ano"
+  ) +
+  theme_minimal()
+
+grafico_general <- ggplot(
+  tabela_general_motivo,
+  aes(x = band, y = media_percent,
+      color = year, group = year)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, limite_y)
+  ) +
+  labs(
+    title = "General Training",
+    x = "Faixa de nota",
+    y = "Percentual médio",
+    color = "Ano"
+  ) +
+  theme_minimal()
+
+grafico_academic + grafico_general +
+  plot_layout(ncol = 2, guides = "collect") +
+  plot_annotation(
+    title = "Distribuição média das notas por motivo de realização"
+  )
+```
+
+### Grupo B — Performance
+
+#### performance_by_first_language
+
+A base `performance_by_first_language` apresenta as notas médias obtidas nas diferentes etapas do IELTS, agrupadas por primeira língua, ano e tipo de teste. Nesta análise, utiliza-se o boxplot para observar a distribuição das notas em cada etapa, comparando os exames Academic e General Training. A visualização permite avaliar diferenças de concentração, dispersão e possíveis valores discrepantes entre os grupos linguísticos.
+
+```{r}
+#| echo: false
+
+performance_by_first_language %>%
+  filter(year == "2022-2023") %>%
+  mutate(
+    part = factor(part, levels = c(
+      "listening", "reading", "writing", "speaking", "overall"
+    ))
+  ) %>%
+  ggplot(aes(x = part, y = score, fill = type)) +
+  geom_boxplot(position = "dodge") +
+  labs(
+    title = "Distribuição das notas por primeira língua (2022–2023)",
+    x = "Etapa",
+    y = "Nota",
+    fill = "Tipo de teste"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| echo: false
+
+performance_by_first_language %>%
+  filter(year == "2023-2024") %>%
+  mutate(
+    part = factor(part, levels = c(
+      "listening", "reading", "writing", "speaking", "overall"
+    ))
+  ) %>%
+  ggplot(aes(x = part, y = score, fill = type)) +
+  geom_boxplot(position = "dodge") +
+  labs(
+    title = "Distribuição das notas por primeira língua (2022–2023)",
+    x = "Etapa",
+    y = "Nota",
+    fill = "Tipo de teste"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| echo: false
+
+performance_by_first_language %>%
+  filter(year == "2024-2025") %>%
+  mutate(
+    part = factor(part, levels = c(
+      "listening", "reading", "writing", "speaking", "overall"
+    ))
+  ) %>%
+  ggplot(aes(x = part, y = score, fill = type)) +
+  geom_boxplot(position = "dodge") +
+  labs(
+    title = "Distribuição das notas por primeira língua (2022–2023)",
+    x = "Etapa",
+    y = "Nota",
+    fill = "Tipo de teste"
+  ) +
+  theme_minimal()
+```
+
+#### performance_by_nationality
+
+A base `performance_by_nationality` apresenta as notas médias obtidas nas diferentes etapas do IELTS, agrupadas por nacionalidade, ano e tipo de teste. Nesta análise, utiliza-se o boxplot para observar a distribuição das notas em cada etapa, comparando os exames Academic e General Training. Essa visualização permite identificar diferenças de dispersão, concentração e possíveis valores discrepantes entre os grupos.
+
+```{r}
+#| echo: false
+
+performance_by_nationality %>%
+  filter(year == "2022-2023") %>%
+  mutate(
+    part = factor(part, levels = c(
+      "listening", "reading", "writing", "speaking", "overall"
+    ))
+  ) %>%
+  ggplot(aes(x = part, y = score, fill = type)) +
+  geom_boxplot(position = "dodge") +
+  labs(
+    title = "Distribuição das notas por nacionalidade (2022–2023)",
+    x = "Etapa",
+    y = "Nota",
+    fill = "Tipo de teste"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| echo: false
+
+performance_by_nationality %>%
+  filter(year == "2023-2024") %>%
+  mutate(
+    part = factor(part, levels = c(
+      "listening", "reading", "writing", "speaking", "overall"
+    ))
+  ) %>%
+  ggplot(aes(x = part, y = score, fill = type)) +
+  geom_boxplot(position = "dodge") +
+  labs(
+    title = "Distribuição das notas por nacionalidade (2022–2023)",
+    x = "Etapa",
+    y = "Nota",
+    fill = "Tipo de teste"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| echo: false
+
+performance_by_nationality %>%
+  filter(year == "2024-2025") %>%
+  mutate(
+    part = factor(part, levels = c(
+      "listening", "reading", "writing", "speaking", "overall"
+    ))
+  ) %>%
+  ggplot(aes(x = part, y = score, fill = type)) +
+  geom_boxplot(position = "dodge") +
+  labs(
+    title = "Distribuição das notas por nacionalidade (2022–2023)",
+    x = "Etapa",
+    y = "Nota",
+    fill = "Tipo de teste"
+  ) +
+  theme_minimal()
+```
 
 
 - [Achado 1 — com referência à seção ou figura correspondente, ex.: conforme @fig-boxplot];
