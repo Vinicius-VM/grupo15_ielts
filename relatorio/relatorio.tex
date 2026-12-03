@@ -527,7 +527,27 @@ Dezembro -- 2026
 
 \setlength{\parindent}{0pt}
 
-Depois escrever o abstract (confundi com introdução)
+Este trabalho tem como objetivo analisar os resultados mundiais dos
+exames IELTS entre 2022 e 2025, buscando identificar padrões nas
+pontuações e diferenças entre os tipos de prova (dividida em Academic e
+General Training). Para isso, foram utilizados cinco conjuntos de dados,
+com informações sobre primeiro idioma, nacionalidade, motivos para
+realizar o exame e desempenho nas habilidades avaliadas. Durante o
+trabalho, foi realizado o tratamento dos dados, verificando sua
+estrutura, possíveis valores ausentes, duplicações e consistência das
+informações. Em seguida, foram feitas análises descritivas e elaborados
+gráficos para observar a distribuição das bandas e das pontuações.
+Também foram calculadas medidas de dispersão e correlações de Pearson
+entre as habilidades do exame. Os resultados mostraram que o General
+Training apresentou percentuais maiores nas bandas mais baixas, enquanto
+o Academic teve maior participação nas bandas intermediárias e
+superiores. Além disso, o Academic apresentou medianas geralmente
+maiores em Listening e Reading, enquanto o General Training teve maior
+dispersão das pontuações, principalmente em Reading. Nas análises de
+correlação, foram identificadas associações positivas entre as
+habilidades, com destaque para Listening e Reading. Por fim, é
+importante considerar que os dados são agregados, o que limita a análise
+do desempenho individual dos candidatos.
 
 
 \setlength{\parindent}{15pt}
@@ -592,7 +612,7 @@ Depois escrever o abstract (confundi com introdução)
 \tableofcontents
 }
 
-\section{1. Introdução}\label{sec-introducao}
+\section{Introdução}\label{sec-introducao}
 
 O International English Language Testing System (IELTS) está entre os
 principais exames internacionais de proficiência em inglês, sendo
@@ -639,10 +659,10 @@ Além disso, a organização do relatório foi feita com o seguinte padrão:
 a Seção~\ref{sec-metodos} apresenta a metodologia empregada e o banco de
 dados; a Seção~\ref{sec-resultados} apresenta quais foram as análises
 adotadas e discute os principais padrões identificados; e a
-\textbf{?@sec-conclusao} reúne as considerações finais e destaca os
+Seção~\ref{sec-conclusao} reúne as considerações finais e destaca os
 principais resultados, assim como possíveis limitações da análise.
 
-\section{2. Materiais e Métodos}\label{sec-metodos}
+\section{Materiais e Métodos}\label{sec-metodos}
 
 \subsection{Conjunto de Dados}\label{conjunto-de-dados}
 
@@ -1119,15 +1139,14 @@ feita da forma descrita abaixo.
   desvio-padrão (amostrais).
 \item
   Análise exploratória e visualização de dados: criações de gráficos
-  para auxiliar na visualização, como histogramas, gráficos de barras,
-  boxplots e (inserir aqui).
+  para auxiliar na visualização(graficos de linha,boxplots).
+\item
+  Análise de relações entre variáveis e valores: cálculo de correlação
+  entre certas características de participantes e seus desempenhos,
+  conforme a disponibilidade dos dados.
+\item
+  Teste de hipótese
 \end{enumerate}
-
-EDITAR O TRES (3. Análise de relações entre variáveis: investigação de
-possíveis associações entre características dos participantes e seus
-desempenhos, considerando comparações entre grupos, variações temporais
-e relações entre variáveis quantitativas, conforme a disponibilidade dos
-dados.)
 
 Todas as análises foram conduzidas no ambiente R (\citeproc{ref-R2024}{R
 Core Team, 2024}), com auxílio dos pacotes tidyverse
@@ -1151,21 +1170,61 @@ alguns cálculos serão diferentes.
 
 \subsubsection{Análise exploratória}\label{anuxe1lise-exploratuxf3ria}
 
-\subsubsection{(metodo 3 e adiante) - explicitar o cálculo que será
-feito e por
-que.}\label{metodo-3-e-adiante---explicitar-o-cuxe1lculo-que-seruxe1-feito-e-por-que.}
+A análise exploratória foi realizada por meio de representações
+gráficas, com o objetivo de identificar padrões, tendências e possíveis
+diferenças nos dados. Foram elaborados gráficos para examinar a
+distribuição das pontuações segundo características dos participantes,
+como nacionalidade, primeira língua e motivação para realizar o exame.
+Além disso, foram utilizadas representações que permitem comparar o
+desempenho nas diferentes partes da prova (Listening, Reading, Writing e
+Speaking), considerando as modalidades Academic e General Training. As
+visualizações também possibilitam observar possíveis variações ao longo
+dos anos analisados, contribuindo para uma compreensão mais ampla das
+características dos participantes e de seus resultados.
+
+\subsubsection{Análise de correlação}\label{sec-correlacao}
+
+Essa etapa foi feita após a conclusão das duas anteriores e é baseada na
+investigação de possíveis relações entre diferentes variáveis, mais
+especificamente, entre certos valores disponibilizados pelo banco (por
+exemplo, performance em teste de leitura e de fala). Para isso, o
+principal indicador foi o coeficiente de correlação linear de Pearson r,
+descrito pela fórmula:
+
+\[
+r =
+\frac{
+\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+}{
+\sqrt{
+\sum_{i=1}^{n}(x_i-\bar{x})^2
+\sum_{i=1}^{n}(y_i-\bar{y})^2
+}
+}
+\] Em que cada elemento representa, respectivamente:
+
+x\_i: valor da primeira variável; y\_i: valor da segunda variável; x:
+média da primeira variável; y: média da segunda variável; n: número de
+observações pareadas.
+
+Além disso, vale explicar previamente como os valores devem ser
+interpretados. O coeficiente varia entre 1 e -1 e se comporta de uma
+maneira bem simples. Quando positivo, significa que ele tem correlação
+positiva e quando negativo, significa o oposto. Adicionalmente, quanto
+mais distante do zero, maior a correlação. Por exemplo, se o teste gerar
+r = 0.9, significa que há uma correlação positiva e muito forte, quase
+de 1:1 (quando um valor aumenta, o outro tende a aumentar junto).
 
 \section{Resultados e Discussão}\label{sec-resultados}
 
 \subsection{Análise Descritiva}\label{anuxe1lise-descritiva-1}
 
-Para fazer a análise descritiva e seguindo o que foi estabelecido em
-Seção~\ref{sec-score-resumo1}, foi resolvido que a organização adequada
+Para fazer a análise descritiva foi resolvido que a organização adequada
 seria a de separar cada etapa e ir constuindo as conclusões conforme se
 avança. Dessa maneira, conforme vai se passando pelos processos
 descritivos, quem estiver lendo o arquivo começa a ter uma interpretação
-quase guiada acerca da análise, ajudando a entender o que os
-pesquisadores pensaram durante sua execução.
+quase guiada acerca da análise, ajudando a entender o que foi pensado
+durante a execução.
 
 \subsubsection{Medidas Centrais}\label{medidas-centrais}
 
@@ -1295,11 +1354,43 @@ partir de band no eixo X e percent no eixo Y, com as cores indicando
 cada faixa de ano (para facilitar a comparação e lidar com o problema de
 porcentagens inconsistentes em 2022).
 
-\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 1-1.pdf}}
+\begin{figure}[H]
 
-\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 2-1.pdf}}
+\caption{\label{fig-frequencias-1}Frequencias de bandas por país}
 
-\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 3-1.pdf}}
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-frequencias-1-1.pdf}}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{\label{fig-frequencias-2}Frequencia de bandas por primeiro
+idioma}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-frequencias-2-1.pdf}}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{\label{fig-frequencias-3}Representatividade de bandas por
+motivação}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-frequencias-3-1.pdf}}
+
+}
+
+\end{figure}%
 
 Avaliando esses resultados, pode-se perceber que suas distribuições são
 parecidas (a maioria dos valores concentrados no centro). Para verificar
@@ -1307,9 +1398,31 @@ se o mesmo padrão se repete no Grupo B, resolveu-se fazer a mesma coisa
 relacionando scores com números brutos de observações, porém dessa vez
 reunindo os anos juntamente (ao invés de separar).
 
-\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 4-1.pdf}}
+\begin{figure}[H]
 
-\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/frequencias 5-1.pdf}}
+\caption{\label{fig-frequencias-4}Distribuição das pontuações por
+primeiro idioma}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-frequencias-4-1.pdf}}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{\label{fig-frequencias-5}Distribuição das pontuações por
+nacionalidade}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-frequencias-5-1.pdf}}
+
+}
+
+\end{figure}%
 
 Esse grupo tem um padrão parecido, apesar de ter sido adotada uma
 visualização mais geral. Isso demonstra que os dados em todas as tabelas
@@ -1353,37 +1466,501 @@ contrapartida, o Grupo B tem uma variancia (0,2561 e 0,3169) e desvio
 padrão (0,5060 e 0,5629) um pouco maiores, indicando uma dispersão maior
 entre si, ao comparados um com o outro.
 
-\subsubsection{}\label{section}
+\subsection{Visualização
+exploratória}\label{visualizauxe7uxe3o-exploratuxf3ria}
 
-\subsection{Relação Entre
-Variáveis}\label{relauxe7uxe3o-entre-variuxe1veis}
+\subsubsection{Grupo A --- Demo}\label{grupo-a-demo}
 
-A (figura) explora a relação entre peso e consumo dos veículos.
+A análise da distribuição das notas segundo a nacionalidade busca
+identificar como os resultados dos candidatos estão distribuídos entre
+as diferentes faixas de pontuação do IELTS.
 
-\begin{itemize}
-\tightlist
+Para isso, foram calculadas as médias dos percentuais de candidatos em
+cada faixa de nota, considerando as nacionalidades disponíveis em cada
+ano. A análise foi realizada separadamente para os exames Academic e
+General Training, permitindo comparar os padrões de distribuição entre
+as duas modalidades e observar possíveis mudanças ao longo dos períodos
+analisados.
+
+\paragraph{demo\_by\_first\_language}\label{demo_by_first_language}
+
+A análise por língua materna busca identificar como os percentuais de
+candidatos se distribuem entre as faixas de nota, considerando seus
+respectivos idiomas de origem. Foram calculadas as médias dos
+percentuais de cada língua em cada faixa de pontuação e ano, permitindo
+comparar as distribuições entre Academic e General Training.
+
+\begin{figure}[H]
+
+\caption{\label{fig-demo-lingua}Distribuição média das notas por língua
+materna e tipo de exame.}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-demo-lingua-1.pdf}
+
+}
+
+\end{figure}%
+
+A análise por primeira língua revelou que o General Training apresentou
+percentuais médios maiores nas faixas de 4 a 5, enquanto o Academic se
+destacou principalmente entre 6 e 7.5. Esse padrão se manteve nos três
+períodos analisados.
+
+As diferenças foram mais expressivas na faixa 6.5, embora tenham
+diminuído no último período. De modo geral, os resultados indicam
+diferenças entre as modalidades, especialmente nas faixas intermediárias
+e mais elevadas.
+
+\paragraph{demo\_by\_nationality}\label{demo_by_nationality}
+
+A análise busca observar como os percentuais de candidatos se distribuem
+entre as diferentes faixas de nota do IELTS, considerando os
+agrupamentos por primeira língua, nacionalidade e motivo para realizar o
+exame. Para isso, foram calculadas as médias dos percentuais de cada
+grupo em cada faixa de pontuação e período, separadamente para as
+modalidades Academic e General Training. É importante destacar que esses
+valores representam médias entre os grupos analisados, e não a
+distribuição individual de todos os candidatos que realizaram o exame.
+
+\begin{figure}[H]
+
+\caption{\label{fig-demo-nacionalidade}Distribuição média das notas por
+nacionalidade e tipo de exame.}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-demo-nacionalidade-1.pdf}
+
+}
+
+\end{figure}%
+
+\subsubsection{Interpretação e conclusão da
+consulta}\label{interpretauxe7uxe3o-e-conclusuxe3o-da-consulta}
+
+A análise por nacionalidade apresentou um padrão semelhante ao observado
+por primeira língua: o General Training teve percentuais médios maiores
+nas faixas de 4 a 5, enquanto o Academic se destacou principalmente
+entre 5.5 e 7.5.
+
+As maiores diferenças ocorreram nas faixas intermediárias, com destaque
+para a faixa 6.5 no período de 2023--2024. De modo geral, o
+comportamento foi relativamente estável ao longo dos períodos
+analisados.
+
+\paragraph{demo\_by\_reasons}\label{demo_by_reasons}
+
+A análise por motivo de realização do exame busca observar como os
+percentuais de candidatos se distribuem entre as faixas de nota,
+considerando as diferentes motivações para realizar o IELTS. Foram
+calculadas as médias dos percentuais de cada motivo em cada faixa de
+pontuação e ano, possibilitando comparar os padrões entre as modalidades
+Academic e General Training.
+
+\begin{figure}[H]
+
+\caption{\label{fig-demo-motivos}Distribuição média das notas por motivo
+de realização e tipo de exame.}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-demo-motivos-1.pdf}
+
+}
+
+\end{figure}%
+
+A análise por motivo revelou um padrão semelhante ao observado nos
+demais agrupamentos: o General Training apresentou percentuais médios
+maiores nas faixas de 4 a 5, enquanto o Academic se destacou
+principalmente entre 6 e 7.5.
+
+Entretanto, em 2024--2025, houve uma aproximação entre as modalidades,
+especialmente nas faixas intermediárias. Na faixa 6.5, por exemplo, a
+diferença foi de apenas 0,3 ponto percentual. De modo geral, os
+resultados indicam diferenças entre os exames, embora essas diferenças
+tenham diminuído em algumas faixas ao longo dos períodos analisados.
+
+\subsubsection{Grupo B --- Performance}\label{grupo-b-performance}
+
+A análise busca observar a distribuição das notas médias obtidas nas
+diferentes partes do IELTS (\emph{Listening, Reading, Writing, Speaking}
+e \emph{Overall}), considerando os agrupamentos por primeira língua e
+nacionalidade. Para isso, foram utilizados gráficos de boxplot,
+separando os resultados por período e pelas modalidades Academic e
+General Training. É importante destacar que as distribuições representam
+as variações das médias entre os grupos analisados, e não as notas
+individuais de todos os candidatos que realizaram o exame. \#\#\#\#
+performance\_by\_first\_language
+
+A base \texttt{performance\_by\_first\_language} apresenta as notas
+médias obtidas nas diferentes etapas do IELTS, agrupadas por primeira
+língua, ano e tipo de teste. Nesta análise, utiliza-se o boxplot para
+observar a distribuição das notas em cada etapa, comparando os exames
+Academic e General Training. A visualização permite avaliar diferenças
+de concentração, dispersão e possíveis valores discrepantes entre os
+grupos linguísticos.
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/unnamed-chunk-1-1.pdf}}
+
+O gráfico apresenta a distribuição das notas médias por primeira língua
+no período de 2022--2023, permitindo comparar as cinco etapas do IELTS
+entre as modalidades Academic e General Training.
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/unnamed-chunk-2-1.pdf}}
+
+Neste período, a visualização permite observar possíveis mudanças na
+distribuição das notas médias por primeira língua em relação ao ano
+anterior.
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/unnamed-chunk-3-1.pdf}}
+
+O gráfico apresenta o último período analisado, permitindo verificar a
+continuidade ou alteração dos padrões observados nas etapas do exame.
+
+Os resultados mostram que o Academic apresentou medianas superiores em
+Listening, com diferenças de 0,50 a 0,59 ponto, e Reading, com
+diferenças de 0,41 a 0,75 ponto, ao longo dos períodos. Em Overall, a
+diferença variou de 0,25 a 0,36 ponto. Já em Speaking e Writing, as
+medianas foram mais próximas, com diferenças de até 0,10 ponto. Quanto à
+dispersão, o General Training apresentou IQR maior em Reading nos três
+períodos, chegando a 0,91, enquanto no Academic o valor máximo foi 0,60.
+Esses resultados indicam vantagem do Academic principalmente em
+Listening e Reading, além de maior variação das notas entre os grupos
+linguísticos no General Training.
+
+\paragraph{performance\_by\_nationality}\label{performance_by_nationality}
+
+A base \texttt{performance\_by\_nationality} apresenta as notas médias
+obtidas nas diferentes etapas do IELTS, agrupadas por nacionalidade, ano
+e tipo de teste. Nesta análise, utiliza-se o boxplot para observar a
+distribuição das notas em cada etapa, comparando os exames Academic e
+General Training. Essa visualização permite identificar diferenças de
+dispersão, concentração e possíveis valores discrepantes entre os
+grupos.
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/unnamed-chunk-4-1.pdf}}
+
+O gráfico apresenta a distribuição das notas médias por nacionalidade,
+comparando as modalidades do IELTS nas cinco etapas avaliadas.
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/unnamed-chunk-5-1.pdf}}
+
+A visualização permite acompanhar as diferenças entre as notas médias
+por nacionalidade e verificar possíveis mudanças em relação ao período
+anterior.
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/unnamed-chunk-6-1.pdf}}
+
+O último gráfico permite observar o comportamento das notas médias por
+nacionalidade e identificar a permanência ou alteração dos padrões entre
+as modalidades.
+
+Na análise por nacionalidade, o Academic também apresentou medianas
+superiores em Listening, com diferenças de 0,40 a 0,54 ponto, e Reading,
+com diferenças de 0,38 a 0,61 ponto. Em Overall, a diferença chegou a
+0,36 ponto em 2023--2024. Por outro lado, em Speaking e Writing, as
+medianas foram próximas, com diferenças de até 0,10 ponto. Quanto à
+dispersão, o General Training apresentou IQR maior em Reading nos três
+períodos, atingindo 1,10 em 2023--2024, enquanto no Academic o maior
+valor foi 0,80. Assim, os resultados apontam medianas mais elevadas no
+Academic, especialmente em Reading e Listening, e maior dispersão entre
+as nacionalidades no General Training.
+
+\subsection{Análise de correlações}\label{sec-corre}
+
+Para compreender correlações entre as variáveis, dado que a maioria
+delas é de natureza qualitativa nominal e que não foi fornecido uma
+divisão oficial entre os termos específicos de cada tabela (por exemplo,
+origem de país de primeiro mundo, primeira lingua latina) e que seria
+imprudente adicionar novas classificações para os conjuntos, as análises
+de correlação foram as seguintes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{?@fig-boxplot};
+  Qual a relação entre a performance em listening e speaking?
 \item
-  {[}Achado 2{]};
+  Qual a relação entre a performance em reading e writing?
 \item
-  {[}Achado 3{]}.
-\end{itemize}
+  Qual a relação entre a performance em listening e reading?
+\end{enumerate}
 
-{[}Limitações do estudo e sugestões para trabalhos futuros, se
-pertinente.{]}
+Todas foram feitas utilizando as tabelas
+performance\_by\_first\_language e performance\_by\_nationality. Essa
+escolha de temas foi devido ao fato de que ambas as tabelas reúnem os
+dados de demo, porém já com as médias e especificidades numéricas, o que
+possibilita a análise de comparação entre elas. Como há apenas 3 anos,
+não faria sentido adicionar cada ano e como as outras tabelas contém
+apenas caracteres, com excessão de percent, também não seria razoável
+para construir uma correlação. Além disso, a terceira pergunta é a mais
+interessante, dado que a habilidade de ouvir inglês não é
+necessariamente ligada à de ler, dado que a língua inglesa tem muitas
+especificidades em pronúncia (diferente de línguas latinas e eslavas).
+
+\subsubsection{Relação entre competencias em cada
+etapa}\label{relauxe7uxe3o-entre-competencias-em-cada-etapa}
+
+Para a primeira relação, foi usada a tabela
+performance\_by\_first\_language. Resolvemos fazer um gráfico de
+dispersão para demonstrar, junto com a regressão linear, a tendencia dos
+dados (e verificar se de fato existe).
+
+\begin{figure}[H]
+
+\caption{\label{fig-correlacao-idioma-1}Correlação idioma 1}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-correlacao-idioma-1-1.pdf}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{\label{fig-correlacao-idioma-2}Correlação idioma 2}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-correlacao-idioma-2-1.pdf}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{\label{fig-correlacao-idioma-3}Correlação idioma 3}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-correlacao-idioma-3-1.pdf}
+
+}
+
+\end{figure}%
+
+Após isso, apenas com os gráficos já foi possível visualizar uma
+possível correlação positiva forte, já que os dados aparentam se
+concentrar ao redor da regressão e a mesma tem uma inclinação
+perceptível Para ter uma interpretação mais precisa, foi organizada uma
+tabela registrando as correlações de pearson a cada ano e divididas
+pelas relações de interesse.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1449}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3043}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2899}}@{}}
+\caption{Coeficientes de correlação de Pearson em
+performance\_by\_first\_language}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ano
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × speaking
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+reading × writing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × reading
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ano
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × speaking
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+reading × writing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × reading
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022-2023 & 0.6521 & 0.6029 & 0.9069 \\
+2023-2024 & 0.7021 & 0.6627 & 0.9298 \\
+2024-2025 & 0.5623 & 0.8196 & 0.9247 \\
+\end{longtable}
+
+Os resultados tem valores positivos que são relativamente altos
+(conferir Seção~\ref{sec-correlacao}), e suas comparaçõe foram
+diferentes do que foi esperado antes de começar a investigação, dado que
+a correlação entre ouvir e ler inicialmente parecia ser menos imediata
+que a relação entre ouvir e falar, ou entre ler e escrever.
+
+Continuando a análise, em seguida foram efetuados os gráficos e a lista
+de correlações da tabela performance\_by\_nationality.
+
+\begin{figure}[H]
+
+\caption{\label{fig-correlacao-pais-1}Correlação pais 1}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-correlacao-pais-1-1.pdf}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{\label{fig-correlacao-pais-2}Correlação pais 2}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-correlacao-pais-2-1.pdf}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{\label{fig-correlacao-pais-3}Correlação pais 3}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{relatorio_files/figure-pdf/fig-correlacao-pais-3-1.pdf}
+
+}
+
+\end{figure}%
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1449}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3043}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2899}}@{}}
+\caption{Coeficientes de correlação de Pearson em
+performance\_by\_nationality}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ano
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × speaking
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+reading × writing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × reading
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ano
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × speaking
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+reading × writing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+listening × reading
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022-2023 & 0.7378 & 0.7335 & 0.9338 \\
+2023-2024 & 0.6996 & 0.7212 & 0.9392 \\
+2024-2025 & 0.6299 & 0.8517 & 0.9404 \\
+\end{longtable}
+
+Na análise por nacionalidade, novamente há uma uma forte associação
+entre listening e reading, que continua relativamente constante durante
+os três anos. Reading e Writing também tem uma associação expressiva,
+principalmente no ano de 2024-2025. Em contrapartida, Listening e
+Speaking apresenta uma redução gradual em sua correlação conforme os
+anos (significa que vai ficando com uma relação de desempenho mais
+fraca).
+
+\section{Conclusão}\label{sec-conclusao}
+
+Este trabalho teve como proposta oferecer uma análise estatística dos
+resultados mundiais dos exames de IELTS no período de 2022 até 2025, com
+o objetivo de explorar como os dados são distribuídos, identificar as
+características presentes neles e compreender possíveis associações
+entre o desemepenho de cada habilidade avaliada. Adicionalmente, foram
+utilizadas cinco tabelas contendo informações como o primeiro idioma dos
+egressos, nacionalidade, motivos para fazer o exame e desempenho em cada
+etapa.
+
+Nossos principais achados foram:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Consistencia dos dados e estrutura: foi possível verificar como as
+  tabelas são organizadas e as características presentes nelas. Não
+  houve valores ausentes ou registros duplicados, apesar de haver
+  diferenças no número de observações de determinadas combinações de
+  categorias.
+\item
+  Distribuição e dispersão dos dados: houve uma estabilidade nas medidas
+  de tendencia central durante os anos, com flutuações pequenas na
+  variável percent e variações um pouco mais perceptíveis na variável
+  Score conforme os anos.
+\item
+  Nas análises por primeira língua, nacionalidade e motivo para realizar
+  o exame, o General Training apresentou percentuais médios maiores nas
+  faixas de pontuação mais baixas (4 a 5), enquanto o Academic se
+  destacou nas faixas intermediárias e mais elevadas (conforme a Seção
+  sec-resultados).
+\item
+  Nos boxplots de desempenho, o Academic apresentou medianas geralmente
+  superiores em Listening e Reading, enquanto em Writing e Speaking as
+  diferenças entre as modalidades foram menores (conforme a Seção
+  sec-resultados).
+\item
+  O General Training apresentou maior dispersão das notas entre os
+  grupos de primeira língua e nacionalidade, especialmente em Reading
+  (conforme a Seção Seção~\ref{sec-resultados}).
+\item
+  Correlação entre partes do IELTS: ao calcular correlações de pearson
+  para cada conjunto de desempenho dividido por modalidade do teste, foi
+  possível ver alta correlação positivas entre cada uma das
+  analisadas.Também foi percebido que uma correlação inexperada pelos
+  membros do relatório acabou sendo a maior delas, a entre Listening e
+  Reading. Adicionalmente, houve flutuações nas outras associações
+  analisadas, com algumas até mesmo perdendo força conforme os anos
+  (confira em mais detalhes em Seção~\ref{sec-corre}).
+\end{enumerate}
+
+Como limitações, destaca-se que houve dados de certas combinações que
+não foram disponibilizados, o banco de dados não disponibiliza
+observações individuais para análise, não foi fornecida uma tabela
+contendo a performance em cada etapa para cada motivação ao fazer o
+exame, foram disponibilizados apenas dados de 3 anos e não houve
+agrupamentos de certos dados para disponibilizar análises mais
+específicas. Sendo assim, trabalhos futuros podem se beneficiar de
+alterações nesses limites técnicos para a construção de análises mais
+completas.
+
+Conclui-se que a análise possibilitou identificar diferenças entre
+diferentes modalidades, caracterizar a distribuição dos resultados e
+investigar as associações entre as habilidades avaliadas. Por fim, os
+resultados oferecem uma visão geral dos padrões presentes nos dados do
+IELTS durante o período estudado e foram extremamente informativos.
 
 \begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Declaração de Uso de Inteligência Artificial}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
 
 Este trabalho utilizou ferramentas de inteligência artificial (IA) como
-auxílio no processo de elaboração. Especificamente, {[}\textbf{descreva
-aqui}: ex. ``o assistente Claude (Anthropic) foi utilizado para revisão
-gramatical e sugestões de estrutura textual''{]}. Todas as análises
-estatísticas, interpretações dos resultados e conclusões são de
-responsabilidade exclusiva dos autores. O uso de IA foi restrito a
-{[}\textbf{descreva a limitação}: ex. ``apoio na escrita e formatação,
-não na condução das análises''{]}. Os autores declaram que revisaram
-criticamente todo o conteúdo gerado com auxílio de IA.
+auxílio no processo de elaboração. Especificamente, o ChatGPT foi
+utilizado para auxiliar na escrita e correção sintática de códigos em R,
+na construção de visualizações gráficas, na resolução de dúvidas
+relacionadas à programação e na revisão gramatical e textual do
+relatório. O uso de IA foi restrito ao suporte técnico e textual, não
+sendo responsável pela condução das análises estatísticas ou pela
+elaboração das interpretações e conclusões. Todas as análises,
+interpretações e conclusões são de responsabilidade dos autores, que
+revisaram criticamente todo o conteúdo desenvolvido com auxílio da
+ferramenta.
 
 \end{tcolorbox}
 

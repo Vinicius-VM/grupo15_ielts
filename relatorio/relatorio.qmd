@@ -22,9 +22,8 @@ confirm_text: >
 # ─── Resumo / Abstract ───────────────────────────────────────────────
 
 abstract: >
-  Depois escrever o abstract (confundi com introdução)
+        Este trabalho tem como objetivo analisar os resultados mundiais dos exames IELTS entre 2022 e 2025, buscando identificar padrões nas pontuações e diferenças entre os tipos de prova (dividida em Academic e General Training). Para isso, foram utilizados cinco conjuntos de dados, com informações sobre primeiro idioma, nacionalidade, motivos para realizar o exame e desempenho nas habilidades avaliadas. Durante o trabalho, foi realizado o tratamento dos dados, verificando sua estrutura, possíveis valores ausentes, duplicações e consistência das informações. Em seguida, foram feitas análises descritivas e elaborados gráficos para observar a distribuição das bandas e das pontuações. Também foram calculadas medidas de dispersão e correlações de Pearson entre as habilidades do exame. Os resultados mostraram que o General Training apresentou percentuais maiores nas bandas mais baixas, enquanto o Academic teve maior participação nas bandas intermediárias e superiores. Além disso, o Academic apresentou medianas geralmente maiores em Listening e Reading, enquanto o General Training teve maior dispersão das pontuações, principalmente em Reading. Nas análises de correlação, foram identificadas associações positivas entre as habilidades, com destaque para Listening e Reading. Por fim, é importante considerar que os dados são agregados, o que limita a análise do desempenho individual dos candidatos.
 
-  
 # ─── Lista de siglas (opcional) ──────────────────────────────────────
 siglas:
   - short: "ABNT"
@@ -110,7 +109,6 @@ library(DT)
 library(knitr)
 library(patchwork)
 
-
 # Configurações globais de gráficos
 theme_set(theme_minimal(base_size = 12))
 
@@ -125,7 +123,7 @@ ordem_band <- c(
 
 ```
 
-# 1. Introdução {#sec-introducao}
+# Introdução {#sec-introducao}
 
 O International English Language Testing System (IELTS) está entre os principais exames internacionais de proficiência em inglês, sendo reconhecido por mais de 13.500 organizações em cerca de 140 países para fins acadêmicos, profissionais ou de imigração [@britishcouncil_ielts]. Adicionalmente, ele tem uma duração máxima de 2h45min, é dividido em duas modalidades, sua pontuação varia de 0 até 9 e é composto pelas seguintes etapas:
 
@@ -149,7 +147,7 @@ Considerando a divisão do teste e a possível diversidade de pessoas que realiz
 
 Além disso, a organização do relatório foi feita com o seguinte padrão: a @sec-metodos apresenta a metodologia empregada e o banco de dados; a @sec-resultados apresenta quais foram as análises adotadas e discute os principais padrões identificados; e a @sec-conclusao reúne as considerações finais e destaca os principais resultados, assim como possíveis limitações da análise.
 
-# 2. Materiais e Métodos {#sec-metodos}
+# Materiais e Métodos {#sec-metodos}
 
 ## Conjunto de Dados
 
@@ -539,10 +537,11 @@ Referente às análises em si, elas foram organizadas em 3 etapas complementares
 
 1. Análise descritiva: foram utilizadas medidas de tendência central, cálculos de frequência e proporção, cálculo de variancia e desvio-padrão (amostrais).
 
-2. Análise exploratória e visualização de dados: criações de gráficos para auxiliar na visualização(graficos de linha,boxplots)
+2. Análise exploratória e visualização de dados: criações de gráficos para auxiliar na visualização(graficos de linha,boxplots).
 
-EDITAR O TRES
-(3. Análise de relações entre variáveis: investigação de possíveis associações entre características dos participantes e seus desempenhos, considerando comparações entre grupos, variações temporais e relações entre variáveis quantitativas, conforme a disponibilidade dos dados.)
+3. Análise de relações entre variáveis e valores: cálculo de correlação entre certas características de participantes e seus desempenhos, conforme a disponibilidade dos dados. 
+
+4. Teste de hipótese
 
 Todas as análises foram conduzidas no ambiente R [@R2024], com auxílio dos pacotes tidyverse [@Wickham2019] e ggplot2 [@Wickham2016].
 
@@ -552,17 +551,37 @@ Essa etapa da análise foi feita utilizando cálculos simples como média aritm�
 ### Análise exploratória
 A análise exploratória foi realizada por meio de representações gráficas, com o objetivo de identificar padrões, tendências e possíveis diferenças nos dados. Foram elaborados gráficos para examinar a distribuição das pontuações segundo características dos participantes, como nacionalidade, primeira língua e motivação para realizar o exame. Além disso, foram utilizadas representações que permitem comparar o desempenho nas diferentes partes da prova (Listening, Reading, Writing e Speaking), considerando as modalidades Academic e General Training. As visualizações também possibilitam observar possíveis variações ao longo dos anos analisados, contribuindo para uma compreensão mais ampla das características dos participantes e de seus resultados.
 
-### (metodo 3 e adiante) - explicitar o cálculo que será feito e por que.
 
+###  Análise de correlação {#sec-correlacao}
 
+Essa etapa foi feita após a conclusão das duas anteriores e é baseada na investigação de possíveis relações entre diferentes variáveis, mais especificamente, entre certos valores disponibilizados pelo banco (por exemplo, performance em teste de leitura e de fala). Para isso, o principal indicador foi o coeficiente de correlação linear de Pearson r, descrito pela fórmula:
 
+$$
+r =
+\frac{
+\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+}{
+\sqrt{
+\sum_{i=1}^{n}(x_i-\bar{x})^2
+\sum_{i=1}^{n}(y_i-\bar{y})^2
+}
+}
+$$
+Em que cada elemento representa, respectivamente:
 
+x_i: valor da primeira variável;
+y_i: valor da segunda variável;
+x: média da primeira variável;
+y: média da segunda variável;
+n: número de observações pareadas.
+
+Além disso, vale explicar previamente como os valores devem ser interpretados. O coeficiente varia entre 1 e -1 e se comporta de uma maneira bem simples. Quando positivo, significa que ele tem correlação positiva e quando negativo, significa o oposto. Adicionalmente, quanto mais distante do zero, maior a correlação. Por exemplo, se o teste gerar r = 0.9, significa que há uma correlação positiva e muito forte, quase de 1:1 (quando um valor aumenta, o outro tende a aumentar junto).
 
 # Resultados e Discussão {#sec-resultados}
 
 ## Análise Descritiva
 
-Para fazer a análise descritiva e seguindo o que foi estabelecido em @sec-score-resumo1, foi resolvido que a organização adequada seria a de separar cada etapa e ir constuindo as conclusões conforme se avança. Dessa maneira, conforme vai se passando pelos processos descritivos, quem estiver lendo o arquivo começa a ter uma interpretação quase guiada acerca da análise, ajudando a entender o que os pesquisadores pensaram durante sua execução.
+Para fazer a análise descritiva foi resolvido que a organização adequada seria a de separar cada etapa e ir constuindo as conclusões conforme se avança. Dessa maneira, conforme vai se passando pelos processos descritivos, quem estiver lendo o arquivo começa a ter uma interpretação quase guiada acerca da análise, ajudando a entender o que foi pensado durante a execução.
 
 ### Medidas Centrais
 
@@ -705,7 +724,8 @@ Para essa etapa, foi resolvido que cada divisão de notas (Band e Score) fosse a
 Para o primeiro grupo, foram feitos gráficos a partir de band no eixo X e percent no eixo Y, com as cores indicando cada faixa de ano (para facilitar a comparação e lidar com o problema de porcentagens inconsistentes em 2022). 
 
 ```{r}
-#| label: frequencias 1
+#| label: fig-frequencias-1
+#| fig-cap: "Frequencias de bandas por país"
 #| echo: false
 #| eval: true
 #| fig-width: 10
@@ -739,9 +759,9 @@ demo_by_nationality %>%
 
 ```
 
-
 ```{r}
-#| label: frequencias 2
+#| label: fig-frequencias-2
+#| fig-cap: "Frequencia de bandas por primeiro idioma"
 #| echo: false
 #| eval: true
 #| fig-width: 10
@@ -775,9 +795,9 @@ demo_by_first_language %>%
 
 ```
 
-
 ```{r}
-#| label: frequencias 3
+#| label: fig-frequencias-3
+#| fig-cap: "Representatividade de bandas por motivação"
 #| echo: false
 #| eval: true
 #| fig-width: 10
@@ -814,7 +834,8 @@ demo_by_reasons %>%
 Avaliando esses resultados, pode-se perceber que suas distribuições são parecidas (a maioria dos valores concentrados no centro). Para verificar se o mesmo padrão se repete no Grupo B, resolveu-se fazer a mesma coisa relacionando scores com números brutos de observações, porém dessa vez reunindo os anos juntamente (ao invés de separar).
 
 ```{r}
-#| label: frequencias 4
+#| label: fig-frequencias-4
+#| fig-cap: "Distribuição das pontuações por primeiro idioma"
 #| echo: false
 #| eval: true
 #| fig-width: 10
@@ -848,9 +869,9 @@ performance_by_first_language %>%
 
 ```
 
-
 ```{r}
-#| label: frequencias 5
+#| label: fig-frequencias-5
+#| fig-cap: "Distribuição das pontuações por nacionalidade"
 #| echo: false
 #| eval: true
 #| fig-width: 10
@@ -932,11 +953,6 @@ knitr::kable(
 
 A partir desses dados de variância, pode-se concluir referente ao Grupo A de que as três tabelas tem valores de variância muito próximos (0,0053 a 0,0057) e desvios padrão também (0,0730 a 0,0754), indicando uma dispersão bastante parecida entre os percentuais registrados. Em contrapartida, o Grupo B tem uma variancia (0,2561 e 0,3169) e desvio padrão (0,5060 e 0,5629) um pouco maiores, indicando uma dispersão maior entre si, ao comparados um com o outro. 
 
-### 
-
-# Resultados e Discussão {#sec-resultados}
-
-Para explorar a distribuição das notas médias obtidas nos exames, foram construídos gráficos de boxplot considerando as diferentes etapas da avaliação (*Listening, Reading, Writing, Speaking* e *Overall*). A análise foi realizada separadamente para os dados agrupados por nacionalidade e primeira língua, distinguindo os dois tipos de exame: Academic e General Training. Essa representação permite observar a mediana, a dispersão e a presença de possíveis valores atípicos nas notas médias.
 
 ## Visualização exploratória
 
@@ -1028,6 +1044,7 @@ grafico_academic + grafico_general +
     title = "Distribuição média das notas por língua materna"
   )
 ```
+
 A análise por primeira língua revelou que o General Training apresentou percentuais médios maiores nas faixas de 4 a 5, enquanto o Academic se destacou principalmente entre 6 e 7.5. Esse padrão se manteve nos três períodos analisados.
 
 As diferenças foram mais expressivas na faixa 6.5, embora tenham diminuído no último período. De modo geral, os resultados indicam diferenças entre as modalidades, especialmente nas faixas intermediárias e mais elevadas.
@@ -1119,6 +1136,7 @@ grafico_academic + grafico_general +
     title = "Distribuição média das notas por nacionalidade"
   )
 ```
+
 ### Interpretação e conclusão da consulta
 
 A análise por nacionalidade apresentou um padrão semelhante ao observado por primeira língua: o General Training teve percentuais médios maiores nas faixas de 4 a 5, enquanto o Academic se destacou principalmente entre 5.5 e 7.5.
@@ -1238,6 +1256,7 @@ performance_by_first_language %>%
   ) +
   theme_minimal()
 ```
+
 O gráfico apresenta a distribuição das notas médias por primeira língua no período de 2022–2023, permitindo comparar as cinco etapas do IELTS entre as modalidades Academic e General Training.
 ```{r}
 #| echo: false
@@ -1280,6 +1299,7 @@ performance_by_first_language %>%
   ) +
   theme_minimal()
 ```
+
 O gráfico apresenta o último período analisado, permitindo verificar a continuidade ou alteração dos padrões observados nas etapas do exame.
 
 Os resultados mostram que o Academic apresentou medianas superiores em Listening, com diferenças de 0,50 a 0,59 ponto, e Reading, com diferenças de 0,41 a 0,75 ponto, ao longo dos períodos. Em Overall, a diferença variou de 0,25 a 0,36 ponto. Já em Speaking e Writing, as medianas foram mais próximas, com diferenças de até 0,10 ponto. Quanto à dispersão, o General Training apresentou IQR maior em Reading nos três períodos, chegando a 0,91, enquanto no Academic o valor máximo foi 0,60. Esses resultados indicam vantagem do Academic principalmente em Listening e Reading, além de maior variação das notas entre os grupos linguísticos no General Training.
@@ -1355,21 +1375,544 @@ O último gráfico permite observar o comportamento das notas médias por nacion
 
 Na análise por nacionalidade, o Academic também apresentou medianas superiores em Listening, com diferenças de 0,40 a 0,54 ponto, e Reading, com diferenças de 0,38 a 0,61 ponto. Em Overall, a diferença chegou a 0,36 ponto em 2023–2024. Por outro lado, em Speaking e Writing, as medianas foram próximas, com diferenças de até 0,10 ponto. Quanto à dispersão, o General Training apresentou IQR maior em Reading nos três períodos, atingindo 1,10 em 2023–2024, enquanto no Academic o maior valor foi 0,80. Assim, os resultados apontam medianas mais elevadas no Academic, especialmente em Reading e Listening, e maior dispersão entre as nacionalidades no General Training.
 
-- [Achado 1 — com referência à seção ou figura correspondente, ex.: conforme @fig-boxplot];
-- [Achado 2];
-- [Achado 3].
 
-[Limitações do estudo e sugestões para trabalhos futuros, se pertinente.]
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Análise de correlações {#sec-corre}
+
+Para compreender correlações entre as variáveis, dado que a maioria delas é de natureza qualitativa nominal e que não foi fornecido uma divisão oficial entre os termos específicos de cada tabela (por exemplo, origem de país de primeiro mundo, primeira lingua latina) e que seria imprudente adicionar novas classificações para os conjuntos, as análises de correlação foram as seguintes:
+
+  1. Qual a relação entre a performance em listening e speaking?
+  
+  2. Qual a relação entre a performance em reading e writing?
+  
+  3. Qual a relação entre a performance em listening e reading?
+  
+Todas foram feitas utilizando as tabelas performance_by_first_language e performance_by_nationality. Essa escolha de temas foi devido ao fato de que ambas as tabelas reúnem os dados de demo, porém já com as médias e especificidades numéricas, o que possibilita a análise de comparação entre elas. Como há apenas 3 anos, não faria sentido adicionar cada ano e como as outras tabelas contém apenas caracteres, com excessão de percent, também não seria razoável para construir uma correlação.
+Além disso, a terceira pergunta é a mais interessante, dado que a habilidade de ouvir inglês não é necessariamente ligada à de ler, dado que a língua inglesa tem muitas especificidades em pronúncia (diferente de línguas latinas e eslavas). 
+ 
+### Relação entre competencias em cada etapa
+
+Para a primeira relação, foi usada a tabela performance_by_first_language. Resolvemos fazer um gráfico de dispersão para demonstrar, junto com a regressão linear, a tendencia dos dados (e verificar se de fato existe).
+
+```{r}
+#| label: fig-correlacao-idioma-1
+#| fig-cap: "Correlação idioma 1"
+#| echo: false
+#| eval: true
+#| fig-width: 12
+#| fig-height: 5.5
+#| out-width: "100%"
+#| fig-align: center
+#| message: false
+
+dados_correlacao <- performance_by_first_language %>%
+  select(language, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+dados_correlacao %>%
+  ggplot(aes(x = listening, y = speaking)) +
+  geom_point(
+    color = "#286C59",
+    alpha = 0.7,
+    size = 1.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "#172B3A",
+    linewidth = 0.7
+  ) +
+  facet_wrap(~year, nrow = 1) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  scale_y_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  labs(
+    title = "Relação entre Listening e Speaking",
+    x = "listening",
+    y = "speaking"
+  ) +
+  theme_minimal() +
+  theme(
+  plot.title = element_text(
+    size = 14,
+    face = "bold",
+    hjust = 0.5
+  ),
+  strip.text = element_text(size = 11),
+  axis.title = element_text(size = 11),
+  axis.text = element_text(size = 9),
+  panel.spacing = unit(0.5, "lines"),
+  aspect.ratio = 0.85,
+  plot.margin = margin(10, 15, 10, 15)
+)
+
+```
+
+```{r}
+#| label: fig-correlacao-idioma-2
+#| fig-cap: "Correlação idioma 2"
+#| echo: false
+#| eval: true
+#| fig-width: 12
+#| fig-height: 5.5
+#| out-width: "100%"
+#| fig-align: center
+#| message: false
+
+dados_correlacao <- performance_by_first_language %>%
+  select(language, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+dados_correlacao %>%
+  ggplot(aes(x = reading, y = writing)) +
+  geom_point(
+    color = "#286C59",
+    alpha = 0.7,
+    size = 1.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "#172B3A",
+    linewidth = 0.7
+  ) +
+  facet_wrap(~year, nrow = 1) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  scale_y_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  labs(
+    title = "Relação entre Reading e Writing",
+    x = "listening",
+    y = "speaking"
+  ) +
+  theme_minimal() +
+  theme(
+  plot.title = element_text(
+    size = 14,
+    face = "bold",
+    hjust = 0.5
+  ),
+  strip.text = element_text(size = 11),
+  axis.title = element_text(size = 11),
+  axis.text = element_text(size = 9),
+  panel.spacing = unit(0.5, "lines"),
+  aspect.ratio = 0.85,
+  plot.margin = margin(10, 15, 10, 15)
+)
+
+```
+
+```{r}
+#| label: fig-correlacao-idioma-3
+#| fig-cap: "Correlação idioma 3"
+#| echo: false
+#| eval: true
+#| fig-width: 12
+#| fig-height: 5.5
+#| out-width: "100%"
+#| fig-align: center
+#| message: false
+
+dados_correlacao <- performance_by_first_language %>%
+  select(language, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+dados_correlacao %>%
+  ggplot(aes(x = listening, y = reading)) +
+  geom_point(
+    color = "#286C59",
+    alpha = 0.7,
+    size = 1.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "#172B3A",
+    linewidth = 0.7
+  ) +
+  facet_wrap(~year, nrow = 1) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  scale_y_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  labs(
+    title = "Relação entre Listening e Reading",
+    x = "listening",
+    y = "speaking"
+  ) +
+  theme_minimal() +
+  theme(
+  plot.title = element_text(
+    size = 14,
+    face = "bold",
+    hjust = 0.5
+  ),
+  strip.text = element_text(size = 11),
+  axis.title = element_text(size = 11),
+  axis.text = element_text(size = 9),
+  panel.spacing = unit(0.5, "lines"),
+  aspect.ratio = 0.85,
+  plot.margin = margin(10, 15, 10, 15)
+)
+
+
+```
+
+Após isso, apenas com os gráficos já foi possível visualizar uma possível correlação positiva forte, já que os dados aparentam se concentrar ao redor da regressão e a mesma tem uma inclinação perceptível Para ter uma interpretação mais precisa, foi organizada uma tabela registrando as correlações de pearson a cada ano e divididas pelas relações de interesse.
+
+```{r}
+#| label: correlacao idioma 4
+#| echo: false
+#| eval: true
+#| message: false
+
+dados_correlacao <- performance_by_first_language %>%
+  select(language, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+correlacoes <- dados_correlacao %>%
+  group_by(year) %>%
+  summarise(
+    `listening × speaking` = cor(
+      listening, speaking,
+      method = "pearson",
+      use = "complete.obs"
+    ),
+    `reading × writing` = cor(
+      reading, writing,
+      method = "pearson",
+      use = "complete.obs"
+    ),
+    `listening × reading` = cor(
+      listening, reading,
+      method = "pearson",
+      use = "complete.obs"
+    ),
+    .groups = "drop"
+  )
+
+correlacoes %>%
+  mutate(across(where(is.numeric), ~ round(.x, 4))) %>%
+  knitr::kable(
+    caption = "Coeficientes de correlação de Pearson em performance_by_first_language",
+    col.names = c(
+      "Ano",
+      "listening × speaking",
+      "reading × writing",
+      "listening × reading"
+    ),
+    align = "lrrr",
+    row.names = FALSE
+  )
+```
+
+Os resultados tem valores positivos que são relativamente altos (conferir @sec-correlacao), e suas comparaçõe foram diferentes do que foi esperado antes de começar a investigação, dado que a correlação entre ouvir e ler inicialmente parecia ser menos imediata que a relação entre ouvir e falar, ou entre ler e escrever. 
+
+Continuando a análise, em seguida foram efetuados os gráficos e a lista de correlações da tabela performance_by_nationality.
+
+```{r}
+#| label: fig-correlacao-pais-1
+#| fig-cap: "Correlação pais 1"
+#| echo: false
+#| eval: true
+#| fig-width: 12
+#| fig-height: 5.5
+#| out-width: "100%"
+#| fig-align: center
+#| message: false
+
+dados_correlacao <- performance_by_nationality %>%
+  select(nationality, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+dados_correlacao %>%
+  ggplot(aes(x = listening, y = speaking)) +
+  geom_point(
+    color = "#286C59",
+    alpha = 0.7,
+    size = 1.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "#172B3A",
+    linewidth = 0.7
+  ) +
+  facet_wrap(~year, nrow = 1) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  scale_y_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  labs(
+    title = "Relação entre Listening e Speaking",
+    x = "listening",
+    y = "speaking"
+  ) +
+  theme_minimal() +
+  theme(
+  plot.title = element_text(
+    size = 14,
+    face = "bold",
+    hjust = 0.5
+  ),
+  strip.text = element_text(size = 11),
+  axis.title = element_text(size = 11),
+  axis.text = element_text(size = 9),
+  panel.spacing = unit(0.5, "lines"),
+  aspect.ratio = 0.85,
+  plot.margin = margin(10, 15, 10, 15)
+)
+
+```
+
+```{r}
+#| label: fig-correlacao-pais-2
+#| fig-cap: "Correlação pais 2"
+#| echo: false
+#| eval: true
+#| fig-width: 12
+#| fig-height: 5.5
+#| out-width: "100%"
+#| fig-align: center
+#| message: false
+
+dados_correlacao <- performance_by_nationality %>%
+  select(nationality, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+dados_correlacao %>%
+  ggplot(aes(x = reading, y = writing)) +
+  geom_point(
+    color = "#286C59",
+    alpha = 0.7,
+    size = 1.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "#172B3A",
+    linewidth = 0.7
+  ) +
+  facet_wrap(~year, nrow = 1) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  scale_y_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  labs(
+    title = "Relação entre Reading e Writing",
+    x = "listening",
+    y = "speaking"
+  ) +
+  theme_minimal() +
+  theme(
+  plot.title = element_text(
+    size = 14,
+    face = "bold",
+    hjust = 0.5
+  ),
+  strip.text = element_text(size = 11),
+  axis.title = element_text(size = 11),
+  axis.text = element_text(size = 9),
+  panel.spacing = unit(0.5, "lines"),
+  aspect.ratio = 0.85,
+  plot.margin = margin(10, 15, 10, 15)
+)
+
+```
+
+```{r}
+#| label: fig-correlacao-pais-3
+#| fig-cap: "Correlação pais 3"
+#| echo: false
+#| eval: true
+#| fig-width: 12
+#| fig-height: 5.5
+#| out-width: "100%"
+#| fig-align: center
+#| message: false
+
+dados_correlacao <- performance_by_nationality %>%
+  select(nationality, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+dados_correlacao %>%
+  ggplot(aes(x = listening, y = reading)) +
+  geom_point(
+    color = "#286C59",
+    alpha = 0.7,
+    size = 1.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "#172B3A",
+    linewidth = 0.7
+  ) +
+  facet_wrap(~year, nrow = 1) +
+  scale_x_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  scale_y_continuous(
+    breaks = seq(4, 9, by = 0.5),
+    limits = c(4, 9)
+  ) +
+  labs(
+    title = "Relação entre Listening e Reading",
+    x = "listening",
+    y = "speaking"
+  ) +
+  theme_minimal() +
+  theme(
+  plot.title = element_text(
+    size = 14,
+    face = "bold",
+    hjust = 0.5
+  ),
+  strip.text = element_text(size = 11),
+  axis.title = element_text(size = 11),
+  axis.text = element_text(size = 9),
+  panel.spacing = unit(0.5, "lines"),
+  aspect.ratio = 0.85,
+  plot.margin = margin(10, 15, 10, 15)
+)
+
+
+```
+
+```{r}
+#| label: correlacao pais 4
+#| echo: false
+#| eval: true
+#| message: false
+
+dados_correlacao <- performance_by_nationality %>%
+  select(nationality, year, type, part, score) %>%
+  pivot_wider(
+    names_from = part,
+    values_from = score
+  )
+
+correlacoes <- dados_correlacao %>%
+  group_by(year) %>%
+  summarise(
+    `listening × speaking` = cor(
+      listening, speaking,
+      method = "pearson",
+      use = "complete.obs"
+    ),
+    `reading × writing` = cor(
+      reading, writing,
+      method = "pearson",
+      use = "complete.obs"
+    ),
+    `listening × reading` = cor(
+      listening, reading,
+      method = "pearson",
+      use = "complete.obs"
+    ),
+    .groups = "drop"
+  )
+
+correlacoes %>%
+  mutate(across(where(is.numeric), ~ round(.x, 4))) %>%
+  knitr::kable(
+    caption = "Coeficientes de correlação de Pearson em performance_by_nationality",
+    col.names = c(
+      "Ano",
+      "listening × speaking",
+      "reading × writing",
+      "listening × reading"
+    ),
+    align = "lrrr",
+    row.names = FALSE
+  )
+```
+
+Na análise por nacionalidade, novamente há uma uma forte associação entre listening e reading, que continua relativamente constante durante os três anos. Reading e Writing também tem uma associação expressiva, principalmente no ano de 2024-2025. Em contrapartida, Listening e Speaking apresenta uma redução gradual em sua correlação conforme os anos (significa que vai ficando com uma relação de desempenho mais fraca). 
+
+
+# Conclusão {#sec-conclusao}
+
+Este trabalho teve como proposta oferecer uma análise estatística dos resultados mundiais dos exames de IELTS no período de 2022 até 2025, com o objetivo de explorar como os dados são distribuídos, identificar as características presentes neles e compreender possíveis associações entre o desemepenho de cada habilidade avaliada. Adicionalmente, foram utilizadas cinco tabelas contendo informações como o primeiro idioma dos egressos, nacionalidade, motivos para fazer o exame e desempenho em cada etapa. 
+
+Nossos principais achados foram:
+
+1. Consistencia dos dados e estrutura: foi possível verificar como as tabelas são organizadas e as características presentes nelas. Não houve valores ausentes ou registros duplicados, apesar de haver diferenças no número de observações de determinadas combinações de categorias. 
+
+2. Distribuição e dispersão dos dados: houve uma estabilidade nas medidas de tendencia central durante os anos, com flutuações pequenas na variável percent e variações um pouco mais perceptíveis na variável Score conforme os anos.
+
+3. Nas análises por primeira língua, nacionalidade e motivo para realizar o exame, o General Training apresentou percentuais médios maiores nas faixas de pontuação mais baixas (4 a 5), enquanto o Academic se destacou nas faixas intermediárias e mais elevadas (conforme a Seção sec-resultados).
+
+4. Nos boxplots de desempenho, o Academic apresentou medianas geralmente superiores em Listening e Reading, enquanto em Writing e Speaking as diferenças entre as modalidades foram menores (conforme a Seção sec-resultados).
+
+5. O General Training apresentou maior dispersão das notas entre os grupos de primeira língua e nacionalidade, especialmente em Reading (conforme a Seção @sec-resultados).
+
+6. Correlação entre partes do IELTS: ao calcular correlações de pearson para cada conjunto de desempenho dividido por modalidade do teste, foi possível ver alta correlação positivas entre cada uma das analisadas.Também foi percebido que uma correlação inexperada pelos membros do relatório acabou sendo a maior delas, a entre Listening e Reading. Adicionalmente, houve flutuações nas outras associações analisadas, com algumas até mesmo perdendo força conforme os anos (confira em mais detalhes em @sec-corre).
+
+Como limitações, destaca-se que houve dados de certas combinações que não foram disponibilizados, o banco de dados não disponibiliza observações individuais para análise, não foi fornecida uma tabela contendo a performance em cada etapa para cada motivação ao fazer o exame, foram disponibilizados apenas dados de 3 anos e não houve agrupamentos de certos dados para disponibilizar análises mais específicas. Sendo assim, trabalhos futuros podem se beneficiar de alterações nesses limites técnicos para a construção de análises mais completas.
+
+Conclui-se que a análise possibilitou identificar diferenças entre diferentes modalidades, caracterizar a distribuição dos resultados e investigar as associações entre as habilidades avaliadas. Por fim, os resultados oferecem uma visão geral dos padrões presentes nos dados do IELTS durante o período estudado e foram extremamente informativos.
 
 ::: {.callout-note}
 # Declaração de Uso de Inteligência Artificial
 
-Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxílio no processo de elaboração. 
-Especificamente, [**descreva aqui**: ex. "o assistente Claude (Anthropic) foi utilizado para revisão 
-gramatical e sugestões de estrutura textual"]. Todas as análises estatísticas, interpretações dos 
-resultados e conclusões são de responsabilidade exclusiva dos autores. O uso de IA foi restrito a 
-[**descreva a limitação**: ex. "apoio na escrita e formatação, não na condução das análises"]. 
-Os autores declaram que revisaram criticamente todo o conteúdo gerado com auxílio de IA.
+Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxílio no processo de elaboração. Especificamente, o ChatGPT foi utilizado para auxiliar na escrita e correção sintática de códigos em R, na construção de visualizações gráficas, na resolução de dúvidas relacionadas à programação e na revisão gramatical e textual do relatório. O uso de IA foi restrito ao suporte técnico e textual, não sendo responsável pela condução das análises estatísticas ou pela elaboração das interpretações e conclusões. Todas as análises, interpretações e conclusões são de responsabilidade dos autores, que revisaram criticamente todo o conteúdo desenvolvido com auxílio da ferramenta.
 :::
 
 ---
