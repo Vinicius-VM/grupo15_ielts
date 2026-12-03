@@ -28,8 +28,8 @@ Vídeo de apresentação
 |-----------------------|----------------|
 | Vídeo de apresentação | (inserir link) |
 | aplicativo Shiny      | [(Shiny)](https://robsonpavoni.shinyapps.io/grupo15_ielts/) |
-| Relatório em HTML     | (inserir link) |
 | Relatório em PDF      | [(Relatório)](https://github.com/Vinicius-VM/grupo15_ielts/blob/main/relatorio/relatorio.pdf) |
+| Relatório (link do arquivo)    | (inserir link) |
 
 ------------------------------------------------------------------------
 
@@ -73,26 +73,6 @@ Essa arquitetura é a versão final para organizar o projeto.
 O app.R recebe seu design pelo www/style.css, enquanto seus códigos para fornecer os dados já preparados e visualizações são providenciados por analise.R e visualizacao.R, respectivamente. Além disso, o arquivo processo_analise.R é o arquivo responsável por explicar os dados utilizando a metodologia do grupo e fornecer o procedimento padrão de analise deles.
 
 A pasta de anotacoes/ foi feita para organizar como fazer o processo_analise.R, escrever o relatório e como desenvolver os gráficos para o aplicativo. Além disso, o relatório foi inicialmente pensado para ser em outro github, porém mudamos de ideia devido a questões técnicas.
-
-------------------------------------------------------------------------
-
-## Como usar o projeto
-
-Basta abrir o rstudio e instalar os seguintes pacotes:
-
-``` r
-install.packages(c(
-  "shiny",
-  "tidyverse",
-  "ggplot2",
-  "skimr",
-  "knitr",
-  "dplyr",
-  "DT",
-  "quarto",
-))
-```
-Após isso, é necessário abrir o app.R e rodar. Caso não funcione, utilize getwd() no console para garantir que está na pasta correta.
 
 ------------------------------------------------------------------------
 
