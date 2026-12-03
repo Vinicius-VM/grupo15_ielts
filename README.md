@@ -80,8 +80,23 @@ A pasta de anotacoes/ foi feita para organizar como fazer o processo_analise.R, 
  O relatório foi feito dentro de sua própria pasta e foi organizado a partir de um template de abnt encontrado na internet (está específicado em suas referências).
  Além disso, ele conta com as seguintes seções:
   - anotar aqui posteriormente
+  - Materiais e Métodos
+  - Resultados e Discussão
+  - Conclusão
+  - Referências
 E se propoe a registrar as seguintes análises:
-  - anotar aqui posteriormente.
+  -  Análise dos tipos de variáveis.
+  -  Análise da distribuição das variáveis.
+  -  Verificação de valores duplicados e ausentes.
+  -  Identificação de valores distintos.
+  -  Análise das variáveis percent e score.
+  -  Análise de medidas de tendência central.
+  -  Análise de frequências e proporções.
+  -  Análise de variância e desvio padrão.
+  -  Análise exploratória dos dados demográficos (Demo).
+  -  Análise exploratória dos dados de desempenho (Performance).
+  -  Comparação entre as modalidades Academic e General Training.
+  -  Análise de correlação entre as competências Listening, Reading, Writing e Speaking.
 
 ------------------------------------------------------------------------
 
