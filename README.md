@@ -26,10 +26,10 @@ Vídeo de apresentação
 
 | Elemento              | Link           |
 |-----------------------|----------------|
-| Vídeo de apresentação | (inserir link) |
+| Vídeo de apresentação | ([Video](https://www.youtube.com/watch?v=0X0BJAMnmhE)) |
 | aplicativo Shiny      | [(Shiny)](https://robsonpavoni.shinyapps.io/grupo15_ielts/) |
 | Relatório em PDF      | [(Relatório)](https://github.com/Vinicius-VM/grupo15_ielts/blob/main/relatorio/relatorio.pdf) |
-| Relatório (link do arquivo)    | (Relatorio(arquivo)) ([relatorio/relatorio.qmd](https://github.com/Vinicius-VM/grupo15_ielts/blob/main/relatorio/relatorio.qmd)) |
+| Relatório (link do arquivo)    |([relatorio/relatorio.qmd](https://github.com/Vinicius-VM/grupo15_ielts/blob/main/relatorio/relatorio.qmd)|
 
 ------------------------------------------------------------------------
 
